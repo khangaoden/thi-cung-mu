@@ -561,17 +561,23 @@
             z-index: 20;
         }
         .goal-trident-left {
-            width: 24px;
-            height: 46px;
-            color: #0A0A0A;
-            filter: drop-shadow(0 0 6px rgba(255, 174, 0, 0.85));
+            width: 36px;
+            height: 58px;
+            color: #050505;
+            stroke: #050505;
+            stroke-width: 1.2;
+            stroke-linejoin: miter;
+            filter: drop-shadow(0 0 8px rgba(255, 190, 0, 0.95)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
             animation: goalTridentLeftBurst 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.60s both;
         }
         .goal-trident-right {
-            width: 24px;
-            height: 46px;
-            color: #0A0A0A;
-            filter: drop-shadow(0 0 6px rgba(255, 174, 0, 0.85));
+            width: 36px;
+            height: 58px;
+            color: #050505;
+            stroke: #050505;
+            stroke-width: 1.2;
+            stroke-linejoin: miter;
+            filter: drop-shadow(0 0 8px rgba(255, 190, 0, 0.95)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
             animation: goalTridentRightBurst 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.63s both;
         }
         .goal-text-stack {
@@ -6226,7 +6232,7 @@
             }).join('');
 
             const tridentSvg = `
-                <path d="M8.8 28V16.5L6.2 14L11 5.5L15.8 14L13.2 16.5V28H21.8V16.5L19.2 14L24 5.5L28.8 14L26.2 16.5V28H34.8V16.5L32.2 14L37 5.5L41.8 14L39.2 16.5V35H26.4V88A2.4 2.4 0 0 1 21.6 88V35H8.8Z" />
+                <path d="M5.8 28V17L3 14.2L9 4.5L15 14.2L12.2 17V28H20.8V17L18 14.2L24 4.5L30 14.2L27.2 17V28H35.8V17L33 14.2L39 4.5L45 14.2L42.2 17V37H27.6V88A3.6 3.6 0 0 1 20.4 88V37H5.8Z" />
             `;
             const devilLogoUrl = 'https://thumb.wikimedia.org/wikipedia/vi/thumb/a/a1/Man_Utd_FC_.svg/250px-Man_Utd_FC_.svg.png?utm_source=vi.wikipedia.org&utm_campaign=parser&utm_content=thumbnail';
 
