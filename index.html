@@ -446,11 +446,11 @@
         }
         @keyframes goalWaveShiftA {
             0%, 100% { transform: translateX(0%) scaleY(1); }
-            50% { transform: translateX(-5.5%) scaleY(1.14); }
+            50% { transform: translateX(-4.5%) scaleY(1.10); }
         }
         @keyframes goalWaveShiftB {
-            0%, 100% { transform: translateX(-4.5%) scaleY(1.12); }
-            50% { transform: translateX(4.5%) scaleY(0.92); }
+            0%, 100% { transform: translateX(-3.5%) scaleY(1.08); }
+            50% { transform: translateX(3.5%) scaleY(0.95); }
         }
         @keyframes goalEmberRise {
             0% { transform: translateY(0) scale(0.7); opacity: 0; }
@@ -526,20 +526,20 @@
             height: 100%;
             pointer-events: none;
             z-index: 14;
-            animation: goalFlamesBurst 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.54s both;
+            animation: goalFlamesBurst 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both;
         }
-        .goal-flame-wave-a { transform-origin: bottom center; animation: goalWaveShiftA 0.36s ease-in-out infinite; }
-        .goal-flame-wave-b { transform-origin: bottom center; animation: goalWaveShiftB 0.30s ease-in-out infinite; }
+        .goal-flame-wave-a { transform-origin: bottom center; animation: goalWaveShiftA 0.72s ease-in-out infinite; }
+        .goal-flame-wave-b { transform-origin: bottom center; animation: goalWaveShiftB 0.60s ease-in-out infinite; }
         .goal-ember {
             position: absolute;
             bottom: 2px;
             width: 4px;
             height: 4px;
             border-radius: 9999px;
-            background: radial-gradient(circle, #FFFFFF 0%, #FFE680 65%, transparent 100%);
-            box-shadow: 0 0 8px #FFE680;
+            background: radial-gradient(circle, #FFB02E 0%, #E64500 70%, transparent 100%);
+            box-shadow: 0 0 6px #E64500;
             z-index: 16;
-            animation: goalEmberRise var(--ember-dur, 0.85s) ease-out var(--ember-delay, 0.6s) infinite;
+            animation: goalEmberRise 1.25s ease-out var(--ember-delay, 0.6s) infinite;
         }
         .goal-logo-img {
             position: absolute;
@@ -568,7 +568,7 @@
             stroke: #080808;
             stroke-width: 1;
             stroke-linejoin: miter;
-            animation: goalTridentLeftBurst 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.60s both;
+            animation: goalTridentLeftBurst 1.28s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
         }
         .goal-trident-right {
             width: 34px;
@@ -577,7 +577,7 @@
             stroke: #080808;
             stroke-width: 1;
             stroke-linejoin: miter;
-            animation: goalTridentRightBurst 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.63s both;
+            animation: goalTridentRightBurst 1.28s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
         }
         .goal-text-stack {
             position: relative;
@@ -6243,12 +6243,12 @@
                 <div class="goal-neon-sweep-out"></div>
                 <svg class="goal-flames-wrap" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
                     <g>
-                        <!-- Tầng lửa cam chính: lưỡi lửa nhọn bất đối xứng sắc nét kiểu Alight Motion -->
-                        <path class="goal-flame-wave-a" fill="#FF6B1A" d="M-20,104 L-20,58 Q-6,38 4,18 Q10,44 22,52 Q30,22 44,8 Q48,36 62,48 Q72,16 86,28 Q84,52 98,56 Q112,24 126,6 Q128,38 144,46 Q158,18 172,10 Q170,40 186,50 Q202,22 216,14 Q214,42 230,52 Q244,18 260,6 Q262,38 278,48 Q294,20 308,12 Q306,42 322,50 Q338,16 354,8 Q356,38 372,46 Q388,22 406,16 L420,44 L420,104 Z" />
-                        <!-- Tầng lửa vàng cam phía trước sát đáy -->
-                        <path class="goal-flame-wave-b" fill="#FFB02E" d="M-20,104 L-20,74 Q-4,56 10,42 Q18,64 32,70 Q46,48 60,36 Q66,62 82,68 Q96,46 112,38 Q116,64 132,70 Q148,44 164,34 Q168,62 184,70 Q200,48 216,38 Q220,64 236,72 Q252,44 268,36 Q272,64 288,70 Q304,48 320,38 Q324,62 340,70 Q356,46 372,38 Q382,62 420,68 L420,104 Z" />
-                        <!-- Đốm lửa tách rời bay lên giống clip -->
-                        <path class="goal-flame-wave-b" fill="#FF6B1A" d="M36,12 Q42,2 40,14 Z M118,10 Q124,0 122,12 Z M194,16 Q200,6 198,18 Z M268,10 Q274,0 272,12 Z M346,12 Q352,2 350,14 Z" />
+                        <!-- Tầng lửa đỏ cam cháy sẫm mạnh mẽ -->
+                        <path class="goal-flame-wave-a" fill="#C92E00" d="M-20,104 L-20,58 Q-6,38 4,18 Q10,44 22,52 Q30,22 44,8 Q48,36 62,48 Q72,16 86,28 Q84,52 98,56 Q112,24 126,6 Q128,38 144,46 Q158,18 172,10 Q170,40 186,50 Q202,22 216,14 Q214,42 230,52 Q244,18 260,6 Q262,38 278,48 Q294,20 308,12 Q306,42 322,50 Q338,16 354,8 Q356,38 372,46 Q388,22 406,16 L420,44 L420,104 Z" />
+                        <!-- Tầng lửa cam cháy đậm phía trước sát đáy -->
+                        <path class="goal-flame-wave-b" fill="#F05A00" d="M-20,104 L-20,74 Q-4,56 10,42 Q18,64 32,70 Q46,48 60,36 Q66,62 82,68 Q96,46 112,38 Q116,64 132,70 Q148,44 164,34 Q168,62 184,70 Q200,48 216,38 Q220,64 236,72 Q252,44 268,36 Q272,64 288,70 Q304,48 320,38 Q324,62 340,70 Q356,46 372,38 Q382,62 420,68 L420,104 Z" />
+                        <!-- Đốm lửa tách rời tông sẫm -->
+                        <path class="goal-flame-wave-b" fill="#D93800" d="M36,12 Q42,2 40,14 Z M118,10 Q124,0 122,12 Z M194,16 Q200,6 198,18 Z M268,10 Q274,0 272,12 Z M346,12 Q352,2 350,14 Z" />
                     </g>
                 </svg>
                 ${embersHtml}
