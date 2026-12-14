@@ -443,20 +443,24 @@
             100% { transform: translateY(90%) scaleY(0.45); opacity: 0; }
         }
         @keyframes goalTridentLeftBurst {
-            0% { transform: translate3d(-32px, 68px, 0) rotate(28deg) scale(0.9); opacity: 0; }
-            20% { transform: translate3d(2px, -2px, 0) rotate(12deg) scale(1.06); opacity: 1; }
-            30% { transform: translate3d(0, 2px, 0) rotate(14deg) scale(1.0); opacity: 1; }
-            55% { transform: translate3d(1px, 0, 0) rotate(13deg) scale(1.02); opacity: 1; }
-            82% { transform: translate3d(0, 2px, 0) rotate(14deg) scale(1.0); opacity: 1; }
-            100% { transform: translate3d(-24px, 72px, 0) rotate(26deg) scale(0.85); opacity: 0; }
+            0% { transform: translate3d(0, 100%, 0); opacity: 0; }
+            18% { transform: translate3d(0, -2px, 0); opacity: 1; }
+            28% { transform: translate3d(0, 0, 0); opacity: 1; }
+            45% { transform: translate3d(0, -2.5px, 0) rotate(-1.2deg); opacity: 1; }
+            62% { transform: translate3d(0, 1px, 0) rotate(1deg); opacity: 1; }
+            78% { transform: translate3d(0, -1.5px, 0) rotate(-0.8deg); opacity: 1; }
+            86% { transform: translate3d(0, 0, 0); opacity: 1; }
+            100% { transform: translate3d(0, 100%, 0); opacity: 0; }
         }
         @keyframes goalTridentRightBurst {
-            0% { transform: translate3d(32px, 68px, 0) rotate(-28deg) scale(0.9); opacity: 0; }
-            22% { transform: translate3d(-2px, -2px, 0) rotate(-12deg) scale(1.06); opacity: 1; }
-            32% { transform: translate3d(0, 2px, 0) rotate(-14deg) scale(1.0); opacity: 1; }
-            57% { transform: translate3d(-1px, 0, 0) rotate(-13deg) scale(1.02); opacity: 1; }
-            84% { transform: translate3d(0, 2px, 0) rotate(-14deg) scale(1.0); opacity: 1; }
-            100% { transform: translate3d(24px, 72px, 0) rotate(-26deg) scale(0.85); opacity: 0; }
+            0% { transform: translate3d(0, 100%, 0); opacity: 0; }
+            20% { transform: translate3d(0, -2px, 0); opacity: 1; }
+            30% { transform: translate3d(0, 0, 0); opacity: 1; }
+            47% { transform: translate3d(0, -2.5px, 0) rotate(1.2deg); opacity: 1; }
+            64% { transform: translate3d(0, 1px, 0) rotate(-1deg); opacity: 1; }
+            80% { transform: translate3d(0, -1.5px, 0) rotate(0.8deg); opacity: 1; }
+            88% { transform: translate3d(0, 0, 0); opacity: 1; }
+            100% { transform: translate3d(0, 100%, 0); opacity: 0; }
         }
         @keyframes goalTextWhitePhase {
             0% { opacity: 0; transform: scale(0.92); }
@@ -554,8 +558,10 @@
             z-index: 20;
         }
         .goal-trident-left {
-            width: 34px;
-            height: 76px;
+            align-self: flex-end;
+            width: 28px;
+            height: 62%;
+            margin-bottom: -3px;
             color: #080808;
             stroke: #080808;
             stroke-width: 1;
@@ -564,8 +570,10 @@
             animation: goalTridentLeftBurst 1.28s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
         }
         .goal-trident-right {
-            width: 34px;
-            height: 76px;
+            align-self: flex-end;
+            width: 28px;
+            height: 62%;
+            margin-bottom: -3px;
             color: #080808;
             stroke: #080808;
             stroke-width: 1;
