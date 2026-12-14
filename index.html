@@ -443,20 +443,20 @@
             100% { transform: translateY(90%) scaleY(0.45); opacity: 0; }
         }
         @keyframes goalTridentLeftBurst {
-            0% { transform: translate3d(-26px, 42px, 0) rotate(32deg) scale(0.82); opacity: 0; }
-            18% { transform: translate3d(0, -3px, 0) rotate(-3deg) scale(1.06); opacity: 1; }
-            28% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
-            55% { transform: translate3d(0, -2px, 0) rotate(0deg) scale(1.02); opacity: 1; }
-            82% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
-            100% { transform: translate3d(-18px, 46px, 0) rotate(18deg) scale(0.78); opacity: 0; }
+            0% { transform: translate3d(-32px, 68px, 0) rotate(28deg) scale(0.9); opacity: 0; }
+            20% { transform: translate3d(2px, -2px, 0) rotate(12deg) scale(1.06); opacity: 1; }
+            30% { transform: translate3d(0, 2px, 0) rotate(14deg) scale(1.0); opacity: 1; }
+            55% { transform: translate3d(1px, 0, 0) rotate(13deg) scale(1.02); opacity: 1; }
+            82% { transform: translate3d(0, 2px, 0) rotate(14deg) scale(1.0); opacity: 1; }
+            100% { transform: translate3d(-24px, 72px, 0) rotate(26deg) scale(0.85); opacity: 0; }
         }
         @keyframes goalTridentRightBurst {
-            0% { transform: translate3d(38px, 34px, 0) rotate(-38deg) scale(0.82); opacity: 0; }
-            20% { transform: translate3d(0, -3px, 0) rotate(3deg) scale(1.06); opacity: 1; }
-            30% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
-            57% { transform: translate3d(0, -2px, 0) rotate(0deg) scale(1.02); opacity: 1; }
-            84% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
-            100% { transform: translate3d(24px, 46px, 0) rotate(-18deg) scale(0.78); opacity: 0; }
+            0% { transform: translate3d(32px, 68px, 0) rotate(-28deg) scale(0.9); opacity: 0; }
+            22% { transform: translate3d(-2px, -2px, 0) rotate(-12deg) scale(1.06); opacity: 1; }
+            32% { transform: translate3d(0, 2px, 0) rotate(-14deg) scale(1.0); opacity: 1; }
+            57% { transform: translate3d(-1px, 0, 0) rotate(-13deg) scale(1.02); opacity: 1; }
+            84% { transform: translate3d(0, 2px, 0) rotate(-14deg) scale(1.0); opacity: 1; }
+            100% { transform: translate3d(24px, 72px, 0) rotate(-26deg) scale(0.85); opacity: 0; }
         }
         @keyframes goalTextWhitePhase {
             0% { opacity: 0; transform: scale(0.92); }
@@ -555,20 +555,22 @@
         }
         .goal-trident-left {
             width: 34px;
-            height: 54px;
+            height: 76px;
             color: #080808;
             stroke: #080808;
             stroke-width: 1;
             stroke-linejoin: miter;
+            transform-origin: center bottom;
             animation: goalTridentLeftBurst 1.28s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
         }
         .goal-trident-right {
             width: 34px;
-            height: 54px;
+            height: 76px;
             color: #080808;
             stroke: #080808;
             stroke-width: 1;
             stroke-linejoin: miter;
+            transform-origin: center bottom;
             animation: goalTridentRightBurst 1.28s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
         }
         .goal-text-stack {
@@ -6296,7 +6298,7 @@
             btn.classList.add('goal-btn-active');
 
             const tridentSvg = `
-                <path d="M5.8 28V17L3 14.2L9 4.5L15 14.2L12.2 17V28H20.8V17L18 14.2L24 4.5L30 14.2L27.2 17V28H35.8V17L33 14.2L39 4.5L45 14.2L42.2 17V37H27.6V88A3.6 3.6 0 0 1 20.4 88V37H5.8Z" />
+                <path d="M5.8 28V17L3 14.2L9 4.5L15 14.2L12.2 17V28H20.8V17L18 14.2L24 4.5L30 14.2L27.2 17V28H35.8V17L33 14.2L39 4.5L45 14.2L42.2 17V37H27.6V110A3.6 3.6 0 0 1 20.4 110V37H5.8Z" />
             `;
             const devilLogoUrl = 'https://thumb.wikimedia.org/wikipedia/vi/thumb/a/a1/Man_Utd_FC_.svg/250px-Man_Utd_FC_.svg.png?utm_source=vi.wikipedia.org&utm_campaign=parser&utm_content=thumbnail';
 
@@ -6309,13 +6311,13 @@
                 <canvas class="goal-flames-wrap" aria-hidden="true"></canvas>
                 <img class="goal-logo-img" src="${devilLogoUrl}" alt="Manchester United" onerror="this.onerror=null;this.src='${ASSETS_CONFIG.logoUrl}'" />
                 <div class="goal-center-stage" aria-hidden="true">
-                    <svg class="goal-trident-left" viewBox="0 0 48 96" fill="currentColor">${tridentSvg}</svg>
+                    <svg class="goal-trident-left" viewBox="0 0 48 118" fill="currentColor">${tridentSvg}</svg>
                     <div class="goal-text-stack">
                         <span class="goal-text-l1">GOAL</span>
                         <span class="goal-text-l2">GOAL</span>
                         <span class="goal-text-l3">GOAL</span>
                     </div>
-                    <svg class="goal-trident-right" viewBox="0 0 48 96" fill="currentColor">${tridentSvg}</svg>
+                    <svg class="goal-trident-right" viewBox="0 0 48 118" fill="currentColor">${tridentSvg}</svg>
                 </div>
             `;
             btn.appendChild(layer);
