@@ -437,47 +437,39 @@
             100% { left: 16px; transform: translate(0%, -50%) scale(0.8); opacity: 0; }
         }
         @keyframes goalFlamesBurst {
-            0% { transform: translateY(105%) scaleY(0.35); opacity: 0; }
-            14% { transform: translateY(-4%) scaleY(1.22); opacity: 1; }
-            28% { transform: translateY(0%) scaleY(1.04); opacity: 1; }
-            52% { transform: translateY(-2%) scaleY(1.14); opacity: 1; }
-            78% { transform: translateY(2%) scaleY(1.02); opacity: 0.96; }
-            100% { transform: translateY(108%) scaleY(0.35); opacity: 0; }
-        }
-        @keyframes goalWaveShiftA {
-            0%, 100% { transform: translateX(0%) scaleY(1); }
-            50% { transform: translateX(-4.5%) scaleY(1.10); }
-        }
-        @keyframes goalWaveShiftB {
-            0%, 100% { transform: translateX(-3.5%) scaleY(1.08); }
-            50% { transform: translateX(3.5%) scaleY(0.95); }
-        }
-        @keyframes goalEmberRise {
-            0% { transform: translateY(0) scale(0.7); opacity: 0; }
-            15% { opacity: 1; }
-            100% { transform: translateY(-88px) translateX(var(--ember-dx, 8px)) scale(0.25); opacity: 0; }
+            0% { transform: translateY(85%) scaleY(0.45); opacity: 0; }
+            16% { transform: translateY(0%) scaleY(1.06); opacity: 1; }
+            84% { transform: translateY(0%) scaleY(1.0); opacity: 1; }
+            100% { transform: translateY(90%) scaleY(0.45); opacity: 0; }
         }
         @keyframes goalTridentLeftBurst {
-            0% { transform: translate3d(0, 72px, 0) rotate(22deg) scale(0.8); opacity: 0; }
-            14% { transform: translate3d(0, -6px, 0) rotate(-4deg) scale(1.14); opacity: 1; }
-            24% { transform: translate3d(0, 2px, 0) rotate(2deg) scale(0.98); opacity: 1; }
-            34% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
-            80% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
-            100% { transform: translate3d(0, 72px, 0) rotate(10deg) scale(0.75); opacity: 0; }
+            0% { transform: translate3d(-26px, 42px, 0) rotate(32deg) scale(0.82); opacity: 0; }
+            18% { transform: translate3d(0, -3px, 0) rotate(-3deg) scale(1.06); opacity: 1; }
+            28% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
+            55% { transform: translate3d(0, -2px, 0) rotate(0deg) scale(1.02); opacity: 1; }
+            82% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
+            100% { transform: translate3d(-18px, 46px, 0) rotate(18deg) scale(0.78); opacity: 0; }
         }
         @keyframes goalTridentRightBurst {
-            0% { transform: translate3d(0, 72px, 0) rotate(-22deg) scale(0.8); opacity: 0; }
-            16% { transform: translate3d(0, -6px, 0) rotate(4deg) scale(1.14); opacity: 1; }
-            26% { transform: translate3d(0, 2px, 0) rotate(-2deg) scale(0.98); opacity: 1; }
-            36% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
-            82% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
-            100% { transform: translate3d(0, 72px, 0) rotate(-10deg) scale(0.75); opacity: 0; }
+            0% { transform: translate3d(38px, 34px, 0) rotate(-38deg) scale(0.82); opacity: 0; }
+            20% { transform: translate3d(0, -3px, 0) rotate(3deg) scale(1.06); opacity: 1; }
+            30% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
+            57% { transform: translate3d(0, -2px, 0) rotate(0deg) scale(1.02); opacity: 1; }
+            84% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.0); opacity: 1; }
+            100% { transform: translate3d(24px, 46px, 0) rotate(-18deg) scale(0.78); opacity: 0; }
         }
-        @keyframes goalClipBurn {
-            0% { clip-path: inset(100% 0 0 0); opacity: 0; }
-            16% { clip-path: inset(0% 0 0 0); opacity: 1; }
-            80% { clip-path: inset(0% 0 0 0); opacity: 1; }
-            100% { clip-path: inset(100% 0 0 0); opacity: 0; }
+        @keyframes goalTextWhitePhase {
+            0% { opacity: 0; transform: scale(0.92); }
+            14% { opacity: 1; transform: scale(1.02); }
+            24% { opacity: 1; transform: scale(1.0); }
+            86% { opacity: 1; transform: scale(1.0); }
+            100% { opacity: 0; transform: scale(0.94); }
+        }
+        @keyframes goalTextBlackSnap {
+            0% { opacity: 0; transform: scale(1.03); }
+            8% { opacity: 1; transform: scale(1.0); }
+            84% { opacity: 1; transform: scale(1.0); }
+            100% { opacity: 0; transform: scale(0.94); }
         }
         .goal-btn-active {
             animation: goalImpactPunch 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -494,30 +486,30 @@
         .goal-takeover-bg {
             position: absolute;
             inset: 0;
-            background: radial-gradient(ellipse 85% 95% at 50% 60%, #F03224 0%, #DA291C 52%, #7F110B 100%);
+            background: linear-gradient(90deg, #B80814 0%, #D9141C 38%, #E6221A 100%);
             animation: goalTakeoverMask 2.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .goal-neon-sweep-in {
             position: absolute;
-            top: -10%;
-            width: 42%;
-            height: 120%;
-            background: linear-gradient(90deg, transparent, #00FF87, #00E5FF, #FFFFFF, transparent);
-            transform: skewX(-24deg);
-            filter: blur(1px) drop-shadow(0 0 16px #00FF87);
+            top: -15%;
+            width: 72%;
+            height: 130%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 135, 0.92), rgba(184, 255, 0, 0.85), rgba(0, 229, 255, 0.9), transparent);
+            transform: skewX(-22deg);
+            filter: blur(4px) drop-shadow(0 0 18px #00FF87);
             z-index: 25;
-            animation: goalNeonSweepIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: goalNeonSweepIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .goal-neon-sweep-out {
             position: absolute;
-            top: -10%;
-            width: 42%;
-            height: 120%;
-            background: linear-gradient(90deg, transparent, #00E5FF, #00FF87, #FFFFFF, transparent);
-            transform: skewX(-24deg);
-            filter: blur(1px) drop-shadow(0 0 16px #00E5FF);
+            top: -15%;
+            width: 72%;
+            height: 130%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.9), rgba(184, 255, 0, 0.85), rgba(0, 255, 135, 0.92), transparent);
+            transform: skewX(-22deg);
+            filter: blur(4px) drop-shadow(0 0 18px #00E5FF);
             z-index: 25;
-            animation: goalNeonSweepOut 0.25s cubic-bezier(0.22, 1, 0.36, 1) 1.75s both;
+            animation: goalNeonSweepOut 0.28s cubic-bezier(0.22, 1, 0.36, 1) 1.72s both;
         }
         .goal-flames-wrap {
             position: absolute;
@@ -596,18 +588,18 @@
         }
         .goal-text-l1 {
             color: #FFFFFF;
-            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 255, 255, 0.65);
-            animation: goalClipBurn 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.60s both;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            animation: goalTextWhitePhase 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.50s both;
         }
         .goal-text-l2 {
             color: #FF6B00;
-            text-shadow: 0 0 16px #FFAE00;
-            animation: goalClipBurn 1.07s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+            text-shadow: none;
+            animation: goalTextBlackSnap 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
         }
         .goal-text-l3 {
-            color: #0A0A0A;
-            text-shadow: 0 0 6px rgba(255, 140, 0, 0.75);
-            animation: goalClipBurn 0.99s cubic-bezier(0.22, 1, 0.36, 1) 0.76s both;
+            color: #080808;
+            text-shadow: none;
+            animation: goalTextBlackSnap 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.76s both;
         }
 
         /* =========================================================
@@ -6223,38 +6215,30 @@
             canvas.width = w;
             canvas.height = h;
 
-            const plumes = [];
-            const sparks = [];
-            const spawnPlume = () => {
-                const x = w * (0.08 + Math.random() * 0.90);
-                const radius = h * (0.14 + Math.random() * 0.16);
-                plumes.push({
-                    x,
-                    y: h + radius * 0.45,
-                    vx: (Math.random() - 0.5) * 0.35,
-                    vy: -(h * (0.011 + Math.random() * 0.012)),
-                    r: radius,
-                    life: 0,
-                    maxLife: 34 + Math.random() * 24,
-                    phase: Math.random() * Math.PI * 2,
-                    freq: 0.10 + Math.random() * 0.08,
-                    tier: Math.random()
-                });
-            };
-            const spawnSpark = () => {
-                sparks.push({
-                    x: w * (0.10 + Math.random() * 0.86),
-                    y: h * (0.65 + Math.random() * 0.35),
-                    vx: (Math.random() - 0.5) * 0.65,
-                    vy: -(h * (0.014 + Math.random() * 0.018)),
-                    size: 1.4 + Math.random() * 2.2,
-                    life: 0,
-                    maxLife: 28 + Math.random() * 22
-                });
-            };
-
             let rafId = null;
             const startTime = performance.now();
+
+            const drawFlameWave = (t, baseY, amp, freq, speed, leanX, fillStyle) => {
+                ctx.beginPath();
+                ctx.moveTo(0, h);
+                const step = 6;
+                for (let x = 0; x <= w + step; x += step) {
+                    const nx = x / w;
+                    // Multi-harmonic upward-licking flame tongues tilted slightly rightward
+                    const wave1 = Math.sin(nx * freq * Math.PI * 2 - t * speed);
+                    const wave2 = Math.sin(nx * (freq * 1.85) * Math.PI * 2 - t * (speed * 1.45) + 1.3);
+                    const wave3 = Math.cos(nx * (freq * 3.1) * Math.PI * 2 - t * (speed * 2.1) + 0.7);
+                    const tongue = Math.pow(Math.max(0, 0.5 + 0.5 * wave1), 1.35) * 0.62
+                        + Math.max(0, wave2) * 0.28
+                        + Math.max(0, wave3) * 0.14;
+                    const y = baseY - tongue * amp;
+                    ctx.lineTo(x + tongue * leanX, y);
+                }
+                ctx.lineTo(w + 16, h);
+                ctx.closePath();
+                ctx.fillStyle = fillStyle;
+                ctx.fill();
+            };
 
             const renderFrame = (now) => {
                 const elapsed = now - startTime;
@@ -6263,81 +6247,36 @@
                     return;
                 }
 
-                // Fire envelope: quiet during 0-500ms logo entrance, surges 500-720ms, roars 720-1600ms, settles 1600-1900ms
+                // Envelope matching PL 26/27 broadcast: quiet 0-460ms, surges 460-660ms, holds 660-1640ms, exits 1640-1920ms
                 let intensity = 0;
-                if (elapsed >= 480 && elapsed < 720) {
-                    intensity = (elapsed - 480) / 240;
-                } else if (elapsed >= 720 && elapsed < 1580) {
+                if (elapsed >= 460 && elapsed < 660) {
+                    intensity = (elapsed - 460) / 200;
+                } else if (elapsed >= 660 && elapsed < 1640) {
                     intensity = 1;
-                } else if (elapsed >= 1580 && elapsed <= 1900) {
-                    intensity = Math.max(0, 1 - (elapsed - 1580) / 320);
+                } else if (elapsed >= 1640 && elapsed <= 1920) {
+                    intensity = Math.max(0, 1 - (elapsed - 1640) / 280);
                 }
 
                 ctx.clearRect(0, 0, w, h);
 
                 if (intensity > 0.02) {
-                    const targetPlumes = Math.round(6 * intensity);
-                    for (let i = 0; i < targetPlumes; i++) spawnPlume();
-                    if (Math.random() < 0.75 * intensity) spawnSpark();
-                    if (Math.random() < 0.55 * intensity) spawnSpark();
+                    const t = elapsed * 0.001;
+                    // Layer 1: Rich fiery orange outer flame tongues
+                    const gradOuter = ctx.createLinearGradient(0, h * 0.12, 0, h);
+                    gradOuter.addColorStop(0, `rgba(255, 118, 0, ${intensity.toFixed(2)})`);
+                    gradOuter.addColorStop(0.55, `rgba(255, 68, 0, ${intensity.toFixed(2)})`);
+                    gradOuter.addColorStop(1, `rgba(205, 18, 12, ${intensity.toFixed(2)})`);
+                    drawFlameWave(t, h * (0.98 - 0.12 * intensity), h * 0.82 * intensity, 7.2, 7.5, 9, gradOuter);
 
-                    // Deep dark-crimson heat glow along bottom edge
-                    const baseGrad = ctx.createLinearGradient(0, h, 0, h * 0.15);
-                    baseGrad.addColorStop(0, `rgba(120, 16, 0, ${(0.88 * intensity).toFixed(2)})`);
-                    baseGrad.addColorStop(0.45, `rgba(195, 42, 0, ${(0.45 * intensity).toFixed(2)})`);
-                    baseGrad.addColorStop(1, 'rgba(195, 42, 0, 0)');
-                    ctx.fillStyle = baseGrad;
-                    ctx.fillRect(0, 0, w, h);
-                }
+                    // Layer 2: Brighter amber-orange mid flame crests
+                    const gradMid = ctx.createLinearGradient(0, h * 0.25, 0, h);
+                    gradMid.addColorStop(0, `rgba(255, 168, 12, ${(0.95 * intensity).toFixed(2)})`);
+                    gradMid.addColorStop(0.65, `rgba(255, 92, 0, ${(0.92 * intensity).toFixed(2)})`);
+                    gradMid.addColorStop(1, `rgba(220, 32, 10, ${(0.88 * intensity).toFixed(2)})`);
+                    drawFlameWave(t + 0.35, h * (1.0 - 0.06 * intensity), h * 0.62 * intensity, 9.4, 9.2, 7, gradMid);
 
-                for (let i = plumes.length - 1; i >= 0; i--) {
-                    const p = plumes[i];
-                    p.life++;
-                    if (p.life >= p.maxLife) {
-                        plumes.splice(i, 1);
-                        continue;
-                    }
-                    const prog = p.life / p.maxLife;
-                    p.x += p.vx + Math.sin(p.life * p.freq + p.phase) * 0.55;
-                    p.y += p.vy;
-
-                    const curR = p.r * (1 - prog * 0.78);
-                    const alpha = Math.sin(prog * Math.PI) * 0.85 * Math.max(0.25, intensity);
-
-                    // Sharp organic teardrop flame tongue
-                    ctx.beginPath();
-                    ctx.moveTo(p.x - curR * 0.9, p.y + curR * 0.35);
-                    ctx.quadraticCurveTo(p.x - curR * 0.65, p.y - curR * 0.8, p.x, p.y - curR * 2.1);
-                    ctx.quadraticCurveTo(p.x + curR * 0.65, p.y - curR * 0.8, p.x + curR * 0.9, p.y + curR * 0.35);
-                    ctx.closePath();
-
-                    if (p.tier < 0.42) {
-                        ctx.fillStyle = `rgba(155, 24, 0, ${alpha.toFixed(2)})`;
-                    } else if (p.tier < 0.80) {
-                        ctx.fillStyle = `rgba(218, 62, 0, ${alpha.toFixed(2)})`;
-                    } else {
-                        ctx.fillStyle = `rgba(245, 118, 10, ${(alpha * 0.9).toFixed(2)})`;
-                    }
-                    ctx.fill();
-                }
-
-                for (let i = sparks.length - 1; i >= 0; i--) {
-                    const s = sparks[i];
-                    s.life++;
-                    if (s.life >= s.maxLife) {
-                        sparks.splice(i, 1);
-                        continue;
-                    }
-                    const prog = s.life / s.maxLife;
-                    s.x += s.vx + Math.sin(s.life * 0.2) * 0.3;
-                    s.y += s.vy;
-                    const alpha = (1 - prog) * 0.95;
-                    ctx.fillStyle = prog < 0.45
-                        ? `rgba(255, 168, 38, ${alpha.toFixed(2)})`
-                        : `rgba(220, 68, 0, ${alpha.toFixed(2)})`;
-                    ctx.beginPath();
-                    ctx.arc(s.x, s.y, s.size * (1 - prog * 0.5), 0, Math.PI * 2);
-                    ctx.fill();
+                    // Layer 3: Crisp lower crimson anchor wave for broadcast contrast
+                    drawFlameWave(t + 0.7, h * 1.02, h * 0.34 * intensity, 6.0, 6.2, 5, `rgba(190, 12, 18, ${(0.90 * intensity).toFixed(2)})`);
                 }
 
                 rafId = requestAnimationFrame(renderFrame);
@@ -6372,9 +6311,9 @@
                 <div class="goal-center-stage" aria-hidden="true">
                     <svg class="goal-trident-left" viewBox="0 0 48 96" fill="currentColor">${tridentSvg}</svg>
                     <div class="goal-text-stack">
-                        <span class="goal-text-l1">GOAL!</span>
-                        <span class="goal-text-l2">GOAL!</span>
-                        <span class="goal-text-l3">GOAL!</span>
+                        <span class="goal-text-l1">GOAL</span>
+                        <span class="goal-text-l2">GOAL</span>
+                        <span class="goal-text-l3">GOAL</span>
                     </div>
                     <svg class="goal-trident-right" viewBox="0 0 48 96" fill="currentColor">${tridentSvg}</svg>
                 </div>
