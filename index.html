@@ -840,6 +840,7 @@
                                 <p class="text-xs sm:text-sm text-gray-100 font-semibold leading-snug">
                                     Hệ thống thi thử do fan Manchester United đang học tại Học viện Hàng Không Việt Nam phát triển
                                 </p>
+                                <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.style.display='none'" class="w-6 h-6 sm:w-7 sm:h-7 object-contain flex-shrink-0">
                             </div>
                         </div>
 
@@ -2039,13 +2040,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <img id="footer-logo" src="" alt="MU Crest" class="w-8 h-8 object-contain">
-                <span class="font-sport text-base uppercase tracking-wider text-white">
+                <span class="text-mu-muted text-xs font-bold">×</span>
+                <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.onerror=null;this.src='https://placehold.co/120x48/0D0D0D/FBE122?text=VAA'" class="h-7 sm:h-8 w-auto object-contain">
+                <span class="font-sport text-base uppercase tracking-wider text-white ml-1">
                     MANCHESTER UNITED
                 </span>
             </div>
             <div class="flex items-center justify-center sm:justify-end gap-5 sm:gap-7">
-                <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAU Logo" onerror="this.onerror=null;this.src='https://placehold.co/120x48/0D0D0D/FBE122?text=VAU'" class="h-7 sm:h-8 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity">
-                <span class="h-5 w-px bg-mu-border"></span>
                 <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Snapdragon_Logo.svg/1280px-Snapdragon_Logo.svg.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Snapdragon Logo" class="h-6 sm:h-7 w-auto object-contain brightness-0 invert opacity-85 hover:opacity-100 transition-opacity">
                 <span class="h-5 w-px bg-mu-border"></span>
                 <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Adidas_Logo.svg/3840px-Adidas_Logo.svg.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Adidas Logo" class="h-6 sm:h-7 w-auto object-contain brightness-0 invert opacity-85 hover:opacity-100 transition-opacity">
@@ -5209,90 +5210,82 @@
             const essayPercent = essayTotal > 0 ? Math.round((essayDone / essayTotal) * 100) : 0;
 
             const card = document.createElement('div');
-            card.className = 'group bg-[#081222] border border-sky-500/25 hover:border-sky-400 rounded-2xl overflow-hidden shadow-xl hover:shadow-[0_12px_32px_-8px_rgba(14,165,233,0.45)] transition-all duration-300 flex flex-col h-full';
+            card.className = 'group bg-[#0B0B0D] border border-[#262626] hover:border-mu-red rounded-2xl overflow-hidden shadow-xl hover:shadow-mu-glow transition-all duration-300 flex flex-col h-full';
             const bestIsGold = mockHist && Number(mockHist.bestScore10) >= 9.0;
             const recordBadgeHtml = course.isEssay
                 ? ''
                 : (mockHist
-                    ? `<span class="px-2.5 py-0.5 rounded-md bg-[#050B16]/95 border ${bestIsGold ? 'border-amber-400 text-amber-300' : 'border-sky-400/70 text-sky-200'} text-[11px] font-bold uppercase tracking-wider shadow">Kỷ lục: ${Number(mockHist.bestScore10).toFixed(2)} đ</span>`
+                    ? `<span class="px-2.5 py-0.5 rounded-md bg-[#050505]/95 border ${bestIsGold ? 'border-[#FBE122] text-[#FBE122]' : 'border-mu-red text-white'} text-[11px] font-bold uppercase tracking-wider shadow">Kỷ lục: ${Number(mockHist.bestScore10).toFixed(2)} đ</span>`
                     : '');
-            const activeProgress = course.isEssay ? essayPercent : stats.progressPercent;
-            const planeLeft = Math.max(4, Math.min(96, activeProgress));
             card.innerHTML = `
-                <div onclick="navigateToCourse('${course.id}')" class="relative aspect-[16/9] w-full overflow-hidden cursor-pointer bg-[#050B16] flex-shrink-0">
+                <div onclick="navigateToCourse('${course.id}')" class="relative aspect-[16/9] w-full overflow-hidden cursor-pointer bg-mu-black flex-shrink-0">
                     <img src="${coverSrc}" alt="${escapeHtml(course.title)}" onerror="this.onerror=null;this.src='${ASSETS_CONFIG.courseCoverFallback}'" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-                    <div class="absolute inset-0" style="background: linear-gradient(to top, #081222 4%, rgba(6,13,26,0.68) 48%, rgba(6,13,26,0.22) 100%);"></div>
+                    <div class="absolute inset-0" style="background: linear-gradient(to top, #0B0B0D 4%, rgba(5,5,5,0.68) 48%, rgba(5,5,5,0.22) 100%);"></div>
                     <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 flex-wrap">
-                        <span class="px-2.5 py-0.5 rounded-md bg-sky-600/95 text-white text-[10px] font-extrabold uppercase tracking-widest shadow border border-sky-300/25 flex items-center gap-1.5">
-                            <i class="fa-solid fa-plane-up text-[9px]"></i>
-                            <span>${escapeHtml(course.badgeText || course.code)}</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-mu-red text-white text-[10px] font-extrabold uppercase tracking-widest shadow border border-white/15">
+                            ${escapeHtml(course.badgeText || ('GATE // ' + course.code))}
                         </span>
                         ${course.isUpdating
-                            ? `<span class="px-2 py-0.5 rounded-md bg-[#050B16]/90 border border-sky-500/30 text-sky-200 text-[11px] font-bold shadow flex items-center gap-1"><i class="fa-solid fa-clock-rotate-left text-sky-400"></i> Đang cập nhật</span>`
+                            ? `<span class="px-2 py-0.5 rounded-md bg-[#050505]/90 border border-[#262626] text-gray-300 text-[11px] font-bold shadow flex items-center gap-1"><i class="fa-solid fa-clock-rotate-left text-mu-red"></i> Đang cập nhật</span>`
                             : recordBadgeHtml}
                     </div>
                     <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 text-xs text-white font-semibold">
                         ${course.isUpdating
-                            ? `<span class="px-2.5 py-0.5 rounded-md bg-[#050B16]/85 border border-sky-500/25 text-sky-200"><i class="fa-solid ${course.icon || 'fa-plane'} text-sky-400 mr-1.5"></i>Đang cập nhật</span>`
+                            ? `<span class="px-2.5 py-0.5 rounded-md bg-black/85 border border-[#262626] text-gray-300"><i class="fa-solid ${course.icon || 'fa-shield-halved'} text-mu-red mr-1.5"></i>Đang cập nhật</span>`
                             : (course.isEssay
-                                ? `<span class="px-2 py-0.5 rounded-md bg-[#050B16]/85 border border-sky-500/25"><i class="fa-solid ${course.icon || 'fa-pen-nib'} text-sky-400 mr-1.5"></i>Tự luận Random</span>
-                                   <span class="px-2 py-0.5 rounded-md bg-[#050B16]/85 border border-sky-500/25 text-white font-bold">${essayTotal} Câu</span>`
-                                : `<span class="px-2 py-0.5 rounded-md bg-[#050B16]/85 border border-sky-500/25"><i class="fa-solid ${course.icon || 'fa-book'} text-sky-400 mr-1.5"></i>${stats.totalChapters} Chương</span>
-                                   <span class="px-2 py-0.5 rounded-md bg-[#050B16]/85 border border-sky-500/25 text-white font-bold">${stats.totalQuestions} Câu</span>`)}
+                                ? `<span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626]"><i class="fa-solid ${course.icon || 'fa-pen-nib'} text-sky-400 mr-1.5"></i>Tự luận Random</span>
+                                   <span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626] text-white font-bold">${essayTotal} Câu</span>`
+                                : `<span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626]"><i class="fa-solid ${course.icon || 'fa-book'} text-mu-red mr-1.5"></i>${stats.totalChapters} Chương</span>
+                                   <span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626] text-white font-bold">${stats.totalQuestions} Câu</span>`)}
                     </div>
                 </div>
 
-                <div class="p-4 sm:p-5 flex-grow flex flex-col justify-between bg-gradient-to-b from-[#0A1628] to-[#060D1A] relative overflow-hidden">
-                    <!-- Aviation Airplane Watermark -->
-                    <svg class="pointer-events-none select-none absolute -right-3 -bottom-3 w-28 h-28 text-sky-300 opacity-[0.045]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                <div class="mu-ticket-perf p-4 sm:p-5 flex-grow flex flex-col justify-between mu-kit-texture relative overflow-hidden">
+                    <!-- 1.2 Trident Watermark (3.5% opacity) -->
+                    <svg class="pointer-events-none select-none absolute -right-4 -bottom-4 w-28 h-28 text-white opacity-[0.035]" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                        <path d="M30 58V14l-4 4V8l6-6 6 6v10l-4-4v44h-4zm-14-8V24l-5-5V11l9 9v24l-4 6zm28 0l-4-6V20l9-9v8l-5 5v26z"/>
                     </svg>
                     <div onclick="navigateToCourse('${course.id}')" class="relative z-10 cursor-pointer min-h-[3.5rem] flex flex-col justify-center">
-                        <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-sky-400/80 mb-0.5 flex items-center gap-1.5">
-                            <i class="fa-solid fa-compass text-[9px]"></i>
-                            <span>FLIGHT BRIEFING</span>
-                        </span>
-                        <h3 class="font-sport text-xl sm:text-2xl font-bold uppercase text-white group-hover:text-sky-300 transition-colors leading-snug tracking-wide line-clamp-2">
+                        <span class="text-[9px] font-bold uppercase tracking-[0.22em] text-mu-gold/80 mb-0.5">OLD TRAFFORD • MATCHDAY</span>
+                        <h3 class="font-sport text-xl sm:text-2xl font-bold uppercase text-white group-hover:text-mu-red transition-colors leading-snug tracking-wide line-clamp-2">
                             ${escapeHtml(course.title)}
                         </h3>
                     </div>
 
-                    <div class="mt-3 pt-3 border-t border-sky-500/20 space-y-2.5 relative z-10">
+                    <div class="mt-3 pt-3 border-t border-mu-border/70 space-y-2.5 relative z-10">
                         ${course.isUpdating
-                            ? `<div class="h-[42px] px-3 rounded-xl bg-[#050B16]/90 border border-amber-400/35 text-amber-300/95 text-xs sm:text-sm font-semibold flex items-center gap-2">
+                            ? `<div class="h-[42px] px-3 rounded-xl bg-mu-black/85 border border-amber-500/35 text-amber-300/95 text-xs sm:text-sm font-semibold flex items-center gap-2">
                                    <i class="fa-solid fa-spinner fa-spin flex-shrink-0"></i>
                                    <span class="truncate">Đang cập nhật nội dung</span>
                                </div>`
                             : (course.isEssay
                                 ? `<div class="h-[42px] flex flex-col justify-center">
-                                       <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
-                                           <span class="text-sky-100/80">Đã luyện: <strong class="text-white">${essayDone}/${essayTotal}</strong></span>
-                                           <span class="text-amber-300 font-sport text-base font-bold">${essayPercent}%</span>
+                                       <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1">
+                                           <span class="text-gray-300">Đã luyện: <strong class="text-white">${essayDone}/${essayTotal}</strong></span>
+                                           <span class="text-mu-gold font-sport text-base font-bold">${essayPercent}%</span>
                                        </div>
-                                       <div class="w-full h-2 bg-[#040914] rounded-full overflow-visible border border-sky-500/25 relative">
-                                           <div class="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-amber-400 rounded-full transition-all duration-500" style="width: ${essayPercent}%"></div>
-                                           <i class="fa-solid fa-plane text-[11px] text-amber-300 drop-shadow-[0_0_6px_rgba(56,189,248,0.85)] absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-500 pointer-events-none" style="left: ${planeLeft}%;"></i>
+                                       <div class="w-full h-2 bg-mu-black rounded-full overflow-hidden border border-mu-border">
+                                           <div class="h-full bg-gradient-to-r from-mu-red to-mu-gold rounded-full transition-all duration-500" style="width: ${essayPercent}%"></div>
                                        </div>
                                    </div>`
                                 : `<div class="h-[42px] flex flex-col justify-center">
-                                       <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
-                                           <span class="text-sky-100/80">Đã xong: <strong class="text-white">${stats.completedChapters}/${stats.totalChapters}</strong></span>
-                                           <span class="text-amber-300 font-sport text-base font-bold">${stats.progressPercent}%</span>
+                                       <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1">
+                                           <span class="text-gray-300">Đã xong: <strong class="text-white">${stats.completedChapters}/${stats.totalChapters}</strong></span>
+                                           <span class="text-mu-gold font-sport text-base font-bold">${stats.progressPercent}%</span>
                                        </div>
-                                       <div class="w-full h-2 bg-[#040914] rounded-full overflow-visible border border-sky-500/25 relative">
-                                           <div class="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-amber-400 rounded-full transition-all duration-500" style="width: ${stats.progressPercent}%"></div>
-                                           <i class="fa-solid fa-plane text-[11px] text-amber-300 drop-shadow-[0_0_6px_rgba(56,189,248,0.85)] absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-500 pointer-events-none" style="left: ${planeLeft}%;"></i>
+                                       <div class="w-full h-2 bg-mu-black rounded-full overflow-hidden border border-mu-border">
+                                           <div class="h-full bg-gradient-to-r from-mu-red to-mu-gold rounded-full transition-all duration-500" style="width: ${stats.progressPercent}%"></div>
                                        </div>
                                    </div>`)}
 
-                        <div class="flex items-center justify-between gap-2 bg-[#050B16]/90 px-3 py-2 rounded-xl border border-sky-500/20">
-                            <span id="countdown-badge-${course.id}" class="text-xs font-semibold text-sky-100/90 truncate"></span>
-                            <button type="button" onclick="openExamDateModal('${course.id}')" title="Cài đặt ngày giờ thi" class="mu-tactile-btn text-xs font-bold text-sky-100 hover:text-amber-300 flex-shrink-0 px-2 py-1 rounded-lg bg-[#0B192E] hover:bg-sky-900/50 border border-sky-500/30 transition-colors">
-                                <i class="fa-solid fa-pen mr-1 text-amber-300"></i>Lịch thi
+                        <div class="flex items-center justify-between gap-2 bg-mu-black/85 px-3 py-2 rounded-xl border border-mu-border">
+                            <span id="countdown-badge-${course.id}" class="text-xs font-semibold text-gray-200 truncate"></span>
+                            <button type="button" onclick="openExamDateModal('${course.id}')" title="Cài đặt ngày giờ thi" class="mu-tactile-btn text-xs font-bold text-white hover:text-mu-gold flex-shrink-0 px-2 py-1 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border transition-colors">
+                                <i class="fa-solid fa-pen mr-1 text-mu-gold"></i>Lịch thi
                             </button>
                         </div>
 
-                        <button type="button" onclick="navigateToCourse('${course.id}')" class="mu-tactile-btn w-full py-2.5 px-4 rounded-xl ${course.isUpdating ? 'bg-[#0B192E] hover:bg-sky-950 border border-amber-400/50 text-amber-300' : 'bg-sky-600 hover:bg-sky-500 border border-sky-300/30 text-white shadow-[0_8px_22px_-6px_rgba(14,165,233,0.6)]'} font-bold text-sm sm:text-base uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                        <button type="button" onclick="navigateToCourse('${course.id}')" class="mu-tactile-btn w-full py-2.5 px-4 rounded-xl ${course.isUpdating ? 'bg-mu-card hover:bg-mu-hover border border-amber-400/50 text-amber-300' : 'bg-mu-red hover:bg-mu-redDark border border-mu-gold/40 text-white shadow-mu-glow'} font-bold text-sm sm:text-base uppercase tracking-wider transition-all flex items-center justify-center gap-2">
                             <span>${course.isUpdating ? 'Đang cập nhật' : 'ÔN TẬP'}</span>
                             <i class="fa-solid ${course.isUpdating ? 'fa-clock' : 'fa-arrow-right'} text-xs"></i>
                         </button>
