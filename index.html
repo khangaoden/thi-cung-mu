@@ -1510,7 +1510,7 @@
                             <div class="relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center">
                                 <svg class="w-full h-full -rotate-90 drop-shadow-[0_0_14px_rgba(251,225,34,0.3)]" viewBox="0 0 128 128">
                                     <circle cx="64" cy="64" r="54" stroke="rgba(255,255,255,0.09)" stroke-width="10" fill="none"></circle>
-                                    <circle id="mock-result-ring-circle" cx="64" cy="64" r="54" stroke="#FBE122" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="339.292" stroke-dashoffset="339.292" style="transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;"></circle>
+                                    <circle id="mock-result-ring-circle" cx="64" cy="64" r="54" stroke="#FBE122" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="339.292" stroke-dashoffset="339.292" style="transition: stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s ease;"></circle>
                                 </svg>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center">
                                     <span class="text-[10px] uppercase tracking-widest font-bold text-mu-muted">Hệ 10</span>
@@ -5962,7 +5962,7 @@
             const startTime = performance.now();
             const step = (now) => {
                 const progress = Math.min(1, (now - startTime) / durationMs);
-                const eased = 1 - Math.pow(1 - progress, 3);
+                const eased = durationMs >= 1500 ? (1 - Math.pow(1 - progress, 4)) : (1 - Math.pow(1 - progress, 3));
                 const current = startVal + (endVal - startVal) * eased;
                 el.textContent = formatter(current);
                 if (progress < 1) {
@@ -7147,7 +7147,7 @@
             if (newRecordBadge) newRecordBadge.classList.toggle('hidden', !isNewRecord);
 
             const score10El = document.getElementById('mock-result-score10');
-            animateNumberValue(score10El, 0, score10, 1200, v => v.toFixed(2));
+            animateNumberValue(score10El, 0, score10, 1800, v => v.toFixed(2));
             // 5.3 Heritage Gold (#FBE122) reserved for 9.0-10.0 milestone or new personal record
             if (score10 >= 9.0 || isNewRecord) {
                 score10El.classList.remove('text-white');
@@ -7159,11 +7159,14 @@
 
             const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
             const percentEl = document.getElementById('mock-result-percent');
-            if (percentEl) animateNumberValue(percentEl, 0, percent, 1200, v => `${Math.round(v)}%`);
+            if (percentEl) animateNumberValue(percentEl, 0, percent, 1800, v => `${Math.round(v)}%`);
             const ringEl = document.getElementById('mock-result-ring-circle');
             if (ringEl) {
                 const circumference = 339.292;
+                ringEl.style.transition = 'none';
                 ringEl.style.strokeDashoffset = circumference;
+                void ringEl.getBoundingClientRect();
+                ringEl.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s ease';
                 const ringColor = (score10 >= 9.0 || isNewRecord) ? '#FBE122' : (score10 >= 7.0 ? '#10B981' : (score10 >= 5.0 ? '#F59E0B' : '#EF4444'));
                 ringEl.setAttribute('stroke', ringColor);
                 requestAnimationFrame(() => {
@@ -7171,7 +7174,8 @@
                 });
             }
 
-            document.getElementById('mock-result-correct-fraction').textContent = `${correctCount} / ${total}`;
+            const fracEl = document.getElementById('mock-result-correct-fraction');
+            if (fracEl) animateNumberValue(fracEl, 0, correctCount, 1800, v => `${Math.round(v)} / ${total}`);
             document.getElementById('mock-result-time-taken').textContent = `${mm}:${ss}`;
 
             const tierBadge = document.getElementById('mock-player-tier-badge');
@@ -7212,7 +7216,18 @@
                 bannerClass = 'mt-5 max-w-3xl mx-auto rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 bg-red-950/50 border-2 border-mu-red shadow-mu-glow relative overflow-hidden';
             }
 
-            if (playerBanner) playerBanner.className = bannerClass.replace('px-4 py-3.5 sm:px-6 sm:py-4', 'p-4 sm:p-5 text-left');
+            if (playerBanner) {
+                if (window._mockBannerRevealTimer) clearTimeout(window._mockBannerRevealTimer);
+                playerBanner.className = bannerClass.replace('px-4 py-3.5 sm:px-6 sm:py-4', 'p-4 sm:p-5 text-left');
+                playerBanner.style.transition = 'none';
+                playerBanner.style.opacity = '0';
+                playerBanner.style.transform = 'translateY(12px) scale(0.97)';
+                window._mockBannerRevealTimer = setTimeout(() => {
+                    playerBanner.style.transition = 'opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+                    playerBanner.style.opacity = '1';
+                    playerBanner.style.transform = 'translateY(0) scale(1)';
+                }, 1820);
+            }
             tierBadge.className = badgeClass;
             tierBadge.textContent = tierLabel;
             bannerText.textContent = `Bạn ngang trình độ của ${selectedPlayer}`;
