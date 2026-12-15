@@ -3999,7 +3999,8 @@
                 description: 'Đang cập nhật ngân hàng câu hỏi và tài liệu ôn tập...',
                 isUpdating: true,
                 icon: 'fa-plane-departure',
-                coverImage: 'https://cdn.baothainguyen.vn/w2000/e7837c027f6ecd14017ffa4e5f2a0e34/082023/1_20230830153330.jpg',
+                coverImage: 'https://bcp.cdnchinhphu.vn/334894974524682240/2023/8/29/image00120230707091657-1693283365965712591115.jpg',
+                coverPosition: '50% 38%',
                 chapters: []
             },
             {
@@ -5313,7 +5314,7 @@
                     : '');
             card.innerHTML = `
                 <div onclick="navigateToCourse('${course.id}')" class="relative aspect-[16/9] w-full overflow-hidden cursor-pointer bg-mu-black flex-shrink-0">
-                    <img src="${coverSrc}" alt="${escapeHtml(course.title)}" onerror="this.onerror=null;this.src='${ASSETS_CONFIG.courseCoverFallback}'" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    <img src="${coverSrc}" alt="${escapeHtml(course.title)}" onerror="this.onerror=null;this.src='${ASSETS_CONFIG.courseCoverFallback}'" style="object-position: ${escapeHtml(course.coverPosition || '50% 50%')};" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0" style="background: linear-gradient(to top, #0B0B0D 4%, rgba(5,5,5,0.68) 48%, rgba(5,5,5,0.22) 100%);"></div>
                     <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 flex-wrap">
                         <span class="px-2.5 py-0.5 rounded-md bg-mu-red text-white text-[10px] font-extrabold uppercase tracking-widest shadow border border-white/15">
