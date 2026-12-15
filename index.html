@@ -492,7 +492,7 @@
         .atc-flight-track {
             width: 100%;
             height: 1px;
-            background: repeating-linear-gradient(90deg, rgba(16, 185, 129, 0.28) 0 10px, transparent 10px 20px);
+            background: repeating-linear-gradient(90deg, rgba(218, 41, 28, 0.38) 0 10px, transparent 10px 20px);
         }
         .atc-flight-target {
             position: absolute;
@@ -1065,9 +1065,9 @@
                 <div class="atc-flight-divider border-t border-white/5" aria-hidden="true">
                     <div class="atc-flight-track"></div>
                     <div class="atc-flight-target">
-                        <span class="w-24 h-[2px] rounded-full bg-gradient-to-r from-transparent via-emerald-400/70 to-sky-400 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
-                        <span class="font-mono text-[9px] font-bold tracking-wider text-emerald-400/90 bg-black/80 px-1.5 py-0.5 rounded border border-emerald-500/30">ATC • FL350</span>
-                        <i class="fa-solid fa-plane text-[11px] text-emerald-400 drop-shadow-[0_0_6px_rgba(16,185,129,0.85)]"></i>
+                        <span class="w-24 h-[2px] rounded-full bg-gradient-to-r from-transparent via-mu-red to-mu-gold shadow-[0_0_10px_rgba(218,41,28,0.85)]"></span>
+                        <span id="atc-flight-callsign" class="font-mono text-[9px] font-bold tracking-wider text-white bg-mu-red/90 px-1.5 py-0.5 rounded border border-mu-gold/40 shadow-[0_0_8px_rgba(218,41,28,0.6)]">MUN • FL---</span>
+                        <i class="fa-solid fa-plane text-[11px] text-mu-red drop-shadow-[0_0_8px_rgba(218,41,28,0.95)]"></i>
                     </div>
                 </div>
             </div>
@@ -1084,7 +1084,7 @@
                         </h2>
                     </div>
                     <div class="flex flex-col sm:items-end gap-1.5">
-                        <div class="atc-compass-tape pb-1.5 flex items-center gap-3 font-mono text-[10px] tracking-[0.22em] text-emerald-400/80 select-none">
+                        <div class="atc-compass-tape pb-1.5 flex items-center gap-3 font-mono text-[10px] tracking-[0.22em] text-mu-red/90 select-none">
                             <span>240</span>
                             <span class="text-white/40">|</span>
                             <span class="text-mu-gold font-bold">RWY 25L / 25R</span>
@@ -8031,6 +8031,15 @@
             rankEl.textContent = `#${data.rank}`;
             ptsEl.textContent = `${data.points} đ`;
             metaEl.textContent = `Vòng ${data.played}`;
+
+            const atcBadgeEl = document.getElementById('atc-flight-callsign');
+            if (atcBadgeEl) {
+                const rankNum = parseInt(data.rank, 10);
+                const flLabel = Number.isFinite(rankNum) && rankNum > 0
+                    ? `FL${String(rankNum * 10).padStart(3, '0')}`
+                    : 'FL---';
+                atcBadgeEl.textContent = `MUN • ${flLabel}`;
+            }
         }
 
         function renderManUtdUclStandingUI(data) {
