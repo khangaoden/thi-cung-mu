@@ -2381,6 +2381,73 @@
         </div>
     </div>
 
+    <!-- Modal Cài Đặt Nhanh Trước Khi Thi Thử (50 / 60 / 80 câu) -->
+    <div id="mock-config-modal" onclick="if(event.target===this) closeMockConfigModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-mu-card border-2 border-mu-red/80 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl animate-view relative overflow-hidden my-auto">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-mu-red via-mu-gold to-mu-red"></div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-xl bg-mu-red/20 border border-mu-red text-mu-gold flex items-center justify-center text-lg flex-shrink-0">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-sport text-2xl sm:text-3xl font-bold uppercase text-white leading-none">Cài Đặt Đề Thi Thử</h3>
+                        <p id="mock-config-course-name" class="text-xs text-mu-gold font-semibold truncate mt-1">Tên môn học</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMockConfigModal()" class="text-mu-muted hover:text-white text-lg p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-mu-muted mb-2.5">
+                        Chọn nhanh số lượng câu hỏi &amp; thời gian
+                    </label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" id="mock-cfg-count-50" onclick="selectMockConfigCount(50)" class="p-3 rounded-xl border-2 text-center transition-all">
+                            <span class="font-sport text-2xl sm:text-3xl font-bold block leading-none">50</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider block mt-1">60 phút</span>
+                        </button>
+                        <button type="button" id="mock-cfg-count-60" onclick="selectMockConfigCount(60)" class="p-3 rounded-xl border-2 text-center transition-all">
+                            <span class="font-sport text-2xl sm:text-3xl font-bold block leading-none">60</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider block mt-1">70 phút</span>
+                        </button>
+                        <button type="button" id="mock-cfg-count-80" onclick="selectMockConfigCount(80)" class="p-3 rounded-xl border-2 text-center transition-all">
+                            <span class="font-sport text-2xl sm:text-3xl font-bold block leading-none">80</span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider block mt-1">90 phút</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-mu-muted">Phạm vi chương ra đề</span>
+                        <div class="flex items-center gap-2 text-[11px] font-bold">
+                            <button type="button" onclick="toggleAllMockConfigChapters(true)" class="text-mu-gold hover:underline">Chọn tất cả</button>
+                            <span class="text-mu-border">|</span>
+                            <button type="button" onclick="toggleAllMockConfigChapters(false)" class="text-mu-muted hover:text-white">Bỏ chọn</button>
+                        </div>
+                    </div>
+                    <div id="mock-config-chapters-list" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
+                </div>
+
+                <div id="mock-config-pool-summary" class="px-3.5 py-2.5 rounded-xl bg-mu-black/90 border border-mu-border text-xs text-gray-200 flex items-center gap-2"></div>
+            </div>
+
+            <div class="mt-5 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+                <button type="button" onclick="closeMockConfigModal()" class="px-4 py-2.5 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-border text-xs sm:text-sm font-semibold text-gray-200 hover:text-white transition-colors">
+                    Hủy
+                </button>
+                <button type="button" id="btn-mock-config-start" onclick="confirmAndLaunchMockTest()" class="px-5 py-2.5 rounded-xl bg-mu-red hover:bg-mu-redDark border border-mu-gold/70 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-mu-glow transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-trophy text-mu-gold"></i>
+                    <span>Bắt đầu vào thi</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Tiểu Sử GOAT tại Manchester United -->
     <div id="goat-bio-modal" onclick="if(event.target===this) closeGoatBioModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-[#111115] border-2 border-mu-gold/80 rounded-2xl max-w-3xl w-full shadow-[0_25px_70px_rgba(218,41,28,0.45)] animate-view relative overflow-hidden my-auto">
@@ -7152,11 +7219,26 @@
             const card = document.createElement('div');
             card.className = 'group bg-[#0B0B0D] border border-[#262626] hover:border-mu-red rounded-2xl overflow-hidden shadow-xl hover:shadow-mu-glow transition-all duration-300 flex flex-col h-full';
             const bestIsGold = mockHist && Number(mockHist.bestScore10) >= 9.0;
-            const recordBadgeHtml = course.isEssay
-                ? ''
-                : (mockHist
-                    ? `<span class="px-2.5 py-0.5 rounded-md bg-[#050505]/95 border ${bestIsGold ? 'border-[#FBE122] text-[#FBE122]' : 'border-mu-red text-white'} text-[11px] font-bold uppercase tracking-wider shadow">Kỷ lục: ${Number(mockHist.bestScore10).toFixed(2)} đ</span>`
-                    : '');
+            const mockDraft = getMockDraftsMap()[course.id];
+            const chapterDrafts = getChapterDraftsMap();
+            const inProgressCh = (course.chapters || []).find(ch => {
+                const d = chapterDrafts[ch.id];
+                return d && Array.isArray(d.questions) && d.questions.length > 0 && d.currentIndex < d.questions.length;
+            });
+            let recordBadgeHtml = '';
+            if (!course.isEssay) {
+                if (mockDraft && mockDraft.secondsLeft > 0) {
+                    const mm = String(Math.floor(mockDraft.secondsLeft / 60)).padStart(2, '0');
+                    const ss = String(mockDraft.secondsLeft % 60).padStart(2, '0');
+                    recordBadgeHtml = `<span class="px-2.5 py-0.5 rounded-md bg-amber-950/95 border border-mu-gold text-mu-gold text-[11px] font-bold tracking-wider shadow flex items-center gap-1"><i class="fa-solid fa-clock-rotate-left"></i> Thi dở (${mm}:${ss})</span>`;
+                } else if (inProgressCh) {
+                    const d = chapterDrafts[inProgressCh.id];
+                    const doneNum = Math.min(d.questions.length, (d.answered ? d.currentIndex + 1 : d.currentIndex));
+                    recordBadgeHtml = `<span class="px-2.5 py-0.5 rounded-md bg-amber-950/95 border border-mu-gold text-mu-gold text-[11px] font-bold tracking-wider shadow flex items-center gap-1"><i class="fa-solid fa-bookmark"></i> Đang ôn: ${doneNum}/${d.questions.length}</span>`;
+                } else if (mockHist) {
+                    recordBadgeHtml = `<span class="px-2.5 py-0.5 rounded-md bg-[#050505]/95 border ${bestIsGold ? 'border-[#FBE122] text-[#FBE122]' : 'border-mu-red text-white'} text-[11px] font-bold uppercase tracking-wider shadow">Kỷ lục: ${Number(mockHist.bestScore10).toFixed(2)} đ</span>`;
+                }
+            }
             card.innerHTML = `
                 <div onclick="navigateToCourse('${course.id}')" class="relative aspect-[16/9] w-full overflow-hidden cursor-pointer bg-mu-black flex-shrink-0">
                     <img src="${coverSrc}" alt="${escapeHtml(course.title)}" onerror="this.onerror=null;this.src='${ASSETS_CONFIG.courseCoverFallback}'" style="object-position: ${escapeHtml(course.coverPosition || '50% 50%')};" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -7439,11 +7521,14 @@
                 const prog = appState.progress[ch.id];
                 const draft = chapterDrafts[ch.id];
                 const isDone = !!(prog && prog.completed);
-                const hasDraft = !!(draft && Array.isArray(draft.questions) && draft.currentIndex < draft.questions.length);
+                const draftDoneCount = draft && Array.isArray(draft.questions)
+                    ? Math.min(draft.questions.length, draft.answered ? (draft.currentIndex + 1) : draft.currentIndex)
+                    : 0;
+                const hasDraft = !!(draft && Array.isArray(draft.questions) && draft.questions.length > 0 && draftDoneCount < draft.questions.length && (draftDoneCount > 0 || draft.currentIndex > 0));
 
                 let statusHtml = `<span class="px-2.5 py-1 rounded-lg bg-mu-black border border-mu-border text-mu-muted text-xs font-semibold">Chưa làm</span>`;
                 if (hasDraft) {
-                    statusHtml = `<span class="px-2.5 py-1 rounded-lg bg-mu-gold/20 border border-mu-gold text-mu-gold text-xs font-bold"><i class="fa-solid fa-bookmark mr-1"></i>Đang làm dở: Câu ${draft.currentIndex + 1}/${draft.questions.length}</span>`;
+                    statusHtml = `<span class="px-2.5 py-1 rounded-lg bg-mu-gold/20 border border-mu-gold text-mu-gold text-xs font-bold"><i class="fa-solid fa-bookmark mr-1"></i>Đang làm dở: ${draftDoneCount}/${draft.questions.length} câu</span>`;
                 } else if (isDone) {
                     statusHtml = `<span class="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/60 text-emerald-400 text-xs font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Kỷ lục: ${prog.highScore}% (${prog.bestCorrect}/${prog.total})</span>`;
                 }
@@ -7478,17 +7563,21 @@
 
         function handleChapterQuizClick(courseId, chapterId) {
             const draft = getChapterDraftsMap()[chapterId];
-            if (draft && Array.isArray(draft.questions) && draft.questions.length > 0 && draft.currentIndex < draft.questions.length) {
+            const draftDoneCount = draft && Array.isArray(draft.questions)
+                ? Math.min(draft.questions.length, draft.answered ? (draft.currentIndex + 1) : draft.currentIndex)
+                : 0;
+            if (draft && Array.isArray(draft.questions) && draft.questions.length > 0 && draftDoneCount > 0 && draftDoneCount < draft.questions.length) {
                 appState.currentCourseId = courseId;
                 appState.pendingDraftChapterId = chapterId;
 
                 const course = COURSES_DATA.find(c => c.id === courseId);
                 const chapter = course?.chapters.find(ch => ch.id === chapterId);
                 document.getElementById('chapter-draft-modal-title').textContent = `Tiếp tục ${chapter ? chapter.number : 'chương'} đang làm dở?`;
-                document.getElementById('chapter-draft-modal-desc').innerHTML = `Bạn đã hoàn thành <strong class="text-mu-gold">${draft.currentIndex}/${draft.questions.length} câu</strong> (đúng <strong class="text-emerald-400">${draft.correctCount || 0}</strong> câu). Bạn muốn tiếp tục hay làm lại từ đầu?`;
+                document.getElementById('chapter-draft-modal-desc').innerHTML = `Bạn đã làm <strong class="text-mu-gold">${draftDoneCount}/${draft.questions.length} câu</strong> (đúng <strong class="text-emerald-400">${draft.correctCount || 0}</strong> câu). Bạn muốn tiếp tục hay làm lại từ đầu?`;
                 document.getElementById('chapter-draft-modal').classList.remove('hidden');
                 return;
             }
+            if (draft) deleteChapterDraftFromStorage(chapterId);
             startChapterQuiz(courseId, chapterId);
         }
 
@@ -7509,9 +7598,18 @@
             appState.currentChapterId = chapterId;
             document.getElementById('shuffle-toggle').checked = !!draft.shuffleEnabled;
 
+            const resumeIdx = draft.answered ? ((draft.currentIndex || 0) + 1) : (draft.currentIndex || 0);
+            const syncedQuestions = syncQuestionAnswersWithSource(draft.questions);
+
+            if (resumeIdx >= syncedQuestions.length) {
+                deleteChapterDraftFromStorage(chapterId);
+                startChapterQuiz(courseId, chapterId);
+                return;
+            }
+
             appState.quiz = {
-                questions: syncQuestionAnswersWithSource(draft.questions),
-                currentIndex: Math.min(draft.currentIndex || 0, draft.questions.length - 1),
+                questions: syncedQuestions,
+                currentIndex: resumeIdx,
                 correctCount: draft.correctCount || 0,
                 wrongQuestions: draft.wrongQuestions || [],
                 answered: false,
@@ -8357,6 +8455,7 @@
             document.getElementById('quiz-live-score').innerHTML = `Đúng hiện tại: <strong class="text-emerald-400">${qState.correctCount}</strong>`;
             document.getElementById('btn-next-text').textContent = (qState.currentIndex + 1 >= qState.questions.length) ? 'Xem kết quả' : 'Câu tiếp theo';
             feedbackBox.classList.remove('hidden');
+            if (!qState.isRetryWrongMode) saveChapterDraftToStorage();
             recordDailyStudyStreak();
         }
 
@@ -8455,13 +8554,19 @@
             if (!appState.currentChapterId || appState.currentChapterId === 'var-room' || appState.quiz.isRetryWrongMode) return;
             try {
                 const map = getChapterDraftsMap();
-                map[appState.currentChapterId] = {
-                    questions: appState.quiz.questions,
-                    currentIndex: appState.quiz.currentIndex,
-                    correctCount: appState.quiz.correctCount,
-                    wrongQuestions: appState.quiz.wrongQuestions,
-                    shuffleEnabled: appState.quiz.shuffleEnabled
-                };
+                const doneCount = appState.quiz.answered ? (appState.quiz.currentIndex + 1) : appState.quiz.currentIndex;
+                if (doneCount <= 0) {
+                    delete map[appState.currentChapterId];
+                } else {
+                    map[appState.currentChapterId] = {
+                        questions: appState.quiz.questions,
+                        currentIndex: appState.quiz.currentIndex,
+                        answered: !!appState.quiz.answered,
+                        correctCount: appState.quiz.correctCount,
+                        wrongQuestions: appState.quiz.wrongQuestions,
+                        shuffleEnabled: appState.quiz.shuffleEnabled
+                    };
+                }
                 localStorage.setItem(STORAGE_KEYS.CHAPTER_DRAFTS, JSON.stringify(map));
             } catch (e) {}
         }
@@ -8512,18 +8617,15 @@
             } catch (e) {}
         }
 
+        const MOCK_DURATION_BY_COUNT = { 50: 3600, 60: 4200, 80: 5400 };
+        let mockConfigState = { courseId: null, count: 50, selectedChapterIds: [] };
+
         function startCourseMockTest(forceFresh = false) {
             const course = COURSES_DATA.find(c => c.id === appState.currentCourseId);
             if (!course || course.isUpdating) return;
 
-            const allPool = [];
-            course.chapters.forEach(ch => {
-                if (ch.excludeFromMock) return;
-                ch.questions.forEach(q => {
-                    allPool.push({ ...q, chapterTitle: `${ch.number}: ${ch.title}` });
-                });
-            });
-            if (allPool.length === 0) return;
+            const mockChapters = (course.chapters || []).filter(ch => !ch.excludeFromMock && ch.questions && ch.questions.length > 0);
+            if (mockChapters.length === 0) return;
 
             const existingDraft = getMockDraftsMap()[course.id];
             if (!forceFresh && existingDraft && Array.isArray(existingDraft.questions) && existingDraft.questions.length > 0 && existingDraft.secondsLeft > 0) {
@@ -8535,20 +8637,137 @@
                 return;
             }
 
+            openMockConfigModal(course);
+        }
+
+        function openMockConfigModal(course) {
+            const mockChapters = (course.chapters || []).filter(ch => !ch.excludeFromMock && ch.questions && ch.questions.length > 0);
+            mockConfigState.courseId = course.id;
+            mockConfigState.selectedChapterIds = mockChapters.map(ch => ch.id);
+            if (![50, 60, 80].includes(mockConfigState.count)) mockConfigState.count = 50;
+
+            document.getElementById('mock-config-course-name').textContent = course.title;
+            renderMockConfigChapters(mockChapters);
+            selectMockConfigCount(mockConfigState.count);
+            document.getElementById('mock-config-modal').classList.remove('hidden');
+        }
+
+        function closeMockConfigModal() {
+            document.getElementById('mock-config-modal').classList.add('hidden');
+        }
+
+        function selectMockConfigCount(count) {
+            mockConfigState.count = count;
+            [50, 60, 80].forEach(n => {
+                const btn = document.getElementById(`mock-cfg-count-${n}`);
+                if (!btn) return;
+                if (n === count) {
+                    btn.className = 'p-3 rounded-xl border-2 border-mu-gold bg-mu-red text-white shadow-mu-glow text-center transition-all';
+                } else {
+                    btn.className = 'p-3 rounded-xl border-2 border-mu-border bg-mu-black hover:bg-mu-hover text-gray-300 hover:text-white text-center transition-all';
+                }
+            });
+            updateMockConfigPoolSummary();
+        }
+
+        function renderMockConfigChapters(mockChapters) {
+            const box = document.getElementById('mock-config-chapters-list');
+            if (!box) return;
+            box.innerHTML = mockChapters.map(ch => {
+                const checked = mockConfigState.selectedChapterIds.includes(ch.id);
+                return `
+                    <label class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-mu-black/80 hover:bg-mu-hover border border-mu-border cursor-pointer text-xs select-none">
+                        <span class="flex items-center gap-2 min-w-0">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMockConfigChapter('${ch.id}', this.checked)" class="accent-mu-red w-4 h-4 flex-shrink-0">
+                            <span class="font-bold text-mu-gold flex-shrink-0">${escapeHtml(ch.number)}</span>
+                            <span class="text-gray-200 truncate">${escapeHtml(ch.title)}</span>
+                        </span>
+                        <span class="text-[11px] text-mu-muted font-semibold whitespace-nowrap flex-shrink-0">${ch.questions.length} câu</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function toggleMockConfigChapter(chapterId, checked) {
+            if (checked) {
+                if (!mockConfigState.selectedChapterIds.includes(chapterId)) mockConfigState.selectedChapterIds.push(chapterId);
+            } else {
+                mockConfigState.selectedChapterIds = mockConfigState.selectedChapterIds.filter(id => id !== chapterId);
+            }
+            updateMockConfigPoolSummary();
+        }
+
+        function toggleAllMockConfigChapters(selectAll) {
+            const course = COURSES_DATA.find(c => c.id === mockConfigState.courseId);
+            if (!course) return;
+            const mockChapters = (course.chapters || []).filter(ch => !ch.excludeFromMock && ch.questions && ch.questions.length > 0);
+            mockConfigState.selectedChapterIds = selectAll ? mockChapters.map(ch => ch.id) : [];
+            renderMockConfigChapters(mockChapters);
+            updateMockConfigPoolSummary();
+        }
+
+        function updateMockConfigPoolSummary() {
+            const course = COURSES_DATA.find(c => c.id === mockConfigState.courseId);
+            const sumEl = document.getElementById('mock-config-pool-summary');
+            const startBtn = document.getElementById('btn-mock-config-start');
+            if (!course || !sumEl) return;
+
+            let poolCount = 0;
+            (course.chapters || []).forEach(ch => {
+                if (!ch.excludeFromMock && mockConfigState.selectedChapterIds.includes(ch.id)) {
+                    poolCount += (ch.questions || []).length;
+                }
+            });
+
+            if (poolCount === 0) {
+                sumEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-mu-red"></i><span class="text-red-300 font-semibold">Hãy chọn ít nhất 1 chương để tạo đề thi.</span>`;
+                if (startBtn) { startBtn.disabled = true; startBtn.classList.add('opacity-40', 'pointer-events-none'); }
+                return;
+            }
+            if (startBtn) { startBtn.disabled = false; startBtn.classList.remove('opacity-40', 'pointer-events-none'); }
+
+            const targetCount = mockConfigState.count || 50;
+            const actualCount = Math.min(targetCount, poolCount);
+            const mins = Math.round((MOCK_DURATION_BY_COUNT[targetCount] || 3600) / 60);
+            if (poolCount < targetCount) {
+                sumEl.innerHTML = `<i class="fa-solid fa-circle-info text-mu-gold"></i><span>Ngân hàng đã chọn có <strong class="text-white">${poolCount} câu</strong> → sẽ tạo đề <strong class="text-mu-gold">${actualCount} câu</strong> (${mins} phút).</span>`;
+            } else {
+                sumEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>Sẵn sàng trộn ngẫu nhiên <strong class="text-mu-gold">${actualCount} câu</strong> từ nguồn ${poolCount} câu • Thời gian <strong class="text-white">${mins} phút</strong>.</span>`;
+            }
+        }
+
+        function confirmAndLaunchMockTest() {
+            const course = COURSES_DATA.find(c => c.id === mockConfigState.courseId);
+            if (!course) return;
+
+            const allPool = [];
+            (course.chapters || []).forEach(ch => {
+                if (ch.excludeFromMock || !mockConfigState.selectedChapterIds.includes(ch.id)) return;
+                ch.questions.forEach(q => {
+                    allPool.push({ ...q, chapterTitle: `${ch.number}: ${ch.title}` });
+                });
+            });
+            if (allPool.length === 0) return;
+
+            closeMockConfigModal();
             deleteMockDraftFromStorage(course.id);
-            const selected = buildPreparedChapterQuestions(shuffleArray(allPool).slice(0, 50), true);
+
+            const targetCount = mockConfigState.count || 50;
+            const durationSec = MOCK_DURATION_BY_COUNT[targetCount] || 3600;
+            const selected = buildPreparedChapterQuestions(shuffleArray(allPool).slice(0, targetCount), true);
 
             appState.mockTest = {
                 active: true,
                 submitted: false,
                 courseId: course.id,
+                targetCount: targetCount,
                 questions: selected,
                 userAnswers: {},
                 flagged: {},
                 currentIndex: 0,
                 pageSize: 5,
-                secondsLeft: 3600,
-                totalDurationSec: 3600,
+                secondsLeft: durationSec,
+                totalDurationSec: durationSec,
                 timerInterval: null,
                 reviewFilter: 'all'
             };
@@ -8597,8 +8816,9 @@
             document.getElementById('mock-course-title').textContent = course.title;
 
             const infoBanner = document.getElementById('mock-info-banner');
-            if (appState.mockTest.questions.length < 50) {
-                document.getElementById('mock-info-banner-text').textContent = `Đề thi gồm ${appState.mockTest.questions.length} câu hỏi có sẵn trong ngân hàng môn học.`;
+            const desiredCount = appState.mockTest.targetCount || appState.mockTest.questions.length;
+            if (appState.mockTest.questions.length < desiredCount) {
+                document.getElementById('mock-info-banner-text').textContent = `Đề thi gồm ${appState.mockTest.questions.length} câu hỏi tối đa có sẵn trong các chương đã chọn.`;
                 infoBanner.classList.remove('hidden');
             } else {
                 infoBanner.classList.add('hidden');
@@ -10748,6 +10968,13 @@
             ripple.style.top = `${e.clientY - rect.top}px`;
             btn.appendChild(ripple);
             setTimeout(() => ripple.remove(), 600);
+        });
+
+        window.addEventListener('beforeunload', () => {
+            if (!document.getElementById('view-quiz')?.classList.contains('hidden')) {
+                saveChapterDraftToStorage();
+            }
+            saveMockDraftToStorage();
         });
 
         function syncNavbarActiveState() {
