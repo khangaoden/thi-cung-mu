@@ -3994,7 +3994,7 @@
                 id: 'airport-operations',
                 code: 'APT-ANNEX14',
                 badgeText: 'Annex 14',
-                semester: 'Học kỳ 4',
+                semester: 'Học kỳ 1',
                 title: 'Sân bay',
                 description: 'Tổng hợp 396 câu hỏi trắc nghiệm ôn tập 5 chương môn Sân bay (theo chuẩn ICAO Annex 14 & QCVN).',
                 icon: 'fa-plane-departure',
@@ -5835,6 +5835,11 @@
             COURSES_DATA.forEach(c => {
                 const sem = c.semester || 'Học kỳ khác';
                 if (!semesters.includes(sem)) semesters.push(sem);
+            });
+            semesters.sort((a, b) => {
+                const na = parseInt((a.match(/\d+/) || ['999'])[0], 10);
+                const nb = parseInt((b.match(/\d+/) || ['999'])[0], 10);
+                return na !== nb ? na - nb : a.localeCompare(b);
             });
 
             if (filterContainer) {
