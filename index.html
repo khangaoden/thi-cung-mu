@@ -7046,14 +7046,17 @@
             'ft': {
                 name: 'ft',
                 anchors: ['ft', 'feet'],
-                mustOneOf: ['chieu cao', 'do cao', 'bo', 'feet'],
-                clashes: [{ target: 'GNSS / GBAS / ILS', tokens: ['ve tinh', 'ha canh', 'mat dat'] }]
+                mustOneOf: ['bo', 'bang bo', 'foot'],
+                forbidden: ['bang met', 'don vi met', 'met', 'kilomet', 'km', 'cm', 'mm', 'hai ly', 'nm'],
+                clashes: [{ target: 'đơn vị mét / hệ mét', tokens: ['bang met', 'don vi met', 'met'] }]
             },
             'gbas': {
                 name: 'GBAS',
                 anchors: ['gbas'],
-                mustOneOf: ['ground', 'mat dat', 'tang cuong'],
+                mustOneOf: ['mat dat', 'ground based', 'dat tren mat dat'],
+                forbidden: ['tren ve tinh', 'ngoai khong gian'],
                 clashes: [
+                    { target: 'GNSS (hệ thống vệ tinh trên quỹ đạo)', tokens: ['tren ve tinh', 'toan cau'] },
                     { target: 'GP', tokens: ['glide path', 'goc ha canh'] },
                     { target: 'ILS', tokens: ['instrument landing system', 'he thong ha canh bang thiet bi'] }
                 ]
@@ -7462,19 +7465,31 @@
                     swapReason = 'Sai bản chất (Câu 36): Vật thể di động LÀ chướng ngại vật nhưng KHÔNG được coi là có khả năng tạo bóng.';
                 }
 
-                // Kiểm tra lỗi sai chi tiết nhỏ nhưng làm sai bản chất (đối tượng sử dụng, mặt trước/sau, phủ định dấu chấm, chu kỳ năm, phạm vi quốc tế)
+                // Kiểm tra lỗi sai chi tiết nhỏ nhưng làm sai bản chất (đối tượng sử dụng, đơn vị đo, mặt trước/sau, phủ định dấu chấm, chu kỳ năm, phạm vi quốc tế, thông số)
                 const normKpLabel = normalizeVietnameseText(kp.label);
                 let missingRequiredRole = null;
                 if (!swapReason && scopeText) {
                     const expectsPilot = normKpLabel.includes('nguoi lai') || normKpLabel.includes('to lai');
                     if (expectsPilot) {
-                        if (containsWholePhrase(scopeText, 'hanh khach') || containsWholePhrase(scopeText, 'khach di bay') || containsWholePhrase(scopeText, 'nguoi dan')) {
+                        if (containsWholePhrase(scopeText, 'hanh khach') || containsWholePhrase(scopeText, 'khach di bay') || containsWholePhrase(scopeText, 'tiep vien') || containsWholePhrase(scopeText, 'nguoi dan')) {
                             swapReason = `Sai đối tượng tại "${meta.displayName}": tài liệu phục vụ "người lái / tổ lái" (và đơn vị liên quan hoạt động bay), KHÔNG phải "hành khách".`;
                         } else if (!['nguoi lai', 'to lai', 'phi cong', 'to bay'].some(p => containsWholePhrase(scopeText, p))) {
                             missingRequiredRole = 'người lái / tổ lái';
                         }
                     }
 
+                    // Sai đơn vị đo trọng yếu: ft phải bằng "bộ" (không phải "mét" / km / NM); khoảng cách ngắn/sân bay bằng "mét" (không phải feet/NM); khoảng cách trắc địa bằng km hoặc NM
+                    if (!swapReason && normKpLabel.includes('bang bo') && (containsWholePhrase(scopeText, 'met') || containsWholePhrase(scopeText, 'kilomet') || containsWholePhrase(scopeText, 'km') || containsWholePhrase(scopeText, 'hai ly')) && !containsWholePhrase(scopeText, 'bo')) {
+                        swapReason = `Sai đơn vị đo tại "${meta.displayName}": đơn vị ft là "bộ" (foot), KHÔNG phải bằng "mét".`;
+                    }
+                    if (!swapReason && normKpLabel.includes('dung met') && (containsWholePhrase(scopeText, 'feet') || containsWholePhrase(scopeText, 'hai ly')) && !containsWholePhrase(scopeText, 'met')) {
+                        swapReason = `Sai đơn vị đo tại "${meta.displayName}": kích thước sân bay/khoảng cách ngắn phải thể hiện bằng "mét".`;
+                    }
+                    if (!swapReason && (normKpLabel.includes('km hoac nm') || normKpLabel.includes('km hay nm')) && (containsWholePhrase(scopeText, 'feet') || containsWholePhrase(scopeText, 'cm')) && !containsWholePhrase(scopeText, 'km') && !containsWholePhrase(scopeText, 'nm')) {
+                        swapReason = `Sai đơn vị đo tại "${meta.displayName}": khoảng cách trắc địa dùng "km" hoặc "NM".`;
+                    }
+
+                    // Sai cơ quan / vị trí / chữ viết / phông chữ
                     if (!swapReason && normKpLabel.includes('mat truoc') && !normKpLabel.includes('mat sau') && containsWholePhrase(scopeText, 'mat sau') && !containsWholePhrase(scopeText, 'mat truoc')) {
                         swapReason = `Sai vị trí tại "${meta.displayName}": quy định ghi ở "mặt trước", không phải "mặt sau".`;
                     }
@@ -7483,13 +7498,28 @@
                         swapReason = `Sai quy định tại "${meta.displayName}": khi viết tắt KHÔNG được dùng dấu chấm câu.`;
                     }
 
+                    if (!swapReason && normKpLabel.includes('arial') && (containsWholePhrase(scopeText, 'times new roman') || containsWholePhrase(scopeText, 'calibri') || containsWholePhrase(scopeText, 'roboto')) && !containsWholePhrase(scopeText, 'arial')) {
+                        swapReason = `Sai phông chữ tại "${meta.displayName}": phông chữ quy định là Arial (Unicode).`;
+                    }
+
+                    // Sai chu kỳ & thông số (năm, tỷ lệ bản đồ, độ dốc 1.2%, 300m, Tài liệu 8697)
                     const normScopeNum = normalizeEssayNumericZeroes(scopeText);
-                    if (!swapReason && normalizeEssayNumericZeroes(normKpLabel).includes('2 nam') && (containsWholePhrase(normScopeNum, '5 nam') || containsWholePhrase(normScopeNum, '3 nam')) && !containsWholePhrase(normScopeNum, '2 nam')) {
+                    if (!swapReason && normalizeEssayNumericZeroes(normKpLabel).includes('2 nam') && (containsWholePhrase(normScopeNum, '5 nam') || containsWholePhrase(normScopeNum, '3 nam') || containsWholePhrase(normScopeNum, '1 nam')) && !containsWholePhrase(normScopeNum, '2 nam')) {
                         swapReason = `Sai chu kỳ tại "${meta.displayName}": chu kỳ đúng là 02 năm/lần.`;
-                    } else if (!swapReason && normalizeEssayNumericZeroes(normKpLabel).includes('3 nam') && (containsWholePhrase(normScopeNum, '2 nam') || containsWholePhrase(normScopeNum, '5 nam')) && !containsWholePhrase(normScopeNum, '3 nam')) {
+                    } else if (!swapReason && normalizeEssayNumericZeroes(normKpLabel).includes('3 nam') && (containsWholePhrase(normScopeNum, '2 nam') || containsWholePhrase(normScopeNum, '5 nam') || containsWholePhrase(normScopeNum, '1 nam')) && !containsWholePhrase(normScopeNum, '3 nam')) {
                         swapReason = `Sai chu kỳ tại "${meta.displayName}": chu kỳ đúng là 03 năm/lần.`;
-                    } else if (!swapReason && normalizeEssayNumericZeroes(normKpLabel).includes('5 nam') && (containsWholePhrase(normScopeNum, '2 nam') || containsWholePhrase(normScopeNum, '3 nam')) && !containsWholePhrase(normScopeNum, '5 nam')) {
+                    } else if (!swapReason && normalizeEssayNumericZeroes(normKpLabel).includes('5 nam') && (containsWholePhrase(normScopeNum, '2 nam') || containsWholePhrase(normScopeNum, '3 nam') || containsWholePhrase(normScopeNum, '10 nam')) && !containsWholePhrase(normScopeNum, '5 nam')) {
                         swapReason = `Sai chu kỳ tại "${meta.displayName}": chu kỳ đúng là 05 năm/lần.`;
+                    }
+
+                    if (!swapReason && normKpLabel.includes('1,2%') && /\d+(?:[.,]\d+)?%/.test(scopeText) && !scopeText.includes('1,2%') && !scopeText.includes('1.2%')) {
+                        swapReason = `Sai thông số độ dốc tại "${meta.displayName}": giá trị chuẩn là 1,2%.`;
+                    }
+                    if (!swapReason && normKpLabel.includes('300 m') && /\b\d+\s*m\b/.test(scopeText) && !scopeText.includes('300 m') && !scopeText.includes('300m')) {
+                        swapReason = `Sai cự ly tại "${meta.displayName}": chuẩn là 300 m đầu.`;
+                    }
+                    if (!swapReason && normKpLabel.includes('8697') && /\btai lieu\s+\d+\b/.test(scopeText) && !scopeText.includes('8697')) {
+                        swapReason = `Sai mã tài liệu tại "${meta.displayName}": chuẩn là Tài liệu 8697 của ICAO.`;
                     }
 
                     if (!swapReason && normKpLabel.includes('quoc te') && containsWholePhrase(scopeText, 'noi dia') && !containsWholePhrase(scopeText, 'quoc te')) {
@@ -7582,13 +7612,13 @@
 
             return `Bạn là giảng viên chuyên ngành Quản lý Hoạt động bay (Học viện Hàng không Việt Nam) chấm thi tự luận cực kỳ NGHIÊM TÚC và CHÍNH XÁC.
 
-QUY TẮC CHẤM NGHIÊM NGẶT (SOI TỪNG CHI TIẾT NHỎ):
-1. PHÁT HIỆN NHẦM / ĐÁNH TRÁO KHÁI NIỆM: Nếu câu hỏi gồm nhiều khái niệm/chữ tắt (VD: AIC vs AIP, Tu chỉnh AIP vs Bổ sung AIP, SID vs STAR, NDB vs VOR, GP vs LLZ...) và sinh viên gán định nghĩa của khái niệm A cho khái niệm B, PHẢI chấm 0 điểm cho các ý bị nhầm và liệt kê rõ vào "mismatchedPoints". Tuyệt đối không thấy có từ khóa xuất hiện rải rác mà chấm đúng!
-2. SOI LỖI SAI CHI TIẾT / SAI ĐỐI TƯỢNG / SAI THÔNG SỐ (KHÔNG BỎ QUA LỖI NHỎ):
-   - Đối chiếu kỹ ĐỐI TƯỢNG ÁP DỤNG, CƠ QUAN, VỊ TRÍ, CHU KỲ, TỶ LỆ, ĐƠN VỊ ĐO, PHỦ ĐỊNH của từng ý.
-   - Nếu sinh viên chép gần giống đáp án nhưng thay sai 1 từ khóa bản chất (VD: đổi "người lái / tổ lái" thành "hành khách", đổi "mặt trước" thành "mặt sau", đổi "02 năm" thành "05 năm", đổi "quốc tế" thành "nội địa", đổi "không dùng dấu chấm" thành "dùng dấu chấm", đổi "tạo bóng" vs "không tạo bóng"): KHÔNG ĐƯỢC tính đạt ý đó (chấm 0đ cho ý bị sai chi tiết đó) và PHẢI nêu rõ chữ bị sai trong "mismatchedPoints"!
-3. KHÔNG CHO ĐIỂM NẾU CHỈ VIẾT TÊN KHÁI NIỆM: Chỉ viết lại chữ tắt hoặc tiêu đề mà không nêu được nội dung định nghĩa -> 0 điểm ý đó.
-4. Chấp nhận diễn đạt đồng nghĩa đúng chuyên ngành (VD: "phi công / tổ lái" ~ "người lái"), gạch đầu dòng, viết tắt chuẩn hàng không khi ĐÚNG ĐỐI TƯỢNG và ĐÚNG BẢN CHẤT.
+QUY TẮC CHẤM NGHIÊM NGẶT (PHÂN TÍCH TÌM LỖI SAI TRƯỚC KHI CHẤM):
+1. SOI LỖI SAI TỪ KHÓA NGHIÊM TRỌNG / SAI ĐƠN VỊ / SAI ĐỐI TƯỢNG / SAI THÔNG SỐ (KHÔNG BỎ QUA LỖI NHỎ):
+   - Đọc kỹ từng câu sinh viên viết, đối chiếu từng đơn vị đo, đối tượng áp dụng, cơ quan, vị trí, chu kỳ, tỷ lệ, phủ định.
+   - Nếu sinh viên chép gần giống đáp án nhưng thay sai dù chỉ 1 từ khóa bản chất (VD: viết "ft là đơn vị đo độ cao bằng mét" thay vì "bộ", đổi "người lái / tổ lái" thành "hành khách", đổi "mặt trước" thành "mặt sau", đổi "02 năm" thành "05 năm", đổi "quốc tế" thành "nội địa", đổi "không dùng dấu chấm" thành "dùng dấu chấm", đổi "tạo bóng" vs "không tạo bóng"): PHẢI chấm 0 điểm ý bị sai chi tiết đó và ghi rõ vào "mismatchedPoints"!
+2. PHÁT HIỆN NHẦM / ĐÁNH TRÁO KHÁI NIỆM: Nếu câu hỏi gồm nhiều khái niệm/chữ tắt (VD: AIC vs AIP, Tu chỉnh AIP vs Bổ sung AIP, SID vs STAR, NDB vs VOR, GP vs LLZ, GBAS vs GNSS...) và sinh viên gán định nghĩa của khái niệm A cho khái niệm B, PHẢI chấm 0 điểm các ý bị nhầm và liệt kê vào "mismatchedPoints".
+3. KHÔNG CHO ĐIỂM NẾU CHỈ VIẾT TÊN KHÁI NIỆM: Chỉ viết lại chữ tắt hoặc tên tiếng Anh mà không nêu đúng định nghĩa -> 0 điểm ý đó.
+4. LINH HOẠT DIỄN ĐẠT KHI ĐÚNG Ý: Nếu KHÔNG mắc lỗi sai từ khóa nghiêm trọng và sinh viên diễn đạt bằng từ đồng nghĩa chuẩn chuyên ngành ("phi công / tổ lái" ~ "người lái"), gạch đầu dòng hoặc viết tắt chuẩn hàng không đúng bản chất -> VẪN TÍNH ĐỦ ĐIỂM.
 
 CÂU HỎI:
 ${q.question}
@@ -7602,13 +7632,14 @@ ${keyPointsText}
 BÀI LÀM CỦA SINH VIÊN:
 ${userAnswer}
 
-Trả về DUY NHẤT JSON hợp lệ (không markdown):
+Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kết luận "matchedPoints" và "score". Trả về DUY NHẤT JSON hợp lệ (không markdown):
 {
+  "errorAudit": "<soi từng câu bài làm xem có sai từ khóa nghiêm trọng, sai đơn vị (VD mét vs bộ), sai đối tượng hay nhầm khái niệm không>",
+  "mismatchedPoints": ["<chỉ rõ lỗi nhầm khái niệm / sai đơn vị / sai bản chất nếu có>", ...],
+  "matchedPoints": ["<ý chính làm đúng cả khái niệm, đơn vị, đối tượng lẫn nội dung>", ...],
+  "missingPoints": ["<ý chính còn thiếu>", ...],
   "score": <số thực 0..10, làm tròn 1 chữ số thập phân>,
   "verdict": "<Xuất sắc | Khá tốt | Đạt yêu cầu | Cần bổ sung | Chưa đạt>",
-  "matchedPoints": ["<ý chính làm đúng cả khái niệm lẫn nội dung>", ...],
-  "mismatchedPoints": ["<chỉ rõ lỗi nhầm khái niệm / sai bản chất nếu có>", ...],
-  "missingPoints": ["<ý chính còn thiếu>", ...],
   "feedback": "<nhận xét ngắn gọn 1-3 câu bằng tiếng Việt>"
 }`;
         }
@@ -7625,7 +7656,7 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                             contents: [{ parts: [{ text: prompt }] }],
                             generationConfig: {
                                 responseMimeType: 'application/json',
-                                temperature: 0.05
+                                temperature: 0.0
                             }
                         })
                     });
@@ -7667,7 +7698,7 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
             const origHtml = btn.innerHTML;
             const apiKey = getStoredGeminiKey();
             btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>${apiKey ? 'AI đang đối chiếu...' : 'Đang đối chiếu...'}</span>`;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>${apiKey ? 'AI đang đọc & tìm lỗi sai...' : 'Bước 1/2: Đang tách ý & đối chiếu...'}</span>`;
 
             let resultData = null;
             try {
@@ -7690,9 +7721,12 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                     }
                 }
                 if (!resultData) {
+                    await new Promise(r => setTimeout(r, 520));
+                    btn.innerHTML = '<i class="fa-solid fa-magnifying-glass fa-beat"></i><span>Bước 2/2: Đang soi lỗi đơn vị & bản chất...</span>';
+                    await new Promise(r => setTimeout(r, 560));
                     resultData = gradeEssayLocalFallback(q, userAnswer);
                     if (apiKey) {
-                        showToast('API Key không phản hồi — đã chuyển sang bộ chấm đối chiếu Offline.', 'warning');
+                        showToast('API Key không phản hồi — đã chuyển sang bộ phân tích Offline.', 'warning');
                     }
                 }
             } finally {
@@ -7721,9 +7755,11 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                     ? 'px-2.5 py-0.5 rounded-full bg-amber-400 text-black font-sport text-[11px] font-bold uppercase tracking-wider'
                     : 'px-2.5 py-0.5 rounded-full bg-red-500 text-white font-sport text-[11px] font-bold uppercase tracking-wider';
 
-            modeEl.textContent = resultData.mode === 'ai'
-                ? `AI Gemini (${resultData.model || 'Chính xác cao'})`
-                : 'Chấm Đối Chiếu Ý (Offline)';
+            if (resultData.mode === 'ai') {
+                modeEl.innerHTML = `AI Gemini (${escapeHtml(resultData.model || 'Chính xác cao')})`;
+            } else {
+                modeEl.innerHTML = `Chấm Quy Tắc (Offline) • <button type="button" onclick="toggleEssayAiConfig()" class="underline text-mu-gold hover:text-white">Bật AI Gemini</button>`;
+            }
             feedbackEl.textContent = resultData.feedback || '';
 
             const mismatches = Array.isArray(resultData.mismatchedPoints) ? resultData.mismatchedPoints : [];
