@@ -2,7 +2,7 @@
 <html lang="vi" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Thi Cùng MU | Manchester United Exam Edition</title>
     
     <!-- Google Fonts: Teko / Oswald cho tiêu đề thể thao & Inter cho nội dung dễ đọc ban đêm -->
@@ -361,14 +361,48 @@
             100% { opacity: 0.55; transform: translateY(4%); }
         }
         #tunnel-transition-overlay {
-            background: #050505;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            border-radius: 0;
+            overflow: hidden;
+            background: #000000;
+            transition: background 0.55s ease;
+        }
+        #tunnel-transition-overlay.intro-crimson-phase {
+            background: #670204;
         }
         #tunnel-transition-overlay.tunnel-leaving {
             animation: tunnelFadeOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         #mock-intro-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 0;
             /* Tràn viền 100% và căn chỉnh màu đỏ sẫm Old Trafford + vàng gold đồng bộ web */
             filter: contrast(1.12) saturate(1.16) brightness(0.9);
+        }
+        #btn-mock-intro-skip {
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+            right: calc(env(safe-area-inset-right, 0px) + 1.25rem);
+        }
+        @media (max-aspect-ratio: 1/1) {
+            /* Điện thoại màn hình dọc: giữ trọn vẹn logo + vòng lửa ở giữa, phóng vừa đủ tràn chiều ngang và hòa màu nền theo từng pha video */
+            #mock-intro-video {
+                object-fit: contain;
+                transform: scale(1.26);
+                transform-origin: center center;
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+            }
         }
 
         /* 2.2 Theatre of Dreams Overhead Spotlight */
@@ -757,11 +791,11 @@
     <div id="hot-streak-led" class="hidden" aria-hidden="true"></div>
     <!-- 4.2 Fergie Time 4-Corner Vignette (Active < 5 mins remaining) -->
     <div id="fergie-time-vignette" class="hidden" aria-hidden="true"></div>
-    <!-- 2.1 Video Intro Overlay tràn màn hình 100% khi vào phòng thi thử (giây 30-41, kèm MP3 gốc) -->
-    <div id="tunnel-transition-overlay" class="hidden fixed inset-0 z-[100] bg-[#050505] overflow-hidden" style="position:fixed;inset:0;width:100vw;height:100vh;margin:0;padding:0;border-radius:0;overflow:hidden;">
-        <video id="mock-intro-video" src="./assets/mu-mock-intro.mp4#t=30,41" muted playsinline webkit-playsinline preload="auto" class="opacity-0 transition-opacity duration-200 pointer-events-none select-none" style="position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;object-position:center;border-radius:0;"></video>
+    <!-- 2.1 Video Intro Overlay tràn màn hình 100% (tối ưu cả PC & điện thoại dọc) -->
+    <div id="tunnel-transition-overlay" class="hidden z-[100]">
+        <video id="mock-intro-video" src="./assets/mu-mock-intro.mp4#t=30,41" muted playsinline webkit-playsinline preload="auto" class="opacity-0 transition-opacity duration-200 pointer-events-none select-none"></video>
         <audio id="mock-intro-audio" src="./assets/mu-mock-intro.mp3#t=30,41" preload="auto" class="hidden"></audio>
-        <button type="button" onclick="finishMockIntroOverlay(true)" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-20 px-3.5 py-1.5 rounded-xl bg-black/65 hover:bg-mu-red border border-white/20 hover:border-mu-gold/60 text-[11px] font-bold uppercase tracking-wider text-gray-100 hover:text-white transition-all flex items-center gap-1.5 backdrop-blur-sm">
+        <button type="button" id="btn-mock-intro-skip" onclick="finishMockIntroOverlay(true)" class="fixed z-20 min-h-[38px] px-4 py-2 rounded-xl bg-black/65 hover:bg-mu-red border border-white/25 hover:border-mu-gold/60 text-xs font-bold uppercase tracking-wider text-gray-100 hover:text-white transition-all flex items-center gap-1.5 backdrop-blur-sm">
             <span>Bỏ qua</span>
             <i class="fa-solid fa-forward text-[10px]"></i>
         </button>
@@ -9449,6 +9483,7 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
             document.getElementById('mock-config-course-name').textContent = course.title;
             renderMockConfigChapters(mockChapters);
             selectMockConfigCount(mockConfigState.count);
+            prewarmMockIntroMedia();
             document.getElementById('mock-config-modal').classList.remove('hidden');
         }
 
@@ -9643,6 +9678,20 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
         const MOCK_INTRO_END_SEC = 40.65;
         let mockIntroTimers = { endTimer: null, hideTimer: null, audioFadeId: null, startedExamTimer: false };
 
+        function prewarmMockIntroMedia() {
+            const video = document.getElementById('mock-intro-video');
+            const audio = document.getElementById('mock-intro-audio');
+            [video, audio].forEach(el => {
+                if (!el) return;
+                try {
+                    if (el.readyState === 0) el.load();
+                    else if (el.paused && el.currentTime < MOCK_INTRO_START_SEC - 0.5) {
+                        el.currentTime = MOCK_INTRO_START_SEC;
+                    }
+                } catch (e) {}
+            });
+        }
+
         function ensureExamTimerStartedAfterIntro() {
             if (!mockIntroTimers.startedExamTimer && appState.mockTest.active && !appState.mockTest.submitted) {
                 mockIntroTimers.startedExamTimer = true;
@@ -9671,7 +9720,7 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                     video.classList.add('opacity-0');
                 }
                 overlay.classList.add('hidden');
-                overlay.classList.remove('tunnel-active', 'tunnel-leaving');
+                overlay.classList.remove('tunnel-active', 'tunnel-leaving', 'intro-crimson-phase');
                 return;
             }
 
@@ -9695,7 +9744,7 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                     video.classList.add('opacity-0');
                 }
                 overlay.classList.add('hidden');
-                overlay.classList.remove('tunnel-active', 'tunnel-leaving');
+                overlay.classList.remove('tunnel-active', 'tunnel-leaving', 'intro-crimson-phase');
             }, 440);
         }
 
@@ -9713,7 +9762,7 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
             if (mockIntroTimers.hideTimer) { clearTimeout(mockIntroTimers.hideTimer); mockIntroTimers.hideTimer = null; }
             if (mockIntroTimers.audioFadeId) { clearInterval(mockIntroTimers.audioFadeId); mockIntroTimers.audioFadeId = null; }
 
-            overlay.classList.remove('hidden', 'tunnel-active', 'tunnel-leaving');
+            overlay.classList.remove('hidden', 'tunnel-active', 'tunnel-leaving', 'intro-crimson-phase');
             void overlay.offsetWidth;
             overlay.classList.add('tunnel-active');
 
@@ -9775,6 +9824,9 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                 video.ontimeupdate = () => {
                     const t = video.currentTime;
                     revealVideoWhenReady();
+                    if (t >= 31.8) {
+                        overlay.classList.add('intro-crimson-phase');
+                    }
                     if (audio && audio.readyState >= 1 && !audio.paused && t >= MOCK_INTRO_START_SEC) {
                         if (audio.volume === 0 && !audio.muted && !overlay.classList.contains('tunnel-leaving')) {
                             audio.volume = 0.95;
