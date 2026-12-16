@@ -761,23 +761,10 @@
     <div id="tunnel-transition-overlay" class="hidden fixed inset-0 z-[100] bg-[#050505] overflow-hidden" style="position:fixed;inset:0;width:100vw;height:100vh;margin:0;padding:0;border-radius:0;overflow:hidden;">
         <video id="mock-intro-video" src="./assets/mu-mock-intro.mp4#t=30,41" muted playsinline webkit-playsinline preload="auto" class="opacity-0 transition-opacity duration-200 pointer-events-none select-none" style="position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;object-position:center;border-radius:0;"></video>
         <audio id="mock-intro-audio" src="./assets/mu-mock-intro.mp3#t=30,41" preload="auto" class="hidden"></audio>
-        <div class="pointer-events-none fixed inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/25 to-transparent z-10"></div>
-        <div class="fixed bottom-5 inset-x-5 sm:bottom-6 sm:inset-x-6 z-20 flex items-center justify-between gap-3 pointer-events-none">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/70 border border-mu-gold/45 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] backdrop-blur-sm shadow-mu-glow">
-                <span class="w-1.5 h-1.5 rounded-full bg-mu-gold animate-pulse"></span>
-                <span>OLD TRAFFORD • KICK-OFF</span>
-            </div>
-            <div class="flex items-center gap-2 pointer-events-auto">
-                <button type="button" id="btn-mock-intro-sound" onclick="toggleMockIntroMute()" title="Bật/Tắt âm thanh intro" class="px-3 py-1.5 rounded-xl bg-black/70 hover:bg-black border border-white/20 hover:border-mu-gold/60 text-[11px] font-bold text-gray-200 hover:text-mu-gold transition-all flex items-center gap-1.5 backdrop-blur-sm">
-                    <i id="mock-intro-sound-icon" class="fa-solid fa-volume-high text-mu-gold"></i>
-                    <span id="mock-intro-sound-label" class="hidden sm:inline">Âm thanh</span>
-                </button>
-                <button type="button" onclick="finishMockIntroOverlay(true)" class="px-3.5 py-1.5 rounded-xl bg-black/70 hover:bg-mu-red border border-white/20 hover:border-mu-gold/60 text-[11px] font-bold uppercase tracking-wider text-gray-100 hover:text-white transition-all flex items-center gap-1.5 backdrop-blur-sm">
-                    <span>Bỏ qua</span>
-                    <i class="fa-solid fa-forward text-[10px]"></i>
-                </button>
-            </div>
-        </div>
+        <button type="button" onclick="finishMockIntroOverlay(true)" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-20 px-3.5 py-1.5 rounded-xl bg-black/65 hover:bg-mu-red border border-white/20 hover:border-mu-gold/60 text-[11px] font-bold uppercase tracking-wider text-gray-100 hover:text-white transition-all flex items-center gap-1.5 backdrop-blur-sm">
+            <span>Bỏ qua</span>
+            <i class="fa-solid fa-forward text-[10px]"></i>
+        </button>
     </div>
 
     <!-- =====================================================================
@@ -9656,32 +9643,6 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
         const MOCK_INTRO_END_SEC = 40.65;
         let mockIntroTimers = { endTimer: null, hideTimer: null, audioFadeId: null, startedExamTimer: false };
 
-        function syncMockIntroSoundUI() {
-            const audio = document.getElementById('mock-intro-audio');
-            const icon = document.getElementById('mock-intro-sound-icon');
-            const label = document.getElementById('mock-intro-sound-label');
-            const muted = audio ? !!audio.muted : false;
-            if (icon) icon.className = muted ? 'fa-solid fa-volume-xmark text-gray-400' : 'fa-solid fa-volume-high text-mu-gold';
-            if (label) label.textContent = muted ? 'Bật tiếng' : 'Âm thanh';
-        }
-
-        function toggleMockIntroMute() {
-            const audio = document.getElementById('mock-intro-audio');
-            if (!audio) return;
-            audio.muted = !audio.muted;
-            if (!audio.muted) {
-                audio.volume = 0.95;
-                if (audio.paused) {
-                    const video = document.getElementById('mock-intro-video');
-                    if (video && video.currentTime >= MOCK_INTRO_START_SEC) {
-                        try { audio.currentTime = video.currentTime; } catch (e) {}
-                    }
-                    audio.play().catch(() => {});
-                }
-            }
-            syncMockIntroSoundUI();
-        }
-
         function ensureExamTimerStartedAfterIntro() {
             if (!mockIntroTimers.startedExamTimer && appState.mockTest.active && !appState.mockTest.submitted) {
                 mockIntroTimers.startedExamTimer = true;
@@ -9782,12 +9743,10 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                     if (ap && typeof ap.catch === 'function') {
                         ap.catch(() => {
                             audio.muted = true;
-                            syncMockIntroSoundUI();
                         });
                     }
                 } catch (e) {}
             }
-            syncMockIntroSoundUI();
 
             if (video) {
                 video.classList.add('opacity-0');
