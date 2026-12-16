@@ -7356,10 +7356,14 @@
             const parsedKps = keyPoints.map((kp, idx) => {
                 const meta = extractAnchorsForKeyPoint(kp, q);
                 const anchorSet = new Set(meta.anchors);
+                const headNorm = kp.label.includes(':') ? normalizeVietnameseText(kp.label.split(':')[0]) : '';
+                const headWords = new Set(headNorm.split(/\s+/).filter(w => w.length >= 2));
                 const rawKws = (kp.keywords || []).map(k => normalizeVietnameseText(k)).filter(Boolean);
                 let meaningKws = rawKws.filter(kw => {
                     if (anchorSet.has(kw)) return false;
                     if (kw.length <= 6 && meta.anchors.some(a => a === kw)) return false;
+                    // Loại bỏ từ khóa con nằm sẵn trong tiêu đề trước dấu ":" (VD: "bản đồ", "sơ đồ" trong "Bản đồ, sơ đồ hàng không: ...")
+                    if (headNorm && kw.split(/\s+/).every(w => headWords.has(w))) return false;
                     return true;
                 });
                 const labelBody = kp.label.includes(':') ? normalizeVietnameseText(kp.label.split(':').slice(1).join(':')) : '';
@@ -7368,7 +7372,6 @@
                         if (!meaningKws.includes(frag)) meaningKws.push(frag);
                     });
                 }
-                // Nếu loại hết generic terms vẫn không còn đủ từ khóa (ví dụ khái niệm Bản đồ/Sơ đồ HK trong Q4), giữ lại non-anchor keywords
                 if (meaningKws.length === 0) {
                     meaningKws = rawKws.filter(kw => !anchorSet.has(kw));
                 }
@@ -7438,6 +7441,41 @@
                     swapReason = 'Sai bản chất (Câu 36): Vật thể di động LÀ chướng ngại vật nhưng KHÔNG được coi là có khả năng tạo bóng.';
                 }
 
+                // Kiểm tra lỗi sai chi tiết nhỏ nhưng làm sai bản chất (đối tượng sử dụng, mặt trước/sau, phủ định dấu chấm, chu kỳ năm, phạm vi quốc tế)
+                const normKpLabel = normalizeVietnameseText(kp.label);
+                let missingRequiredRole = null;
+                if (!swapReason && scopeText) {
+                    const expectsPilot = normKpLabel.includes('nguoi lai') || normKpLabel.includes('to lai');
+                    if (expectsPilot) {
+                        if (containsWholePhrase(scopeText, 'hanh khach') || containsWholePhrase(scopeText, 'khach di bay') || containsWholePhrase(scopeText, 'nguoi dan')) {
+                            swapReason = `Sai đối tượng tại "${meta.displayName}": tài liệu phục vụ "người lái / tổ lái" (và đơn vị liên quan hoạt động bay), KHÔNG phải "hành khách".`;
+                        } else if (!['nguoi lai', 'to lai', 'phi cong', 'to bay'].some(p => containsWholePhrase(scopeText, p))) {
+                            missingRequiredRole = 'người lái / tổ lái';
+                        }
+                    }
+
+                    if (!swapReason && normKpLabel.includes('mat truoc') && !normKpLabel.includes('mat sau') && containsWholePhrase(scopeText, 'mat sau') && !containsWholePhrase(scopeText, 'mat truoc')) {
+                        swapReason = `Sai vị trí tại "${meta.displayName}": quy định ghi ở "mặt trước", không phải "mặt sau".`;
+                    }
+
+                    if (!swapReason && normKpLabel.includes('khong dung dau cham') && containsWholePhrase(scopeText, 'dau cham') && !scopeText.includes('khong dung dau cham') && !scopeText.includes('khong dau cham')) {
+                        swapReason = `Sai quy định tại "${meta.displayName}": khi viết tắt KHÔNG được dùng dấu chấm câu.`;
+                    }
+
+                    const normScopeNum = normalizeEssayNumericZeroes(scopeText);
+                    if (!swapReason && normalizeEssayNumericZeroes(normKpLabel).includes('2 nam') && (containsWholePhrase(normScopeNum, '5 nam') || containsWholePhrase(normScopeNum, '3 nam')) && !containsWholePhrase(normScopeNum, '2 nam')) {
+                        swapReason = `Sai chu kỳ tại "${meta.displayName}": chu kỳ đúng là 02 năm/lần.`;
+                    } else if (!swapReason && normalizeEssayNumericZeroes(normKpLabel).includes('3 nam') && (containsWholePhrase(normScopeNum, '2 nam') || containsWholePhrase(normScopeNum, '5 nam')) && !containsWholePhrase(normScopeNum, '3 nam')) {
+                        swapReason = `Sai chu kỳ tại "${meta.displayName}": chu kỳ đúng là 03 năm/lần.`;
+                    } else if (!swapReason && normalizeEssayNumericZeroes(normKpLabel).includes('5 nam') && (containsWholePhrase(normScopeNum, '2 nam') || containsWholePhrase(normScopeNum, '3 nam')) && !containsWholePhrase(normScopeNum, '5 nam')) {
+                        swapReason = `Sai chu kỳ tại "${meta.displayName}": chu kỳ đúng là 05 năm/lần.`;
+                    }
+
+                    if (!swapReason && normKpLabel.includes('quoc te') && containsWholePhrase(scopeText, 'noi dia') && !containsWholePhrase(scopeText, 'quoc te')) {
+                        swapReason = `Sai phạm vi tại "${meta.displayName}": áp dụng cho hoạt động bay "quốc tế", không phải chỉ "nội địa".`;
+                    }
+                }
+
                 if (swapReason) {
                     mismatchedPoints.push(swapReason);
                     return;
@@ -7468,7 +7506,11 @@
                 const nonGenericTotal = meaningKws.filter(kw => !ESSAY_GENERIC_TERMS.has(kw)).length;
                 const neededDistinct = nonGenericTotal >= 5 ? 2 : 1;
 
-                if (sigHit || distinctHits >= neededDistinct || (distinctHits >= 1 && genericHits >= 1) || (nonGenericTotal === 0 && genericHits >= Math.min(2, meaningKws.length))) {
+                if (missingRequiredRole && (sigHit || distinctHits >= neededDistinct || (distinctHits >= 1 && genericHits >= 1))) {
+                    earnedWeight += 0.5;
+                    matchedPoints.push(`${kp.label} (chưa nêu rõ đối tượng "${missingRequiredRole}")`);
+                    missingPoints.push(`Bổ sung đối tượng "${missingRequiredRole}" cho ý: ${meta.displayName}`);
+                } else if (sigHit || distinctHits >= neededDistinct || (distinctHits >= 1 && genericHits >= 1) || (nonGenericTotal === 0 && genericHits >= Math.min(2, meaningKws.length))) {
                     earnedWeight += 1;
                     matchedPoints.push(kp.label);
                 } else if (distinctHits === 1 && neededDistinct >= 2) {
@@ -7519,11 +7561,13 @@
 
             return `Bạn là giảng viên chuyên ngành Quản lý Hoạt động bay (Học viện Hàng không Việt Nam) chấm thi tự luận cực kỳ NGHIÊM TÚC và CHÍNH XÁC.
 
-QUY TẮC CHẤM NGHIÊM NGẶT:
+QUY TẮC CHẤM NGHIÊM NGẶT (SOI TỪNG CHI TIẾT NHỎ):
 1. PHÁT HIỆN NHẦM / ĐÁNH TRÁO KHÁI NIỆM: Nếu câu hỏi gồm nhiều khái niệm/chữ tắt (VD: AIC vs AIP, Tu chỉnh AIP vs Bổ sung AIP, SID vs STAR, NDB vs VOR, GP vs LLZ...) và sinh viên gán định nghĩa của khái niệm A cho khái niệm B, PHẢI chấm 0 điểm cho các ý bị nhầm và liệt kê rõ vào "mismatchedPoints". Tuyệt đối không thấy có từ khóa xuất hiện rải rác mà chấm đúng!
-2. KHÔNG CHO ĐIỂM NẾU CHỈ VIẾT TÊN KHÁI NIỆM: Chỉ viết lại chữ tắt hoặc tiêu đề mà không nêu được nội dung định nghĩa -> 0 điểm ý đó.
-3. KIỂM TRA PHỦ ĐỊNH & SỐ LIỆU: Sai phủ định ("tạo bóng" vs "không tạo bóng", "tạm thời" vs "lâu dài", "cất cánh" vs "đến") -> 0 điểm ý đó và đưa vào "mismatchedPoints".
-4. Chấp nhận diễn đạt khác từ ngữ, gạch đầu dòng, viết tắt chuẩn hàng không miễn đúng đối tượng và đúng bản chất.
+2. SOI LỖI SAI CHI TIẾT / SAI ĐỐI TƯỢNG / SAI THÔNG SỐ (KHÔNG BỎ QUA LỖI NHỎ):
+   - Đối chiếu kỹ ĐỐI TƯỢNG ÁP DỤNG, CƠ QUAN, VỊ TRÍ, CHU KỲ, TỶ LỆ, ĐƠN VỊ ĐO, PHỦ ĐỊNH của từng ý.
+   - Nếu sinh viên chép gần giống đáp án nhưng thay sai 1 từ khóa bản chất (VD: đổi "người lái / tổ lái" thành "hành khách", đổi "mặt trước" thành "mặt sau", đổi "02 năm" thành "05 năm", đổi "quốc tế" thành "nội địa", đổi "không dùng dấu chấm" thành "dùng dấu chấm", đổi "tạo bóng" vs "không tạo bóng"): KHÔNG ĐƯỢC tính đạt ý đó (chấm 0đ cho ý bị sai chi tiết đó) và PHẢI nêu rõ chữ bị sai trong "mismatchedPoints"!
+3. KHÔNG CHO ĐIỂM NẾU CHỈ VIẾT TÊN KHÁI NIỆM: Chỉ viết lại chữ tắt hoặc tiêu đề mà không nêu được nội dung định nghĩa -> 0 điểm ý đó.
+4. Chấp nhận diễn đạt đồng nghĩa đúng chuyên ngành (VD: "phi công / tổ lái" ~ "người lái"), gạch đầu dòng, viết tắt chuẩn hàng không khi ĐÚNG ĐỐI TƯỢNG và ĐÚNG BẢN CHẤT.
 
 CÂU HỎI:
 ${q.question}
