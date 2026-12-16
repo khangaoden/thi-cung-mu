@@ -1882,188 +1882,223 @@
         </section>
 
         <!-- *****************************************************************
-             CẤP 5B: PHÒNG ÔN TẬP TỰ LUẬN (CHUYÊN NGHIỆP & GỌN GÀNG)
+             CẤP 5B: PHÒNG ÔN TẬP TỰ LUẬN (GỌN GÀNG & CHẤM CHÍNH XÁC)
              ***************************************************************** -->
-        <section id="view-essay" class="hidden animate-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
-            <!-- Top Workspace Bar -->
-            <div class="bg-[#0B0B0D] border border-mu-border rounded-2xl p-4 sm:p-5 mb-5 shadow-xl relative overflow-hidden">
-                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-mu-red via-mu-gold to-sky-400"></div>
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <button type="button" onclick="navigateToHome()" title="Về trang chủ" class="w-10 h-10 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-border flex items-center justify-center text-white hover:text-mu-gold transition-colors flex-shrink-0">
-                            <i class="fa-solid fa-arrow-left"></i>
+        <section id="view-essay" class="hidden animate-view max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6">
+            <!-- Top Compact Workspace Bar -->
+            <div class="bg-[#0B0B0D] border border-mu-border rounded-2xl px-3.5 py-3 sm:px-5 sm:py-3.5 mb-4 shadow-xl relative overflow-hidden">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button type="button" onclick="navigateToHome()" title="Về trang chủ" class="w-9 h-9 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-border flex items-center justify-center text-white hover:text-mu-gold transition-colors flex-shrink-0">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
                         </button>
                         <div class="min-w-0">
                             <div class="flex items-center flex-wrap gap-2">
-                                <span class="px-2 py-0.5 rounded bg-mu-red text-white text-[10px] font-extrabold uppercase tracking-widest">ANNEX 4</span>
-                                <span id="essay-progress-pill" class="text-xs font-bold text-mu-gold">Đã luyện: 0 / 37 câu</span>
+                                <h2 id="essay-course-title" class="font-sport text-lg sm:text-xl font-bold uppercase text-white tracking-wide truncate">
+                                    Bản đồ Hàng Không
+                                </h2>
+                                <span id="essay-progress-pill" class="px-2 py-0.5 rounded-md bg-mu-gold/15 border border-mu-gold/40 text-[11px] font-bold text-mu-gold whitespace-nowrap">Đã luyện: 0 / 37</span>
                             </div>
-                            <h2 id="essay-course-title" class="font-sport text-xl sm:text-2xl font-bold uppercase text-white tracking-wide truncate mt-0.5">
-                                Bản đồ Hàng Không
-                            </h2>
                         </div>
                     </div>
 
-                    <!-- Tab Switcher + Quick Random -->
-                    <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
-                        <div class="inline-flex p-1 rounded-xl bg-mu-black border border-mu-border">
-                            <button type="button" id="essay-tab-practice" onclick="switchEssayTab('practice')" class="px-3.5 py-2 rounded-lg bg-mu-red text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5">
+                    <!-- Tab Switcher + AI Key Settings -->
+                    <div class="flex items-center justify-between md:justify-end gap-2 flex-wrap">
+                        <div class="inline-flex p-0.5 rounded-xl bg-mu-black border border-mu-border">
+                            <button type="button" id="essay-tab-practice" onclick="switchEssayTab('practice')" class="px-3 py-1.5 rounded-lg bg-mu-red text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5">
                                 <i class="fa-solid fa-pen-nib"></i>
                                 <span>Thực hành</span>
                             </button>
-                            <button type="button" id="essay-tab-syllabus" onclick="switchEssayTab('syllabus')" class="px-3.5 py-2 rounded-lg text-gray-300 hover:text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5">
+                            <button type="button" id="essay-tab-syllabus" onclick="switchEssayTab('syllabus')" class="px-3 py-1.5 rounded-lg text-gray-300 hover:text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5">
                                 <i class="fa-solid fa-book-open"></i>
-                                <span>Đề cương (37 câu)</span>
+                                <span>Đề cương (37)</span>
                             </button>
                         </div>
-                        <button type="button" onclick="pickRandomEssayQuestion(true)" class="mu-tactile-btn px-3.5 py-2.5 rounded-xl bg-mu-card hover:bg-mu-hover border border-mu-gold/50 text-mu-gold text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-shuffle"></i>
-                            <span>Câu ngẫu nhiên</span>
+                        <button type="button" id="btn-essay-ai-toggle" onclick="toggleEssayAiConfig()" title="Cấu hình Gemini API Key để chấm ngữ nghĩa nâng cao" class="px-2.5 py-1.5 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-border text-[11px] font-bold text-sky-300 transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i>
+                            <span id="essay-ai-btn-label">AI Key</span>
                         </button>
                     </div>
                 </div>
-                <div class="mt-3 w-full h-1.5 bg-mu-black rounded-full overflow-hidden border border-mu-border/60">
+
+                <!-- Optional Gemini API Key Drawer (Collapsed by default) -->
+                <div id="essay-ai-config-box" class="hidden mt-3 pt-3 border-t border-mu-border/70 flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
+                    <div class="flex-1 min-w-0">
+                        <input id="essay-gemini-key-input" type="password" autocomplete="off" placeholder="Dán Gemini API Key (tùy chọn — giúp AI Gemini chấm ngữ nghĩa sâu trực tiếp trên GitHub Pages)" class="w-full px-3 py-1.5 rounded-lg bg-mu-black border border-mu-border focus:border-sky-400 focus:outline-none text-xs text-white placeholder-gray-500">
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <button type="button" onclick="saveEssayGeminiKey()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[11px] uppercase">Lưu Key</button>
+                        <button type="button" onclick="clearEssayGeminiKey()" class="px-2.5 py-1.5 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-gray-300 font-bold text-[11px]">Xóa</button>
+                    </div>
+                </div>
+
+                <div class="mt-2.5 w-full h-1 bg-mu-black rounded-full overflow-hidden">
                     <div id="essay-progress-bar" class="h-full bg-gradient-to-r from-mu-red via-mu-gold to-emerald-400 transition-all duration-500" style="width: 0%"></div>
                 </div>
             </div>
 
-            <!-- TAB 1: THỰC HÀNH (2 CỘT GỌN GÀNG) -->
-            <div id="essay-practice-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                <!-- Cột Trái (8/12): Câu hỏi + Ô trả lời + Kết quả -->
-                <div class="lg:col-span-8 space-y-5">
-                    <div class="bg-[#0B0B0D] border border-mu-border rounded-2xl p-5 sm:p-6 shadow-xl">
-                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3.5">
+            <!-- TAB 1: THỰC HÀNH (GỌN GÀNG, TẬP TRUNG) -->
+            <div id="essay-practice-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <!-- Cột Trái (8/12): Câu hỏi + Nhập bài + Kết quả -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-[#0B0B0D] border border-mu-border rounded-2xl p-4 sm:p-5 shadow-xl">
+                        <!-- Compact Question Toolbar -->
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
                             <div class="flex items-center gap-2">
-                                <span id="essay-q-badge" class="px-3 py-1 rounded-lg bg-mu-red text-white font-sport text-sm font-bold uppercase tracking-wider">
+                                <span id="essay-q-badge" class="px-2.5 py-1 rounded-lg bg-mu-red text-white font-sport text-xs sm:text-sm font-bold uppercase tracking-wider">
                                     CÂU 01 / 37
                                 </span>
-                                <span id="essay-q-best-badge" class="hidden px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/60 text-emerald-300 text-xs font-bold">
-                                    Đã đạt: 0.0đ
+                                <span id="essay-q-best-badge" class="hidden px-2 py-0.5 rounded-md bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-[11px] font-bold">
+                                    Cao nhất: 0.0đ
                                 </span>
                             </div>
-                            <button type="button" onclick="toggleEssayHints()" class="text-xs font-bold text-mu-gold hover:text-white px-3 py-1.5 rounded-lg bg-mu-black border border-mu-border transition-colors flex items-center gap-1.5">
-                                <i class="fa-regular fa-lightbulb"></i>
-                                <span>Gợi ý ý chính</span>
-                            </button>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="stepEssayQuestion(-1)" title="Câu trước" class="w-8 h-8 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-chevron-left text-[11px]"></i>
+                                </button>
+                                <button type="button" onclick="stepEssayQuestion(1)" title="Câu sau" class="w-8 h-8 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                                </button>
+                                <button type="button" onclick="pickRandomEssayQuestion(true)" title="Câu ngẫu nhiên chưa đạt" class="px-2.5 h-8 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-gold/40 text-mu-gold text-[11px] font-bold flex items-center gap-1 transition-colors">
+                                    <i class="fa-solid fa-shuffle"></i>
+                                    <span class="hidden sm:inline">Ngẫu nhiên</span>
+                                </button>
+                                <button type="button" onclick="toggleEssayHints()" class="px-2.5 h-8 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-mu-gold hover:text-white text-[11px] font-bold flex items-center gap-1 transition-colors">
+                                    <i class="fa-regular fa-lightbulb"></i>
+                                    <span>Gợi ý</span>
+                                </button>
+                            </div>
                         </div>
 
-                        <h3 id="essay-q-text" class="text-base sm:text-xl font-bold text-white leading-relaxed mb-4">
+                        <h3 id="essay-q-text" class="text-[15px] sm:text-lg font-bold text-white leading-snug mb-3.5">
                             Đang tải câu hỏi...
                         </h3>
 
                         <!-- Gợi ý ý chính (ẩn mặc định) -->
-                        <div id="essay-hints-box" class="hidden mb-4 p-3.5 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs sm:text-sm text-amber-100 space-y-1.5">
+                        <div id="essay-hints-box" class="hidden mb-3.5 p-3 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs text-amber-100 space-y-1">
                         </div>
 
-                        <textarea id="essay-answer-input" rows="5" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();submitEssayAnswer();}" placeholder="Nhập câu trả lời theo ý hiểu của bạn (không cần đúng từng chữ, miễn đúng ý)... Ctrl + Enter để nộp nhanh." class="w-full rounded-xl bg-mu-black border border-mu-border focus:border-mu-gold focus:outline-none p-3.5 sm:p-4 text-sm sm:text-base text-white placeholder-gray-500 leading-relaxed resize-y"></textarea>
+                        <textarea id="essay-answer-input" rows="5" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();submitEssayAnswer();}" placeholder="Nhập câu trả lời theo ý hiểu hoặc gạch đầu dòng từng khái niệm (VD: SID: ... / STAR: ...). Ctrl + Enter để chấm ngay." class="w-full rounded-xl bg-mu-black border border-mu-border focus:border-mu-gold focus:outline-none p-3 sm:p-3.5 text-sm text-white placeholder-gray-500 leading-relaxed resize-y"></textarea>
 
-                        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                             <span class="text-[11px] text-mu-muted">
-                                <i class="fa-solid fa-circle-info mr-1 text-mu-gold"></i>
-                                Hỗ trợ viết tắt chuẩn ICAO/HKVN hoặc gạch đầu dòng ngắn gọn.
+                                <i class="fa-solid fa-shield-halved mr-1 text-mu-gold"></i>
+                                Tách từng dòng theo khái niệm để đối chiếu chuẩn xác nhất.
                             </span>
-                            <div class="flex items-center gap-2">
-                                <button type="button" onclick="clearEssayInput()" class="px-3 py-2 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-border text-xs font-bold text-gray-300 transition-colors">
+                            <div class="flex items-center gap-2 ml-auto">
+                                <button type="button" onclick="clearEssayInput()" class="px-3 py-1.5 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-xs font-bold text-gray-300 transition-colors">
                                     Xóa nháp
                                 </button>
-                                <button type="button" id="btn-submit-essay" onclick="submitEssayAnswer()" class="mu-tactile-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg transition-all flex items-center gap-2">
-                                    <i class="fa-solid fa-paper-plane"></i>
-                                    <span>Nộp bài chấm điểm</span>
+                                <button type="button" id="btn-submit-essay" onclick="submitEssayAnswer()" class="mu-tactile-btn px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg transition-all flex items-center gap-1.5">
+                                    <i class="fa-solid fa-check-double"></i>
+                                    <span>Chấm điểm</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Kết quả chấm điểm -->
-                    <div id="essay-result-card" class="hidden bg-[#0B0B0D] border-2 border-mu-gold/70 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 animate-view">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-mu-border">
-                            <div class="flex items-center gap-3.5">
-                                <div id="essay-score-circle" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-mu-black border-2 border-mu-gold flex flex-col items-center justify-center flex-shrink-0 shadow-lg">
-                                    <span id="essay-result-score" class="font-sport text-2xl sm:text-3xl font-bold text-mu-gold leading-none">0.0</span>
-                                    <span class="text-[10px] font-bold text-mu-muted uppercase mt-1">/ 10 đ</span>
+                    <!-- Kết quả chấm điểm (Gọn & Rõ lỗi nhầm khái niệm) -->
+                    <div id="essay-result-card" class="hidden bg-[#0B0B0D] border border-mu-gold/60 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-3.5 animate-view">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-mu-border">
+                            <div class="flex items-center gap-3">
+                                <div id="essay-score-circle" class="w-14 h-14 rounded-xl bg-mu-black border-2 border-mu-gold flex flex-col items-center justify-center flex-shrink-0">
+                                    <span id="essay-result-score" class="font-sport text-2xl font-bold text-mu-gold leading-none">0.0</span>
+                                    <span class="text-[9px] font-bold text-mu-muted uppercase mt-0.5">/ 10 đ</span>
                                 </div>
                                 <div>
-                                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                                        <span id="essay-result-verdict" class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-black font-sport text-xs font-bold uppercase tracking-wider">
+                                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                        <span id="essay-result-verdict" class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-black font-sport text-[11px] font-bold uppercase tracking-wider">
                                             Đạt yêu cầu
                                         </span>
-                                        <span id="essay-result-mode" class="px-2.5 py-0.5 rounded-full bg-mu-black border border-mu-border text-[11px] font-semibold text-sky-300">
-                                            Chấm Ý Chính
+                                        <span id="essay-result-mode" class="px-2 py-0.5 rounded-full bg-mu-black border border-mu-border text-[10px] font-semibold text-sky-300">
+                                            Chấm Đối Chiếu Ý
                                         </span>
                                     </div>
-                                    <p id="essay-result-feedback" class="text-xs sm:text-sm text-gray-100 leading-relaxed"></p>
+                                    <p id="essay-result-feedback" class="text-xs sm:text-[13px] text-gray-100 leading-snug"></p>
                                 </div>
                             </div>
-                            <button type="button" onclick="pickRandomEssayQuestion(true)" class="mu-tactile-btn px-4 py-2 rounded-xl bg-mu-red hover:bg-mu-redDark text-white text-xs font-bold uppercase tracking-wider flex-shrink-0 flex items-center gap-1.5">
-                                <span>Câu tiếp theo</span>
+                            <button type="button" onclick="pickRandomEssayQuestion(true)" class="mu-tactile-btn px-3.5 py-2 rounded-xl bg-mu-red hover:bg-mu-redDark text-white text-xs font-bold uppercase tracking-wider flex-shrink-0 flex items-center justify-center gap-1.5">
+                                <span>Câu tiếp</span>
                                 <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                            <div class="bg-emerald-950/30 border border-emerald-500/40 rounded-xl p-3.5">
-                                <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 mb-2 flex items-center gap-1.5">
+                        <!-- Cảnh báo nhầm khái niệm (Chỉ hiện khi có lỗi nhầm / sai bản chất) -->
+                        <div id="essay-mismatch-box" class="hidden bg-red-950/45 border border-red-500/70 rounded-xl p-3">
+                            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-red-400 mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-xmark"></i> Phát hiện nhầm khái niệm / sai bản chất
+                            </h4>
+                            <ul id="essay-mismatched-list" class="space-y-1 text-xs text-red-100"></ul>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="bg-emerald-950/25 border border-emerald-500/35 rounded-xl p-3">
+                                <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 mb-1.5 flex items-center gap-1.5">
                                     <i class="fa-solid fa-circle-check"></i> Ý đã đạt
                                 </h4>
-                                <ul id="essay-matched-list" class="space-y-1 text-xs text-emerald-100"></ul>
+                                <ul id="essay-matched-list" class="space-y-1 text-xs text-emerald-100 leading-snug"></ul>
                             </div>
-                            <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-3.5">
-                                <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-triangle-exclamation"></i> Ý còn thiếu / cần bổ sung
+                            <div class="bg-amber-950/25 border border-amber-500/35 rounded-xl p-3">
+                                <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Ý thiếu / chưa đạt
                                 </h4>
-                                <ul id="essay-missing-list" class="space-y-1 text-xs text-amber-100"></ul>
+                                <ul id="essay-missing-list" class="space-y-1 text-xs text-amber-100 leading-snug"></ul>
                             </div>
                         </div>
 
-                        <div class="bg-mu-black/90 border border-mu-border rounded-xl p-4">
-                            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-mu-gold mb-2 flex items-center gap-1.5">
-                                <i class="fa-solid fa-book-open"></i> Đáp án chuẩn để đối chiếu
-                            </h4>
-                            <div id="essay-sample-answer" class="text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line"></div>
-                        </div>
+                        <details open class="bg-mu-black/85 border border-mu-border rounded-xl p-3 group">
+                            <summary class="cursor-pointer list-none flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-mu-gold select-none">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-book-open"></i> Đáp án chuẩn đối chiếu</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] text-mu-muted group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div id="essay-sample-answer" class="mt-2 pt-2 border-t border-mu-border/60 text-xs sm:text-[13px] text-gray-200 leading-relaxed whitespace-pre-line"></div>
+                        </details>
                     </div>
                 </div>
 
-                <!-- Cột Phải (4/12): Bảng Chọn Nhanh 37 Câu -->
-                <aside class="lg:col-span-4 bg-[#0B0B0D] border border-mu-border rounded-2xl p-4 sm:p-5 shadow-xl lg:sticky lg:top-24">
-                    <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-mu-border">
+                <!-- Cột Phải (4/12): Bảng Chọn Nhanh Gọn Gàng -->
+                <aside class="lg:col-span-4 bg-[#0B0B0D] border border-mu-border rounded-2xl p-3.5 sm:p-4 shadow-xl lg:sticky lg:top-24">
+                    <div class="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-mu-border">
                         <span class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
                             <i class="fa-solid fa-table-cells text-mu-red"></i>
-                            Danh sách 37 câu
+                            Danh sách câu hỏi
                         </span>
-                        <span class="text-[11px] text-mu-muted">Bấm số để chuyển</span>
+                        <div class="inline-flex p-0.5 rounded-lg bg-mu-black border border-mu-border text-[10px] font-bold">
+                            <button type="button" id="essay-filter-all" onclick="setEssayNavFilter('all')" class="px-2 py-0.5 rounded bg-mu-red text-white">Tất cả</button>
+                            <button type="button" id="essay-filter-todo" onclick="setEssayNavFilter('todo')" class="px-2 py-0.5 rounded text-gray-400 hover:text-white">Chưa xong</button>
+                        </div>
                     </div>
-                    <div id="essay-nav-grid" class="grid grid-cols-7 sm:grid-cols-8 lg:grid-cols-6 gap-1.5"></div>
-                    <div class="mt-3.5 pt-3 border-t border-mu-border/70 flex flex-wrap items-center gap-3 text-[11px] text-gray-300">
-                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-mu-red inline-block"></span>Đang làm</span>
-                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/80 inline-block"></span>≥ 7.0đ</span>
-                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400/80 inline-block"></span>Đã luyện</span>
+                    <div id="essay-nav-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-7 gap-1.5"></div>
+                    <div class="mt-3 pt-2.5 border-t border-mu-border/70 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-gray-300">
+                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-mu-red inline-block"></span>Đang làm</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-emerald-500/80 inline-block"></span>≥ 7.0đ</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-amber-400/80 inline-block"></span>&lt; 7.0đ</span>
                     </div>
                 </aside>
             </div>
 
             <!-- TAB 2: TOÀN BỘ ĐỀ CƯƠNG (37 CÂU) -->
-            <div id="essay-syllabus-panel" class="hidden bg-[#0B0B0D] border border-mu-border rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-mu-border">
+            <div id="essay-syllabus-panel" class="hidden bg-[#0B0B0D] border border-mu-border rounded-2xl p-4 sm:p-5 shadow-2xl space-y-3.5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-mu-border">
                     <div>
-                        <h3 class="font-sport text-xl sm:text-2xl font-bold uppercase text-white flex items-center gap-2">
+                        <h3 class="font-sport text-lg sm:text-xl font-bold uppercase text-white flex items-center gap-2">
                             <i class="fa-solid fa-file-lines text-sky-400"></i>
-                            <span>Đề Cương Ôn Tập Đầy Đủ (37 Câu)</span>
+                            <span>Đề Cương Ôn Tập Đầy Đủ</span>
                         </h3>
-                        <p class="text-xs text-gray-300 mt-0.5">Tìm kiếm nhanh câu hỏi, đọc đáp án chuẩn hoặc bấm "Thực hành" để làm ngay câu đó.</p>
+                        <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">Tìm theo số câu/từ khóa hoặc bấm "Thực hành" để làm ngay.</p>
                     </div>
-                    <button type="button" id="btn-syllabus-answers" onclick="toggleAllSyllabusAnswers()" class="px-3.5 py-2 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-border text-xs font-bold text-mu-gold transition-colors flex items-center gap-1.5 self-start sm:self-auto">
+                    <button type="button" id="btn-syllabus-answers" onclick="toggleAllSyllabusAnswers()" class="px-3 py-1.5 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-xs font-bold text-mu-gold transition-colors flex items-center gap-1.5 self-start sm:self-auto">
                         <i class="fa-regular fa-eye-slash"></i>
                         <span>Ẩn đáp án</span>
                     </button>
                 </div>
 
                 <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                    <input id="essay-syllabus-search" type="text" oninput="renderEssaySyllabus()" placeholder="Tìm theo số câu hoặc từ khóa (VD: AIRAC, SID, chướng ngại vật, 1:1 000 000...)" class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-mu-black border border-mu-border focus:border-sky-400 focus:outline-none text-xs sm:text-sm text-white placeholder-gray-500">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                    <input id="essay-syllabus-search" type="text" oninput="renderEssaySyllabus()" placeholder="Tìm theo số câu hoặc từ khóa (VD: AIRAC, SID, chướng ngại vật, 1:1 000 000...)" class="w-full pl-8 pr-4 py-2 rounded-xl bg-mu-black border border-mu-border focus:border-sky-400 focus:outline-none text-xs sm:text-sm text-white placeholder-gray-500">
                 </div>
 
-                <div id="essay-syllabus-list" class="space-y-3 max-h-[68vh] overflow-y-auto pr-1"></div>
+                <div id="essay-syllabus-list" class="space-y-2.5 max-h-[68vh] overflow-y-auto pr-1"></div>
             </div>
         </section>
 
@@ -6566,7 +6601,77 @@
         }
 
         const ESSAY_STORAGE_KEY = 'mu_exam_essay_progress_v1';
-        let essayState = { courseId: null, currentIndex: 0, showSyllabusAnswers: true };
+        const ESSAY_GEMINI_KEY_STORAGE = 'mu_exam_gemini_api_key_v1';
+        let essayState = { courseId: null, currentIndex: 0, showSyllabusAnswers: true, navFilter: 'all' };
+
+        function getStoredGeminiKey() {
+            try { return (localStorage.getItem(ESSAY_GEMINI_KEY_STORAGE) || '').trim(); } catch (e) { return ''; }
+        }
+
+        function syncEssayAiConfigButton() {
+            const hasKey = !!getStoredGeminiKey();
+            const label = document.getElementById('essay-ai-btn-label');
+            const btn = document.getElementById('btn-essay-ai-toggle');
+            if (label) label.textContent = hasKey ? 'AI: Đã bật' : 'AI Key';
+            if (btn) {
+                btn.className = hasKey
+                    ? 'px-2.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/70 text-[11px] font-bold text-sky-200 transition-colors flex items-center gap-1.5'
+                    : 'px-2.5 py-1.5 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-border text-[11px] font-bold text-sky-300 transition-colors flex items-center gap-1.5';
+            }
+        }
+
+        function toggleEssayAiConfig() {
+            const box = document.getElementById('essay-ai-config-box');
+            const input = document.getElementById('essay-gemini-key-input');
+            if (!box) return;
+            const willOpen = box.classList.contains('hidden');
+            box.classList.toggle('hidden', !willOpen);
+            if (willOpen && input) {
+                input.value = getStoredGeminiKey();
+                input.focus();
+            }
+        }
+
+        function saveEssayGeminiKey() {
+            const input = document.getElementById('essay-gemini-key-input');
+            const val = input ? input.value.trim() : '';
+            if (!val) {
+                showToast('Vui lòng nhập Gemini API Key trước khi lưu.', 'warning');
+                return;
+            }
+            try { localStorage.setItem(ESSAY_GEMINI_KEY_STORAGE, val); } catch (e) {}
+            syncEssayAiConfigButton();
+            const box = document.getElementById('essay-ai-config-box');
+            if (box) box.classList.add('hidden');
+            showToast('Đã lưu Gemini API Key! Bài chấm sẽ dùng AI ngữ nghĩa thực tế.', 'success');
+        }
+
+        function clearEssayGeminiKey() {
+            try { localStorage.removeItem(ESSAY_GEMINI_KEY_STORAGE); } catch (e) {}
+            const input = document.getElementById('essay-gemini-key-input');
+            if (input) input.value = '';
+            syncEssayAiConfigButton();
+            showToast('Đã xóa API Key. Web sẽ dùng bộ chấm đối chiếu ý Offline.', 'info');
+        }
+
+        function setEssayNavFilter(filter) {
+            essayState.navFilter = filter === 'todo' ? 'todo' : 'all';
+            const btnAll = document.getElementById('essay-filter-all');
+            const btnTodo = document.getElementById('essay-filter-todo');
+            const actCls = 'px-2 py-0.5 rounded bg-mu-red text-white';
+            const idlCls = 'px-2 py-0.5 rounded text-gray-400 hover:text-white';
+            if (btnAll) btnAll.className = essayState.navFilter === 'all' ? actCls : idlCls;
+            if (btnTodo) btnTodo.className = essayState.navFilter === 'todo' ? actCls : idlCls;
+            updateEssayProgressUI();
+        }
+
+        function stepEssayQuestion(delta) {
+            const course = COURSES_DATA.find(c => c.id === essayState.courseId);
+            if (!course || !course.essayQuestions.length) return;
+            const total = course.essayQuestions.length;
+            essayState.currentIndex = (essayState.currentIndex + delta + total) % total;
+            renderCurrentEssayQuestion();
+        }
 
         function switchEssayTab(tab) {
             const practicePanel = document.getElementById('essay-practice-panel');
@@ -6578,8 +6683,8 @@
             if (practicePanel) practicePanel.classList.toggle('hidden', isSyllabus);
             if (syllabusPanel) syllabusPanel.classList.toggle('hidden', !isSyllabus);
 
-            const activeCls = 'px-3.5 py-2 rounded-lg bg-mu-red text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5';
-            const idleCls = 'px-3.5 py-2 rounded-lg text-gray-300 hover:text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5';
+            const activeCls = 'px-3 py-1.5 rounded-lg bg-mu-red text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5';
+            const idleCls = 'px-3 py-1.5 rounded-lg text-gray-300 hover:text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5';
             if (btnPractice) btnPractice.className = isSyllabus ? idleCls : activeCls;
             if (btnSyllabus) btnSyllabus.className = isSyllabus ? activeCls : idleCls;
 
@@ -6632,22 +6737,22 @@
                     ? `<span class="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-[10px] font-bold">Đã đạt ${Number(best).toFixed(1)}đ</span>`
                     : '';
                 return `
-                    <div class="bg-mu-black/90 border border-mu-border rounded-xl p-4 space-y-2.5">
+                    <div class="bg-mu-black/90 border border-mu-border rounded-xl p-3.5 space-y-2">
                         <div class="flex items-start justify-between gap-3">
                             <div class="min-w-0">
                                 <div class="flex items-center flex-wrap gap-2 mb-1">
-                                    <span class="px-2 py-0.5 rounded bg-mu-red text-white font-sport text-xs font-bold">CÂU ${String(q.number).padStart(2, '0')}</span>
+                                    <span class="px-2 py-0.5 rounded bg-mu-red text-white font-sport text-[11px] font-bold">CÂU ${String(q.number).padStart(2, '0')}</span>
                                     ${badge}
                                 </div>
-                                <h4 class="text-sm sm:text-base font-bold text-white leading-snug">${escapeHtml(q.question)}</h4>
+                                <h4 class="text-sm font-bold text-white leading-snug">${escapeHtml(q.question)}</h4>
                             </div>
-                            <button type="button" onclick="practiceEssayFromSyllabus(${idx})" class="flex-shrink-0 px-3 py-1.5 rounded-lg bg-mu-red hover:bg-mu-redDark text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                            <button type="button" onclick="practiceEssayFromSyllabus(${idx})" class="flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-mu-red hover:bg-mu-redDark text-white text-[11px] font-bold transition-colors flex items-center gap-1">
                                 <i class="fa-solid fa-pen-to-square"></i>
                                 <span>Thực hành</span>
                             </button>
                         </div>
                         ${essayState.showSyllabusAnswers ? `
-                            <div class="pt-2 border-t border-mu-border/60 text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line">${escapeHtml(q.sampleAnswer)}</div>
+                            <div class="pt-2 border-t border-mu-border/60 text-xs text-gray-200 leading-relaxed whitespace-pre-line">${escapeHtml(q.sampleAnswer)}</div>
                         ` : ''}
                     </div>
                 `;
@@ -6691,6 +6796,7 @@
             const titleEl = document.getElementById('essay-course-title');
             if (titleEl) titleEl.textContent = course.title;
 
+            syncEssayAiConfigButton();
             pickRandomEssayQuestion(false);
             switchEssayTab('practice');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -6704,25 +6810,32 @@
             const doneCount = Object.keys(map).length;
             const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
             const pill = document.getElementById('essay-progress-pill');
-            if (pill) pill.textContent = `Đã luyện: ${doneCount} / ${total} câu`;
+            if (pill) pill.textContent = `Đã luyện: ${doneCount} / ${total}`;
             const bar = document.getElementById('essay-progress-bar');
             if (bar) bar.style.width = `${pct}%`;
 
             const navGrid = document.getElementById('essay-nav-grid');
             if (navGrid) {
-                navGrid.innerHTML = course.essayQuestions.map((q, idx) => {
-                    const isCurrent = idx === essayState.currentIndex;
-                    const best = map[q.id];
-                    let cls = 'bg-mu-black border-mu-border text-gray-300 hover:border-white/50';
-                    if (isCurrent) {
-                        cls = 'bg-mu-red border-mu-gold text-white shadow-mu-glow';
-                    } else if (best !== undefined && Number(best) >= 7) {
-                        cls = 'bg-emerald-950/70 border-emerald-500/70 text-emerald-300 hover:bg-emerald-900/70';
-                    } else if (best !== undefined) {
-                        cls = 'bg-amber-950/60 border-amber-400/60 text-amber-200 hover:bg-amber-900/60';
-                    }
-                    return `<button type="button" onclick="selectEssayQuestionByIndex(${idx})" class="h-9 rounded-lg border text-xs font-bold transition-all ${cls}">${q.number}</button>`;
-                }).join('');
+                const items = course.essayQuestions
+                    .map((q, idx) => ({ q, idx, best: map[q.id] }))
+                    .filter(item => {
+                        if (essayState.navFilter !== 'todo') return true;
+                        return item.idx === essayState.currentIndex || item.best === undefined || Number(item.best) < 7;
+                    });
+                navGrid.innerHTML = items.length > 0
+                    ? items.map(({ q, idx, best }) => {
+                        const isCurrent = idx === essayState.currentIndex;
+                        let cls = 'bg-mu-black border-mu-border text-gray-300 hover:border-white/50';
+                        if (isCurrent) {
+                            cls = 'bg-mu-red border-mu-gold text-white shadow-mu-glow';
+                        } else if (best !== undefined && Number(best) >= 7) {
+                            cls = 'bg-emerald-950/70 border-emerald-500/70 text-emerald-300 hover:bg-emerald-900/70';
+                        } else if (best !== undefined) {
+                            cls = 'bg-amber-950/60 border-amber-400/60 text-amber-200 hover:bg-amber-900/60';
+                        }
+                        return `<button type="button" onclick="selectEssayQuestionByIndex(${idx})" class="h-8 rounded-lg border text-[11px] font-bold transition-all ${cls}">${q.number}</button>`;
+                    }).join('')
+                    : '<div class="col-span-full text-center py-3 text-[11px] text-emerald-400 font-semibold">Tất cả câu đã đạt ≥ 7.0đ!</div>';
             }
         }
 
@@ -6744,7 +6857,7 @@
             const bestBadge = document.getElementById('essay-q-best-badge');
             if (bestBadge) {
                 if (bestScore !== undefined) {
-                    bestBadge.textContent = `Điểm cao nhất: ${Number(bestScore).toFixed(1)}đ`;
+                    bestBadge.textContent = `Cao nhất: ${Number(bestScore).toFixed(1)}đ`;
                     bestBadge.classList.remove('hidden');
                 } else {
                     bestBadge.classList.add('hidden');
@@ -6815,38 +6928,661 @@
                 .trim();
         }
 
+        /* =====================================================================
+         * BỘ CHẤM TỰ LUẬN NGHIÊM NGẶT (PHÁT HIỆN NHẦM KHÁI NIỆM & ĐỐI CHIẾU Ý)
+         * ===================================================================== */
+        const ESSAY_GENERIC_TERMS = new Set([
+            'hang khong', 'hk', 'hkvn', 'icao', 'cuc', 'quy dinh', 'he thong',
+            'hoat dong bay', 'tai lieu', 'chuyen bay', 'tau bay', 'nguoi lai',
+            'to lai', 'khai thac', 'co so', 'tieu chuan', 'dich vu', 'du lieu',
+            'thong tin', 'tin tuc', 'phuong thuc', 'so do', 'ban do', 'san bay',
+            'chuc nang', 'kha dung', 'tinh kha dung', 'hieu luc', 'quoc te',
+            'viet nam', 'duong bay', 'khu vuc', 'giai doan'
+        ]);
+
+        // Bản đồ kiểm tra ngữ nghĩa lõi & xung đột giữa các khái niệm dễ nhầm
+        const ESSAY_CONCEPT_SIGNATURES = {
+            'aic': {
+                name: 'AIC',
+                anchors: ['aic'],
+                mustOneOf: ['thong tri', 'circular', 'khong phu hop notam', 'khong hop notam'],
+                clashes: [
+                    { target: 'AIP', tokens: ['tap thong bao', 'on dinh lau dai', 'publication'] },
+                    { target: 'AIM', tokens: ['quan ly tin tuc', 'management', 'dang so'] },
+                    { target: 'AIRAC', tokens: ['regular and control', 'ngay hieu luc chung'] },
+                    { target: 'AIS', tokens: ['service', 'dich vu thong bao'] },
+                    { target: 'eTOD', tokens: ['dia hinh', 'terrain', 'obstacle'] }
+                ]
+            },
+            'aim': {
+                name: 'AIM',
+                anchors: ['aim'],
+                mustOneOf: ['quan ly', 'management', 'dang so', 'trao doi du lieu', 'tich cuc'],
+                clashes: [
+                    { target: 'AIC', tokens: ['thong tri', 'circular'] },
+                    { target: 'AIP', tokens: ['tap thong bao', 'publication'] },
+                    { target: 'AIS', tokens: ['service', 'dich vu thong bao'] },
+                    { target: 'AIRAC', tokens: ['regular and control', 'ngay hieu luc chung'] }
+                ]
+            },
+            'aip': {
+                name: 'AIP',
+                anchors: ['aip'],
+                excludeAnchors: ['tu chinh', 'bo sung'],
+                mustOneOf: ['tap thong bao', 'publication', 'on dinh', 'lau dai'],
+                clashes: [
+                    { target: 'AIC', tokens: ['thong tri', 'circular'] },
+                    { target: 'Tập tu chỉnh AIP', tokens: ['thay doi mang tinh chat lau dai', 'tu chinh'] },
+                    { target: 'Tập bổ sung AIP', tokens: ['tam thoi', 'trang dac biet'] },
+                    { target: 'AIRAC', tokens: ['regular and control', 'bao truoc'] },
+                    { target: 'eTOD', tokens: ['dia hinh', 'terrain'] }
+                ]
+            },
+            'tu chinh': {
+                name: 'Tập tu chỉnh AIP',
+                anchors: ['tu chinh aip', 'tap tu chinh'],
+                mustOneOf: ['lau dai'],
+                forbidden: ['tam thoi', 'trang dac biet'],
+                clashes: [{ target: 'Tập bổ sung AIP', tokens: ['tam thoi', 'trang dac biet'] }]
+            },
+            'bo sung': {
+                name: 'Tập bổ sung AIP',
+                anchors: ['bo sung aip', 'tap bo sung'],
+                mustOneOf: ['tam thoi', 'trang dac biet'],
+                forbidden: ['lau dai'],
+                clashes: [{ target: 'Tập tu chỉnh AIP', tokens: ['lau dai'] }]
+            },
+            'airac': {
+                name: 'AIRAC',
+                anchors: ['airac'],
+                mustOneOf: ['regular and control', 'kiem soat', 'dieu chinh', 'ngay hieu luc', 'bao truoc'],
+                clashes: [
+                    { target: 'AIC', tokens: ['thong tri', 'circular'] },
+                    { target: 'AIP', tokens: ['tap thong bao', 'on dinh lau dai'] },
+                    { target: 'AIS', tokens: ['dich vu thong bao', 'service'] }
+                ]
+            },
+            'ais': {
+                name: 'AIS',
+                anchors: ['ais'],
+                mustOneOf: ['dich vu thong bao', 'dich vu', 'service'],
+                clashes: [
+                    { target: 'AIC', tokens: ['thong tri', 'circular'] },
+                    { target: 'AIM', tokens: ['management', 'quan ly tin tuc', 'dang so'] },
+                    { target: 'AIP', tokens: ['tap thong bao', 'publication'] }
+                ]
+            },
+            'etod': {
+                name: 'eTOD',
+                anchors: ['etod'],
+                mustOneOf: ['dia hinh', 'terrain', 'obstacle', 'chuong ngai vat', 'dien tu'],
+                clashes: [
+                    { target: 'AIC', tokens: ['thong tri', 'circular'] },
+                    { target: 'AIP', tokens: ['tap thong bao', 'publication'] },
+                    { target: 'SID', tokens: ['khoi hanh', 'cat canh'] }
+                ]
+            },
+            'ft': {
+                name: 'ft',
+                anchors: ['ft', 'feet'],
+                mustOneOf: ['chieu cao', 'do cao', 'bo', 'feet'],
+                clashes: [{ target: 'GNSS / GBAS / ILS', tokens: ['ve tinh', 'ha canh', 'mat dat'] }]
+            },
+            'gbas': {
+                name: 'GBAS',
+                anchors: ['gbas'],
+                mustOneOf: ['ground', 'mat dat', 'tang cuong'],
+                clashes: [
+                    { target: 'GP', tokens: ['glide path', 'goc ha canh'] },
+                    { target: 'ILS', tokens: ['instrument landing system', 'he thong ha canh bang thiet bi'] }
+                ]
+            },
+            'gp': {
+                name: 'GP',
+                anchors: ['gp', 'glide path'],
+                mustOneOf: ['goc ha canh', 'glide path'],
+                forbidden: ['huong ha canh', 'localizer'],
+                clashes: [
+                    { target: 'LLZ (Localizer)', tokens: ['huong ha canh', 'xac dinh huong', 'localizer'] },
+                    { target: 'GBAS', tokens: ['ground based', 'tang cuong'] }
+                ]
+            },
+            'llz': {
+                name: 'LLZ',
+                anchors: ['llz', 'localizer'],
+                mustOneOf: ['huong ha canh', 'xac dinh huong', 'localizer'],
+                forbidden: ['goc ha canh', 'glide path'],
+                clashes: [{ target: 'GP (Glide Path)', tokens: ['goc ha canh', 'glide path'] }]
+            },
+            'gnss': {
+                name: 'GNSS',
+                anchors: ['gnss'],
+                mustOneOf: ['ve tinh', 'satellite', 'toan cau', 'global'],
+                clashes: [
+                    { target: 'GBAS', tokens: ['dat tren mat dat', 'ground based'] },
+                    { target: 'ILS', tokens: ['ha canh bang thiet bi', 'instrument landing'] }
+                ]
+            },
+            'ils': {
+                name: 'ILS',
+                anchors: ['ils'],
+                mustOneOf: ['ha canh bang thiet bi', 'instrument landing'],
+                clashes: [
+                    { target: 'VOR', tokens: ['da huong', 'omnidirectional'] },
+                    { target: 'NDB', tokens: ['vo huong', 'non directional', 'non-directional'] }
+                ]
+            },
+            'ndb': {
+                name: 'NDB',
+                anchors: ['ndb'],
+                mustOneOf: ['vo huong', 'non directional', 'non-directional'],
+                forbidden: ['da huong', 'omnidirectional', 'song cuc ngan', 'vhf'],
+                clashes: [{ target: 'VOR', tokens: ['da huong', 'omnidirectional', 'song cuc ngan', 'vhf'] }]
+            },
+            'vor': {
+                name: 'VOR',
+                anchors: ['vor'],
+                mustOneOf: ['da huong', 'omnidirectional', 'song cuc ngan', 'vhf'],
+                forbidden: ['vo huong', 'non directional', 'non-directional'],
+                clashes: [{ target: 'NDB', tokens: ['vo huong', 'non directional', 'non-directional'] }]
+            },
+            'pbn': {
+                name: 'PBN',
+                anchors: ['pbn'],
+                mustOneOf: ['tinh nang', 'phu thuoc', 'performance based', 'performance-based'],
+                clashes: [
+                    { target: 'RNP', tokens: ['theo yeu cau', 'required navigation'] },
+                    { target: 'SID / STAR', tokens: ['khoi hanh', 'cat canh', 'duong den'] }
+                ]
+            },
+            'rnp': {
+                name: 'RNP',
+                anchors: ['rnp'],
+                mustOneOf: ['theo yeu cau', 'required navigation', 'required'],
+                clashes: [{ target: 'PBN', tokens: ['performance based'] }]
+            },
+            'cns': {
+                name: 'CNS',
+                anchors: ['cns'],
+                mustOneOf: ['giam sat', 'surveillance', 'thong tin dan duong'],
+                clashes: [{ target: 'eTOD', tokens: ['dia hinh', 'chuong ngai vat'] }]
+            },
+            'sid': {
+                name: 'SID',
+                anchors: ['sid'],
+                mustOneOf: ['khoi hanh', 'cat canh', 'departure'],
+                forbidden: ['tau bay den', 'duong bay den', 'phuong thuc den', 'arrival', 'duong den'],
+                clashes: [
+                    { target: 'STAR', tokens: ['duong bay den', 'tau bay den', 'duong den', 'arrival', 'phuong thuc den'] },
+                    { target: 'VOR / NDB', tokens: ['vo huong', 'da huong'] }
+                ]
+            },
+            'star': {
+                name: 'STAR',
+                anchors: ['star'],
+                mustOneOf: ['duong bay den', 'tau bay den', 'duong den', 'phuong thuc den', 'arrival', 'den tieu chuan'],
+                forbidden: ['cat canh', 'khoi hanh', 'departure'],
+                clashes: [{ target: 'SID', tokens: ['cat canh', 'khoi hanh', 'departure'] }]
+            },
+            'notam': {
+                name: 'NOTAM',
+                anchors: ['notam'],
+                mustOneOf: ['vien thong', 'notice to airmen', 'kip thoi', 'nguy hiem', 'tinh trang'],
+                clashes: [
+                    { target: 'AIP', tokens: ['on dinh lau dai'] },
+                    { target: 'SID / STAR', tokens: ['cat canh', 'khoi hanh', 'duong den'] }
+                ]
+            },
+            'rnav': {
+                name: 'RNAV',
+                anchors: ['rnav'],
+                mustOneOf: ['area navigation', 'ats', 'phuong phap rnav', 'kha nang su dung'],
+                clashes: [{ target: 'SID / STAR', tokens: ['khoi hanh', 'arrival'] }]
+            },
+            'tiep can hut': {
+                name: 'Phương thức tiếp cận hụt',
+                anchors: ['tiep can hut', 'missed approach'],
+                mustOneOf: ['khong the tiep can', 'khong the ha canh', 'missed approach', 'khong ha canh'],
+                clashes: [{ target: 'SID / STAR', tokens: ['cat canh', 'khoi hanh'] }]
+            }
+        };
+
+        function normalizeEssayNumericZeroes(normStr) {
+            return normStr.replace(/\b0+(\d+)\b/g, '$1');
+        }
+
+        function containsWholePhrase(haystack, phrase) {
+            const h = normalizeEssayNumericZeroes(haystack);
+            const p = normalizeEssayNumericZeroes(normalizeVietnameseText(phrase));
+            if (!p) return false;
+            if (p.length <= 4 && /^[a-z0-9]+$/.test(p)) {
+                const escaped = p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                return new RegExp(`(?:^|\\s|:|-|\\/|\\()${escaped}(?:$|\\s|:|-|\\/|\\)|,|\\.)`).test(h);
+            }
+            return h.includes(p);
+        }
+
+        function detectClauseSignatureKey(kpLabel) {
+            const hasColon = String(kpLabel || '').includes(':');
+            const rawHead = (hasColon ? String(kpLabel || '').split(':')[0] : String(kpLabel || '')).trim();
+            const head = normalizeVietnameseText(rawHead);
+            if (!head) return null;
+            if (head.includes('tu chinh')) return 'tu chinh';
+            if (head.includes('bo sung')) return 'bo sung';
+            if (head === 'phuong thuc tiep can hut' || head === 'tiep can hut') return 'tiep can hut';
+            // Chỉ áp dụng signature phân biệt khái niệm khi tiêu đề chính là tên khái niệm đó (không áp dụng cho câu hỏi chu kỳ/liệt kê nhóm như "Chu kỳ PBN - ...", "Cất/hạ cánh: SID...")
+            if (head.includes('chu ky') || head.includes('moi/sua doi') || head.includes('cat/ha canh') || head.includes('bay duong dai') || head.includes('hieu luc')) {
+                return null;
+            }
+            for (const key of Object.keys(ESSAY_CONCEPT_SIGNATURES)) {
+                const sig = ESSAY_CONCEPT_SIGNATURES[key];
+                const exactOrShortAnchor = head.split(/\s+/).length <= 5 && sig.anchors.some(a => containsWholePhrase(head, a));
+                if (exactOrShortAnchor) {
+                    if (sig.excludeAnchors && sig.excludeAnchors.some(ex => head.includes(ex))) continue;
+                    return key;
+                }
+            }
+            return null;
+        }
+
+        function extractAnchorsForKeyPoint(kp, q) {
+            const label = String(kp.label || '');
+            const hasColon = label.includes(':');
+            const head = hasColon ? label.split(':')[0] : label;
+            const normHead = normalizeVietnameseText(head);
+            const rawTokens = new Set();
+
+            const cleanHead = normHead.replace(/\(.*?\)/g, ' ').replace(/\s+/g, ' ').trim();
+            const isSingleTermListItem = !hasColon && cleanHead.split(/\s+/).length <= 2 && String(q?.sampleAnswer || '').includes(head);
+            if ((hasColon || isSingleTermListItem) && cleanHead && cleanHead.length >= 2 && !ESSAY_GENERIC_TERMS.has(cleanHead)) {
+                rawTokens.add(cleanHead);
+            }
+            if (hasColon) {
+                const parenMatch = head.match(/\(([^)]+)\)/);
+                if (parenMatch) {
+                    const inside = normalizeVietnameseText(parenMatch[1]);
+                    if (inside.length >= 2) rawTokens.add(inside);
+                }
+            }
+            const gdMatch = normHead.match(/^gd\s*(\d+)/);
+            if (gdMatch) {
+                rawTokens.add(`gd ${gdMatch[1]}`);
+                rawTokens.add(`giai doan ${gdMatch[1]}`);
+                rawTokens.add(`gd${gdMatch[1]}`);
+            }
+            if (normHead.startsWith('kha dung') || normHead.startsWith('tinh kha dung')) {
+                rawTokens.add('kha dung');
+                rawTokens.add('tinh kha dung');
+            }
+            if (normHead.startsWith('chuc nang')) {
+                rawTokens.add('chuc nang');
+            }
+            if (normHead.startsWith('hieu luc')) {
+                rawTokens.add('hieu luc');
+            }
+            if (normHead.includes('chuong ngai vat')) rawTokens.add('chuong ngai vat');
+            if (normHead.includes('di chuyen mat dat')) rawTokens.add('di chuyen mat dat');
+            if (normHead.includes('cat/ha canh') || normHead.includes('cat ha canh')) {
+                rawTokens.add('cat canh');
+                rawTokens.add('cat canh ha canh');
+                rawTokens.add('cat canh, ha canh');
+            }
+            if (normHead.includes('bay duong dai')) rawTokens.add('bay duong dai');
+            if (normHead.includes('phuong thuc tiep can')) rawTokens.add('tiep can');
+
+            const sigKey = detectClauseSignatureKey(label);
+            if (sigKey && ESSAY_CONCEPT_SIGNATURES[sigKey]) {
+                ESSAY_CONCEPT_SIGNATURES[sigKey].anchors.forEach(a => rawTokens.add(a));
+            }
+            return {
+                displayName: (hasColon ? head : label).replace(/\(.*?\)/g, '').trim() || label.slice(0, 40),
+                sigKey: isSingleTermListItem ? null : sigKey,
+                isSingleTermListItem,
+                anchors: Array.from(rawTokens).filter(t => t.length >= 2)
+            };
+        }
+
+        function preprocessHierarchicalBullets(userAnswer) {
+            // Gộp các dòng con thụt đầu dòng / bắt đầu bằng "+" vào dòng tiêu đề kết thúc bằng ":" ngay trước nó
+            // trừ khi dòng con bắt đầu bằng 1 tiêu đề/khái niệm mới rõ ràng
+            const lines = String(userAnswer || '').replace(/\r\n/g, '\n').split('\n');
+            const blocks = [];
+            let currentHeading = '';
+            lines.forEach(rawLine => {
+                const trimmed = rawLine.trim();
+                if (!trimmed) return;
+                const isSubBullet = /^[+–-]/.test(trimmed) || /^\s{2,}/.test(rawLine);
+                if (trimmed.endsWith(':') && !isSubBullet) {
+                    currentHeading = trimmed;
+                    blocks.push(trimmed);
+                } else if (isSubBullet && currentHeading) {
+                    // Nếu dòng tiêu đề trước là dạng mục lớn ("• Chức năng:", "• Nhóm ...:"), gắn kèm context mục lớn vào block
+                    blocks[blocks.length - 1] = `${blocks[blocks.length - 1]} ${trimmed}`;
+                } else {
+                    if (!isSubBullet) currentHeading = '';
+                    blocks.push(trimmed);
+                }
+            });
+            return blocks.join('\n');
+        }
+
+        function splitEssayIntoConceptClauses(userAnswer, parsedKps) {
+            const normalizedBlocks = preprocessHierarchicalBullets(userAnswer);
+            // Bảo vệ số thập phân & tỷ lệ (1.2%, 116.7, 1:1.000.000) trước khi tách dấu chấm kết câu
+            const protectedText = normalizedBlocks
+                .replace(/(\d)\.(\d)/g, '$1__DOT__$2');
+
+            // Tách theo xuống dòng hoặc dấu chấm kết câu (giữ nguyên dấu ";" bên trong cùng 1 mục liệt kê)
+            const rawChunks = protectedText
+                .split(/\n+|(?:\.\s+)/)
+                .map(s => s.replace(/__DOT__/g, '.').trim())
+                .filter(Boolean);
+
+            const allAnchors = [];
+            parsedKps.forEach(pk => {
+                pk.meta.anchors.forEach(a => {
+                    if (a.length >= 2 && a.length <= 28) allAnchors.push(a);
+                });
+            });
+            allAnchors.sort((a, b) => b.length - a.length);
+
+            const refined = [];
+            rawChunks.forEach(chunk => {
+                const normChunk = normalizeVietnameseText(chunk);
+                const foundSpans = [];
+                allAnchors.forEach(anchor => {
+                    const esc = anchor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const re = new RegExp(`(?:^|\\s|,|;|còn|con|và|va)\\s*(${esc})(?=\\s*(?:la|là|:|-|gồm|gom|\\(|,|duoc|được))`, 'gi');
+                    let m;
+                    while ((m = re.exec(normChunk)) !== null) {
+                        const anchorStart = m.index + (m[0].length - m[1].length);
+                        const anchorEnd = anchorStart + m[1].length;
+                        const overlappedByLonger = foundSpans.some(sp => anchorStart >= sp.start && anchorEnd <= sp.end);
+                        if (!overlappedByLonger) {
+                            foundSpans.push({ start: anchorStart, end: anchorEnd, splitAt: m.index });
+                        }
+                    }
+                });
+                const uniqueSplits = Array.from(new Set(foundSpans.filter(s => s.splitAt > 8).map(s => s.splitAt))).sort((a, b) => a - b);
+                if (uniqueSplits.length >= 1 && normChunk.length > 35) {
+                    let prev = 0;
+                    const ratio = chunk.length / Math.max(1, normChunk.length);
+                    uniqueSplits.forEach(splitPos => {
+                        const approxIdx = Math.max(prev + 1, Math.min(chunk.length, Math.round(splitPos * ratio)));
+                        const sub = chunk.slice(prev, approxIdx).trim();
+                        if (sub) refined.push(sub);
+                        prev = approxIdx;
+                    });
+                    const tail = chunk.slice(prev).trim();
+                    if (tail) refined.push(tail);
+                } else {
+                    refined.push(chunk);
+                }
+            });
+
+            return refined.map(raw => {
+                const norm = normalizeVietnameseText(raw);
+                const boundIndices = [];
+                parsedKps.forEach((pk, idx) => {
+                    const sig = pk.meta.sigKey ? ESSAY_CONCEPT_SIGNATURES[pk.meta.sigKey] : null;
+                    if (sig && sig.excludeAnchors && sig.excludeAnchors.some(ex => norm.includes(ex))) {
+                        return;
+                    }
+                    const headPart = norm.split(/[:\-]|(?:\bla\b)|(?:\bgom\b)/)[0] || norm;
+                    const matchHead = pk.meta.anchors.some(a => containsWholePhrase(headPart.slice(0, 95), a));
+                    if (matchHead) boundIndices.push(idx);
+                });
+                return { raw, norm, boundIndices };
+            });
+        }
+
         function gradeEssayLocalFallback(q, userAnswer) {
             const normAnswer = normalizeVietnameseText(userAnswer);
             const keyPoints = q.keyPoints || [];
-            const matchedPoints = [];
-            const missingPoints = [];
+            const totalPts = keyPoints.length || 1;
 
-            keyPoints.forEach(kp => {
-                const kws = kp.keywords || [];
-                const hitCount = kws.filter(kw => normAnswer.includes(normalizeVietnameseText(kw))).length;
-                const threshold = kws.length >= 4 ? 2 : 1;
-                if (hitCount >= threshold) {
+            if (normAnswer.length < 10) {
+                return {
+                    mode: 'fallback',
+                    score: 0,
+                    verdict: 'Chưa đạt',
+                    matchedPoints: [],
+                    mismatchedPoints: ['Câu trả lời quá ngắn, chưa thể hiện nội dung kiến thức.'],
+                    missingPoints: keyPoints.map(kp => kp.label),
+                    feedback: 'Bài làm quá ngắn. Hãy trình bày rõ ý nghĩa của từng khái niệm hoặc liệt kê đầy đủ các ý chính.'
+                };
+            }
+
+            const parsedKps = keyPoints.map((kp, idx) => {
+                const meta = extractAnchorsForKeyPoint(kp, q);
+                const anchorSet = new Set(meta.anchors);
+                const rawKws = (kp.keywords || []).map(k => normalizeVietnameseText(k)).filter(Boolean);
+                let meaningKws = rawKws.filter(kw => {
+                    if (anchorSet.has(kw)) return false;
+                    if (kw.length <= 6 && meta.anchors.some(a => a === kw)) return false;
+                    return true;
+                });
+                const labelBody = kp.label.includes(':') ? normalizeVietnameseText(kp.label.split(':').slice(1).join(':')) : '';
+                if (meaningKws.length < 2 && labelBody) {
+                    labelBody.split(/[,;/-]+/).map(s => s.trim()).filter(s => s.length >= 4 && !ESSAY_GENERIC_TERMS.has(s)).forEach(frag => {
+                        if (!meaningKws.includes(frag)) meaningKws.push(frag);
+                    });
+                }
+                // Nếu loại hết generic terms vẫn không còn đủ từ khóa (ví dụ khái niệm Bản đồ/Sơ đồ HK trong Q4), giữ lại non-anchor keywords
+                if (meaningKws.length === 0) {
+                    meaningKws = rawKws.filter(kw => !anchorSet.has(kw));
+                }
+                return { kp, idx, meta, meaningKws };
+            });
+
+            const clauses = splitEssayIntoConceptClauses(userAnswer, parsedKps);
+            const hasMultiDistinctAnchors = parsedKps.filter(pk => pk.meta.anchors.length > 0).length >= 2;
+
+            const matchedPoints = [];
+            const mismatchedPoints = [];
+            const missingPoints = [];
+            let earnedWeight = 0;
+
+            parsedKps.forEach(pk => {
+                const { kp, idx, meta, meaningKws } = pk;
+                const sig = meta.sigKey ? ESSAY_CONCEPT_SIGNATURES[meta.sigKey] : null;
+
+                const ownClauses = clauses.filter(c => c.boundIndices.includes(idx));
+                const unboundClauses = clauses.filter(c => c.boundIndices.length === 0);
+
+                let scopeText = '';
+                let usedBoundClause = false;
+                if (ownClauses.length > 0) {
+                    scopeText = ownClauses.map(c => c.norm).join(' | ');
+                    usedBoundClause = true;
+                } else if (!hasMultiDistinctAnchors) {
+                    scopeText = normAnswer;
+                } else {
+                    scopeText = unboundClauses.map(c => c.norm).join(' | ');
+                }
+
+                // Kiểm tra lỗi nhầm/phủ định khái niệm
+                let swapReason = null;
+                if (sig && scopeText) {
+                    const hitMust = sig.mustOneOf.some(m => containsWholePhrase(scopeText, m));
+                    const hitForbidden = sig.forbidden ? sig.forbidden.some(f => containsWholePhrase(scopeText, f)) : false;
+
+                    if (!hitMust || hitForbidden) {
+                        for (const clash of (sig.clashes || [])) {
+                            const hitClash = clash.tokens.some(t => containsWholePhrase(scopeText, t));
+                            if (hitClash) {
+                                swapReason = `Nhầm khái niệm "${meta.displayName}": nội dung bạn nêu giống định nghĩa của "${clash.target}".`;
+                                break;
+                            }
+                        }
+                        if (!swapReason && hitForbidden) {
+                            swapReason = `Sai bản chất "${meta.displayName}": nội dung chứa từ khóa trái ngược với định nghĩa chuẩn.`;
+                        }
+                    }
+
+                    if (!swapReason && usedBoundClause && !hitMust) {
+                        const backupHits = meaningKws.filter(kw => !ESSAY_GENERIC_TERMS.has(kw) && containsWholePhrase(scopeText, kw)).length;
+                        if (backupHits === 0) {
+                            const wordCount = scopeText.replace(/[:|-]/g, ' ').trim().split(/\s+/).length;
+                            if (wordCount <= 3) {
+                                missingPoints.push(`${kp.label} (mới nhắc tên, chưa giải thích nội dung)`);
+                            } else {
+                                mismatchedPoints.push(`Chưa đúng ý "${meta.displayName}": giải thích chưa chạm đúng bản chất cốt lõi.`);
+                            }
+                            return;
+                        }
+                    }
+                }
+
+                if (q.id === 'map-q36' && idx === 1 && scopeText.includes('di dong') && scopeText.includes('tao bong') && !scopeText.includes('khong tao bong') && !scopeText.includes('khong duoc coi')) {
+                    swapReason = 'Sai bản chất (Câu 36): Vật thể di động LÀ chướng ngại vật nhưng KHÔNG được coi là có khả năng tạo bóng.';
+                }
+
+                if (swapReason) {
+                    mismatchedPoints.push(swapReason);
+                    return;
+                }
+
+                if (!scopeText) {
+                    missingPoints.push(kp.label);
+                    return;
+                }
+
+                // Trường hợp đặc biệt mục liệt kê đơn giản (VD: Q8 liệt kê "• STAR.")
+                if (meta.isSingleTermListItem && usedBoundClause && clauses.some(c => c.boundIndices.includes(idx) && c.norm.length >= 3)) {
+                    earnedWeight += 1;
                     matchedPoints.push(kp.label);
+                    return;
+                }
+
+                let distinctHits = 0;
+                let genericHits = 0;
+                meaningKws.forEach(kw => {
+                    if (containsWholePhrase(scopeText, kw)) {
+                        if (ESSAY_GENERIC_TERMS.has(kw)) genericHits++;
+                        else distinctHits++;
+                    }
+                });
+
+                const sigHit = sig ? sig.mustOneOf.some(m => containsWholePhrase(scopeText, m)) : false;
+                const nonGenericTotal = meaningKws.filter(kw => !ESSAY_GENERIC_TERMS.has(kw)).length;
+                const neededDistinct = nonGenericTotal >= 5 ? 2 : 1;
+
+                if (sigHit || distinctHits >= neededDistinct || (distinctHits >= 1 && genericHits >= 1) || (nonGenericTotal === 0 && genericHits >= Math.min(2, meaningKws.length))) {
+                    earnedWeight += 1;
+                    matchedPoints.push(kp.label);
+                } else if (distinctHits === 1 && neededDistinct >= 2) {
+                    earnedWeight += 0.5;
+                    matchedPoints.push(`${kp.label} (đạt một phần ý)`);
+                } else if (usedBoundClause && scopeText.split(/\s+/).length <= 3) {
+                    missingPoints.push(`${kp.label} (chỉ nêu tên, thiếu giải thích)`);
                 } else {
                     missingPoints.push(kp.label);
                 }
             });
 
-            const totalPts = keyPoints.length || 1;
-            const rawScore = (matchedPoints.length / totalPts) * 10;
-            const score = Math.round(rawScore * 10) / 10;
-            const verdict = score >= 8.5 ? 'Xuất sắc' : score >= 7.0 ? 'Khá tốt' : score >= 5.0 ? 'Đạt yêu cầu' : 'Cần bổ sung';
+            let rawScore = (earnedWeight / totalPts) * 10;
+            if (mismatchedPoints.length > 0) {
+                rawScore = Math.max(0, rawScore - mismatchedPoints.length * 0.5);
+            }
+            const score = Math.max(0, Math.min(10, Math.round(rawScore * 10) / 10));
+
+            let verdict = score >= 8.5 ? 'Xuất sắc' : score >= 7.0 ? 'Khá tốt' : score >= 5.0 ? 'Đạt yêu cầu' : 'Cần bổ sung';
+            if (score < 4.0) verdict = 'Chưa đạt';
+            if (mismatchedPoints.length > 0 && verdict === 'Xuất sắc') verdict = 'Khá tốt';
+
+            let feedback = '';
+            if (mismatchedPoints.length > 0) {
+                feedback = `Phát hiện ${mismatchedPoints.length} lỗi nhầm hoặc sai bản chất khái niệm — đã trừ điểm và không tính điểm ý bị nhầm. Hãy xem khung cảnh báo đỏ bên dưới.`;
+            } else if (matchedPoints.length === totalPts) {
+                feedback = 'Chuẩn xác! Bạn đã phân biệt đúng và nêu đủ toàn bộ các ý chính của câu hỏi.';
+            } else {
+                feedback = `Đạt ${matchedPoints.length}/${totalPts} ý chính. Hãy bổ sung thêm các ý còn thiếu để nắm trọn điểm câu này.`;
+            }
 
             return {
                 mode: 'fallback',
                 score,
                 verdict,
                 matchedPoints,
+                mismatchedPoints,
                 missingPoints,
-                feedback: matchedPoints.length === totalPts
-                    ? 'Tuyệt vời! Bạn đã nêu đủ toàn bộ các ý chính của câu hỏi.'
-                    : `Bạn đã chạm được ${matchedPoints.length}/${totalPts} ý chính. Hãy xem thêm các ý còn thiếu và đáp án chuẩn bên dưới để hoàn thiện.`
+                feedback
             };
+        }
+
+        function buildStrictEssayPrompt(q, userAnswer) {
+            const keyPoints = Array.isArray(q.keyPoints) ? q.keyPoints : [];
+            const keyPointsText = keyPoints.length > 0
+                ? keyPoints.map((kp, i) => `${i + 1}. ${kp.label || kp}`).join('\n')
+                : 'Đối chiếu theo đáp án chuẩn.';
+
+            return `Bạn là giảng viên chuyên ngành Quản lý Hoạt động bay (Học viện Hàng không Việt Nam) chấm thi tự luận cực kỳ NGHIÊM TÚC và CHÍNH XÁC.
+
+QUY TẮC CHẤM NGHIÊM NGẶT:
+1. PHÁT HIỆN NHẦM / ĐÁNH TRÁO KHÁI NIỆM: Nếu câu hỏi gồm nhiều khái niệm/chữ tắt (VD: AIC vs AIP, Tu chỉnh AIP vs Bổ sung AIP, SID vs STAR, NDB vs VOR, GP vs LLZ...) và sinh viên gán định nghĩa của khái niệm A cho khái niệm B, PHẢI chấm 0 điểm cho các ý bị nhầm và liệt kê rõ vào "mismatchedPoints". Tuyệt đối không thấy có từ khóa xuất hiện rải rác mà chấm đúng!
+2. KHÔNG CHO ĐIỂM NẾU CHỈ VIẾT TÊN KHÁI NIỆM: Chỉ viết lại chữ tắt hoặc tiêu đề mà không nêu được nội dung định nghĩa -> 0 điểm ý đó.
+3. KIỂM TRA PHỦ ĐỊNH & SỐ LIỆU: Sai phủ định ("tạo bóng" vs "không tạo bóng", "tạm thời" vs "lâu dài", "cất cánh" vs "đến") -> 0 điểm ý đó và đưa vào "mismatchedPoints".
+4. Chấp nhận diễn đạt khác từ ngữ, gạch đầu dòng, viết tắt chuẩn hàng không miễn đúng đối tượng và đúng bản chất.
+
+CÂU HỎI:
+${q.question}
+
+ĐÁP ÁN CHUẨN:
+${q.sampleAnswer}
+
+DANH SÁCH ${keyPoints.length || ''} Ý CHÍNH CẦN ĐỐI CHIẾU:
+${keyPointsText}
+
+BÀI LÀM CỦA SINH VIÊN:
+${userAnswer}
+
+Trả về DUY NHẤT JSON hợp lệ (không markdown):
+{
+  "score": <số thực 0..10, làm tròn 1 chữ số thập phân>,
+  "verdict": "<Xuất sắc | Khá tốt | Đạt yêu cầu | Cần bổ sung | Chưa đạt>",
+  "matchedPoints": ["<ý chính làm đúng cả khái niệm lẫn nội dung>", ...],
+  "mismatchedPoints": ["<chỉ rõ lỗi nhầm khái niệm / sai bản chất nếu có>", ...],
+  "missingPoints": ["<ý chính còn thiếu>", ...],
+  "feedback": "<nhận xét ngắn gọn 1-3 câu bằng tiếng Việt>"
+}`;
+        }
+
+        async function callDirectGeminiEssayGrader(apiKey, q, userAnswer) {
+            const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+            const prompt = buildStrictEssayPrompt(q, userAnswer);
+            for (const model of models) {
+                try {
+                    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: {
+                                responseMimeType: 'application/json',
+                                temperature: 0.05
+                            }
+                        })
+                    });
+                    if (!resp.ok) continue;
+                    const data = await resp.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                    const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+                    const parsed = JSON.parse(cleaned);
+                    const scoreNum = Math.max(0, Math.min(10, Math.round((Number(parsed.score) || 0) * 10) / 10));
+                    return {
+                        mode: 'ai',
+                        model,
+                        score: scoreNum,
+                        verdict: parsed.verdict || (scoreNum >= 8 ? 'Xuất sắc' : scoreNum >= 5 ? 'Đạt yêu cầu' : 'Cần bổ sung'),
+                        matchedPoints: Array.isArray(parsed.matchedPoints) ? parsed.matchedPoints : [],
+                        mismatchedPoints: Array.isArray(parsed.mismatchedPoints) ? parsed.mismatchedPoints : [],
+                        missingPoints: Array.isArray(parsed.missingPoints) ? parsed.missingPoints : [],
+                        feedback: parsed.feedback || 'Đã hoàn thành chấm điểm ngữ nghĩa bằng Gemini AI.'
+                    };
+                } catch (e) {}
+            }
+            return null;
         }
 
         async function submitEssayAnswer() {
@@ -6857,35 +7593,43 @@
             const userAnswer = (inputEl ? inputEl.value : '').trim();
 
             if (!userAnswer) {
-                showToast('Vui lòng nhập câu trả lời trước khi nộp bài!', 'warning');
+                showToast('Vui lòng nhập câu trả lời trước khi chấm điểm!', 'warning');
                 if (inputEl) inputEl.focus();
                 return;
             }
 
             const btn = document.getElementById('btn-submit-essay');
             const origHtml = btn.innerHTML;
+            const apiKey = getStoredGeminiKey();
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>AI đang chấm bài...</span>';
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>${apiKey ? 'AI đang đối chiếu...' : 'Đang đối chiếu...'}</span>`;
 
             let resultData = null;
             try {
-                const res = await fetch('/api/grade-essay', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        question: q.question,
-                        sampleAnswer: q.sampleAnswer,
-                        keyPoints: q.keyPoints,
-                        userAnswer
-                    })
-                });
-                if (res.ok) {
-                    resultData = await res.json();
-                } else {
-                    resultData = gradeEssayLocalFallback(q, userAnswer);
+                if (apiKey) {
+                    resultData = await callDirectGeminiEssayGrader(apiKey, q, userAnswer);
                 }
-            } catch (err) {
-                resultData = gradeEssayLocalFallback(q, userAnswer);
+                if (!resultData) {
+                    const res = await fetch('/api/grade-essay', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            question: q.question,
+                            sampleAnswer: q.sampleAnswer,
+                            keyPoints: q.keyPoints,
+                            userAnswer
+                        })
+                    }).catch(() => null);
+                    if (res && res.ok) {
+                        resultData = await res.json();
+                    }
+                }
+                if (!resultData) {
+                    resultData = gradeEssayLocalFallback(q, userAnswer);
+                    if (apiKey) {
+                        showToast('API Key không phản hồi — đã chuyển sang bộ chấm đối chiếu Offline.', 'warning');
+                    }
+                }
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = origHtml;
@@ -6898,6 +7642,8 @@
             const verdictEl = document.getElementById('essay-result-verdict');
             const modeEl = document.getElementById('essay-result-mode');
             const feedbackEl = document.getElementById('essay-result-feedback');
+            const mismatchBox = document.getElementById('essay-mismatch-box');
+            const mismatchedEl = document.getElementById('essay-mismatched-list');
             const matchedEl = document.getElementById('essay-matched-list');
             const missingEl = document.getElementById('essay-missing-list');
             const sampleEl = document.getElementById('essay-sample-answer');
@@ -6905,13 +7651,26 @@
             scoreEl.textContent = Number(resultData.score).toFixed(1);
             verdictEl.textContent = resultData.verdict || 'Đã chấm';
             verdictEl.className = resultData.score >= 8
-                ? 'px-3 py-0.5 rounded-full bg-emerald-500 text-black font-sport text-xs font-bold uppercase tracking-wider'
+                ? 'px-2.5 py-0.5 rounded-full bg-emerald-500 text-black font-sport text-[11px] font-bold uppercase tracking-wider'
                 : resultData.score >= 5
-                    ? 'px-3 py-0.5 rounded-full bg-amber-400 text-black font-sport text-xs font-bold uppercase tracking-wider'
-                    : 'px-3 py-0.5 rounded-full bg-red-500 text-white font-sport text-xs font-bold uppercase tracking-wider';
+                    ? 'px-2.5 py-0.5 rounded-full bg-amber-400 text-black font-sport text-[11px] font-bold uppercase tracking-wider'
+                    : 'px-2.5 py-0.5 rounded-full bg-red-500 text-white font-sport text-[11px] font-bold uppercase tracking-wider';
 
-            modeEl.textContent = resultData.mode === 'ai' ? 'AI Chấm Ý (Gemini)' : 'Chấm Ý Chính (Nhanh)';
+            modeEl.textContent = resultData.mode === 'ai'
+                ? `AI Gemini (${resultData.model || 'Chính xác cao'})`
+                : 'Chấm Đối Chiếu Ý (Offline)';
             feedbackEl.textContent = resultData.feedback || '';
+
+            const mismatches = Array.isArray(resultData.mismatchedPoints) ? resultData.mismatchedPoints : [];
+            if (mismatchBox && mismatchedEl) {
+                if (mismatches.length > 0) {
+                    mismatchBox.classList.remove('hidden');
+                    mismatchedEl.innerHTML = mismatches.map(p => `<li>• ${escapeHtml(p)}</li>`).join('');
+                } else {
+                    mismatchBox.classList.add('hidden');
+                    mismatchedEl.innerHTML = '';
+                }
+            }
 
             matchedEl.innerHTML = (resultData.matchedPoints && resultData.matchedPoints.length)
                 ? resultData.matchedPoints.map(p => `<li>• ${escapeHtml(p)}</li>`).join('')
