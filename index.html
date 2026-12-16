@@ -350,22 +350,33 @@
             animation: fergiePulse 1.25s ease-in-out infinite;
         }
 
-        /* 2.1 Tunnel-to-Pitch Transition Overlay */
-        @keyframes tunnelZoom {
-            0% { transform: scale(1.12); opacity: 1; }
-            72% { transform: scale(1.0); opacity: 1; }
-            100% { transform: scale(0.98); opacity: 0; }
+        /* 2.1 Tunnel-to-Pitch Video Intro Overlay (Đồng bộ tone #050505 / #DA291C / #FBE122) */
+        @keyframes tunnelFadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.03); }
         }
         @keyframes floodlightFlash {
-            0% { opacity: 0; transform: translateY(-20%); }
-            35% { opacity: 0.95; transform: translateY(0%); }
-            100% { opacity: 0.15; transform: translateY(10%); }
+            0% { opacity: 0.25; transform: translateY(-10%); }
+            45% { opacity: 0.95; transform: translateY(0%); }
+            100% { opacity: 0.55; transform: translateY(4%); }
         }
-        #tunnel-transition-overlay.tunnel-active {
-            animation: tunnelZoom 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        #tunnel-transition-overlay {
+            background:
+                radial-gradient(circle at 50% 48%, rgba(218, 41, 28, 0.22) 0%, rgba(168, 22, 14, 0.1) 36%, #050505 74%),
+                #050505;
+        }
+        #tunnel-transition-overlay.tunnel-leaving {
+            animation: tunnelFadeOut 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         #tunnel-transition-overlay.tunnel-active .tunnel-floodlight {
-            animation: floodlightFlash 1.05s ease-out forwards;
+            animation: floodlightFlash 2.6s ease-out forwards;
+        }
+        #mock-intro-video {
+            /* Biến nền trắng gốc thành trong suốt trên nền tối, giữ nguyên đỏ MU & vàng gold đậm nét */
+            filter: invert(1) hue-rotate(180deg) contrast(1.24) saturate(1.2) brightness(0.92);
+            mix-blend-mode: screen;
+            -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 54%, transparent 95%);
+            mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 54%, transparent 95%);
         }
 
         /* 2.2 Theatre of Dreams Overhead Spotlight */
@@ -754,20 +765,25 @@
     <div id="hot-streak-led" class="hidden" aria-hidden="true"></div>
     <!-- 4.2 Fergie Time 4-Corner Vignette (Active < 5 mins remaining) -->
     <div id="fergie-time-vignette" class="hidden" aria-hidden="true"></div>
-    <!-- 2.1 Tunnel-to-Pitch Transition Overlay -->
-    <div id="tunnel-transition-overlay" class="hidden fixed inset-0 z-[100] bg-[#050505] flex items-center justify-center overflow-hidden pointer-events-none">
-        <div class="tunnel-floodlight absolute -top-24 inset-x-0 h-[75vh] pointer-events-none" style="background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255,255,255,0.45), rgba(218,41,28,0.42) 45%, transparent 78%);"></div>
-        <div class="relative z-10 text-center px-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-mu-red text-white text-[11px] font-bold uppercase tracking-[0.28em] mb-3 border border-white/25">
-                OLD TRAFFORD // TUNNEL TO PITCH
+    <!-- 2.1 Video Intro Overlay khi vào phòng thi thử -->
+    <div id="tunnel-transition-overlay" class="hidden fixed inset-0 z-[100] bg-[#050505] flex flex-col items-center justify-center overflow-hidden">
+        <div class="tunnel-floodlight absolute -top-24 inset-x-0 h-[75vh] pointer-events-none" style="background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(251,225,34,0.16), rgba(218,41,28,0.34) 42%, transparent 76%);"></div>
+        <div class="relative z-10 w-full max-w-2xl px-4 flex flex-col items-center">
+            <div class="relative w-full aspect-video max-h-[62vh] flex items-center justify-center rounded-3xl overflow-hidden">
+                <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(218,41,28,0.22)_0%,rgba(251,225,34,0.06)_35%,transparent_72%)]"></div>
+                <video id="mock-intro-video" src="./assets/mu-mock-intro.mp4" muted playsinline webkit-playsinline preload="auto" class="relative z-10 w-full h-full object-contain pointer-events-none select-none"></video>
             </div>
-            <h2 class="font-sport text-4xl sm:text-6xl font-extrabold uppercase tracking-wider text-white drop-shadow-[0_4px_24px_rgba(218,41,28,0.85)]">
-                WELCOME TO THE THEATRE OF DREAMS
-            </h2>
-            <p class="mt-2 text-xs sm:text-sm uppercase tracking-[0.2em] text-gray-300 font-semibold">
-                CHUẨN BỊ KICK-OFF BÀI THI THỬ...
-            </p>
+            <div class="mt-2 text-center pointer-events-none">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mu-red/90 border border-mu-gold/50 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] shadow-mu-glow">
+                    <span class="w-1.5 h-1.5 rounded-full bg-mu-gold animate-pulse"></span>
+                    MATCHDAY MOCK • KICK-OFF
+                </div>
+            </div>
         </div>
+        <button type="button" onclick="finishMockIntroOverlay(true)" class="absolute bottom-6 right-6 z-20 px-3.5 py-1.5 rounded-xl bg-black/70 hover:bg-mu-red border border-white/15 hover:border-mu-gold/60 text-[11px] font-bold uppercase tracking-wider text-gray-300 hover:text-white transition-all flex items-center gap-1.5 backdrop-blur-sm">
+            <span>Bỏ qua</span>
+            <i class="fa-solid fa-forward text-[10px]"></i>
+        </button>
     </div>
 
     <!-- =====================================================================
@@ -9632,17 +9648,8 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
             document.getElementById('mock-exam-body').classList.remove('hidden');
             document.getElementById('mock-result-container').classList.add('hidden');
 
-            // 2.1 Tunnel-to-Pitch Old Trafford transition
-            const tunnelEl = document.getElementById('tunnel-transition-overlay');
-            if (tunnelEl) {
-                tunnelEl.classList.remove('hidden', 'tunnel-active');
-                void tunnelEl.offsetWidth;
-                tunnelEl.classList.add('tunnel-active');
-                setTimeout(() => {
-                    tunnelEl.classList.add('hidden');
-                    tunnelEl.classList.remove('tunnel-active');
-                }, 1100);
-            }
+            // 2.1 Video Intro khi vào phòng thi thử (tự tắt khi phát xong hoặc tối đa 3.4s)
+            playMockIntroOverlay();
 
             saveMockDraftToStorage();
             renderMockQuestionsPage();
@@ -9650,6 +9657,62 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
             startMockTimer();
             enterMockFullscreen();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let mockIntroTimers = { endTimer: null, hideTimer: null };
+
+        function finishMockIntroOverlay(immediate = false) {
+            const overlay = document.getElementById('tunnel-transition-overlay');
+            const video = document.getElementById('mock-intro-video');
+            if (mockIntroTimers.endTimer) { clearTimeout(mockIntroTimers.endTimer); mockIntroTimers.endTimer = null; }
+            if (mockIntroTimers.hideTimer) { clearTimeout(mockIntroTimers.hideTimer); mockIntroTimers.hideTimer = null; }
+            if (!overlay || overlay.classList.contains('hidden')) return;
+
+            if (immediate) {
+                if (video) { try { video.pause(); } catch (e) {} }
+                overlay.classList.add('hidden');
+                overlay.classList.remove('tunnel-active', 'tunnel-leaving');
+                return;
+            }
+            overlay.classList.add('tunnel-leaving');
+            mockIntroTimers.hideTimer = setTimeout(() => {
+                if (video) { try { video.pause(); } catch (e) {} }
+                overlay.classList.add('hidden');
+                overlay.classList.remove('tunnel-active', 'tunnel-leaving');
+            }, 420);
+        }
+
+        function playMockIntroOverlay() {
+            const overlay = document.getElementById('tunnel-transition-overlay');
+            const video = document.getElementById('mock-intro-video');
+            if (!overlay) return;
+
+            if (mockIntroTimers.endTimer) { clearTimeout(mockIntroTimers.endTimer); mockIntroTimers.endTimer = null; }
+            if (mockIntroTimers.hideTimer) { clearTimeout(mockIntroTimers.hideTimer); mockIntroTimers.hideTimer = null; }
+
+            overlay.classList.remove('hidden', 'tunnel-active', 'tunnel-leaving');
+            void overlay.offsetWidth;
+            overlay.classList.add('tunnel-active');
+
+            if (video) {
+                video.onended = () => finishMockIntroOverlay(false);
+                video.onerror = () => finishMockIntroOverlay(true);
+                try {
+                    video.currentTime = 0;
+                    const p = video.play();
+                    if (p && typeof p.catch === 'function') {
+                        p.catch(() => {
+                            // Nếu trình duyệt chặn autoplay, vẫn cho hiển thị ngắn rồi thoát mượt
+                            mockIntroTimers.endTimer = setTimeout(() => finishMockIntroOverlay(false), 1200);
+                        });
+                    }
+                } catch (e) {
+                    finishMockIntroOverlay(true);
+                    return;
+                }
+            }
+            // Mốc an toàn tối đa 3.3s (video gốc ~3.04s)
+            mockIntroTimers.endTimer = setTimeout(() => finishMockIntroOverlay(false), 3250);
         }
 
         function enterMockFullscreen() {
