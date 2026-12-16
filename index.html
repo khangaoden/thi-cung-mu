@@ -62,6 +62,12 @@
             --mu-border: #262626;
         }
 
+        html {
+            scrollbar-gutter: stable;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         body {
             background-color: var(--mu-black);
             background-image:
@@ -69,10 +75,15 @@
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
                 linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
             background-size: 100% 100%, 48px 48px, 48px 48px;
-            background-attachment: fixed;
+            background-attachment: scroll;
             color: #FFFFFF;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, a, [role="button"], input, select, textarea, label {
+            touch-action: manipulation;
         }
 
         button, input, select, textarea, label, span, p, h1, h2, h3, h4, h5, h6, a, div {
@@ -108,12 +119,34 @@
         }
 
         @keyframes fadeInSlide {
-            from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.965); }
-            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            from { opacity: 0; transform: translate3d(0, 10px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         .animate-view {
-            animation: fadeInSlide 0.34s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-            will-change: transform, opacity;
+            animation: fadeInSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        @keyframes muModalPopIn {
+            from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.975); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        [id$="-modal"]:not(.hidden) > div,
+        #mock-mobile-drawer:not(.hidden) > div {
+            animation: muModalPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        [id$="-modal"],
+        #mock-mobile-drawer,
+        #essay-syllabus-list {
+            overscroll-behavior: contain;
+        }
+        #essay-syllabus-list > div,
+        #roster-grid-goat > div,
+        #roster-grid-giang-vien > div,
+        #roster-grid-ban-can-su > div,
+        #roster-grid-thanh-vien > div,
+        #var-questions-list > div {
+            content-visibility: auto;
+            contain-intrinsic-size: 150px;
         }
 
         @keyframes muEnergyFlow {
@@ -128,27 +161,28 @@
         }
 
         /* =========================================================
-           BREAKTHROUGH BUTTON EFFECTS SYSTEM
+           BREAKTHROUGH BUTTON EFFECTS SYSTEM (TỐI ƯU 60FPS PC & MOBILE)
            ========================================================= */
         button {
             position: relative;
             overflow: hidden;
             transition:
-                transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.25s ease,
-                border-color 0.22s ease,
-                background-color 0.22s ease,
-                color 0.2s ease !important;
-            will-change: transform;
+                transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.18s ease,
+                border-color 0.16s ease,
+                background-color 0.16s ease,
+                color 0.15s ease;
         }
 
-        button:not(:disabled):hover {
-            transform: translateY(-2px);
+        @media (hover: hover) and (pointer: fine) {
+            button:not(:disabled):hover {
+                transform: translate3d(0, -1.5px, 0);
+            }
         }
 
         button:not(:disabled):active {
-            transform: translateY(1px) scale(0.97) !important;
-            transition-duration: 0.08s !important;
+            transform: translate3d(0, 1px, 0) scale(0.975) !important;
+            transition-duration: 0.07s !important;
         }
 
         button:focus-visible {
@@ -156,7 +190,7 @@
             outline-offset: 2px;
         }
 
-        /* Stadium Light Sheen Sweep on Primary / Accent Buttons */
+        /* Stadium Light Sheen Sweep on Primary / Accent Buttons (Desktop hover only) */
         button[class*="bg-mu-red"]::after,
         button[class*="border-mu-gold"]::after,
         #nav-btn-roster::after,
@@ -177,25 +211,27 @@
             );
             transform: skewX(-22deg);
             pointer-events: none;
-            transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        button[class*="bg-mu-red"]:hover::after,
-        button[class*="border-mu-gold"]:hover::after,
-        #nav-btn-roster:hover::after,
-        #nav-btn-gpa:hover::after {
-            left: 135%;
-        }
+        @media (hover: hover) and (pointer: fine) {
+            button[class*="bg-mu-red"]:hover::after,
+            button[class*="border-mu-gold"]:hover::after,
+            #nav-btn-roster:hover::after,
+            #nav-btn-gpa:hover::after {
+                left: 135%;
+            }
 
-        button[class*="bg-mu-red"]:not(:disabled):hover {
-            box-shadow:
-                0 8px 24px -4px rgba(218, 41, 28, 0.65),
-                0 0 14px rgba(251, 225, 34, 0.22) !important;
-        }
+            button[class*="bg-mu-red"]:not(:disabled):hover {
+                box-shadow:
+                    0 8px 24px -4px rgba(218, 41, 28, 0.65),
+                    0 0 14px rgba(251, 225, 34, 0.22) !important;
+            }
 
-        button[class*="bg-mu-card"]:not(:disabled):hover {
-            border-color: rgba(218, 41, 28, 0.7) !important;
-            box-shadow: 0 6px 20px -6px rgba(218, 41, 28, 0.45);
+            button[class*="bg-mu-card"]:not(:disabled):hover {
+                border-color: rgba(218, 41, 28, 0.7) !important;
+                box-shadow: 0 6px 20px -6px rgba(218, 41, 28, 0.45);
+            }
         }
 
         /* Click Ripple Wave */
@@ -222,12 +258,14 @@
 
         /* Quiz Option Buttons Enhanced Hover & Accent Bar */
         #quiz-options-container button {
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease !important;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.18s ease, background-color 0.16s ease !important;
         }
-        #quiz-options-container button:not(:disabled):hover {
-            transform: translateX(5px) translateY(-1px) !important;
-            border-color: rgba(218, 41, 28, 0.85) !important;
-            box-shadow: -4px 0 0 #DA291C, 0 8px 24px -6px rgba(218, 41, 28, 0.35) !important;
+        @media (hover: hover) and (pointer: fine) {
+            #quiz-options-container button:not(:disabled):hover {
+                transform: translate3d(5px, -1px, 0) !important;
+                border-color: rgba(218, 41, 28, 0.85) !important;
+                box-shadow: -4px 0 0 #DA291C, 0 8px 24px -6px rgba(218, 41, 28, 0.35) !important;
+            }
         }
 
         /* Elevated Course & Roster Cards */
@@ -238,7 +276,7 @@
         #roster-grid-thanh-vien > div {
             position: relative;
             overflow: hidden;
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease !important;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease !important;
         }
         #courses-grid > div > div > div::after {
             content: '';
@@ -247,28 +285,30 @@
             width: 55%;
             background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.14) 40%, rgba(251, 225, 34, 0.22) 52%, rgba(255, 255, 255, 0.12) 65%, transparent 100%);
             transform: translate3d(-160%, 0, 0) skewX(-18deg);
-            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
             z-index: 20;
         }
-        #courses-grid > div > div > div:hover::after {
-            transform: translate3d(280%, 0, 0) skewX(-18deg);
-        }
-        #courses-grid > div > div > div:hover,
-        #roster-grid-goat > div:hover,
-        #roster-grid-giang-vien > div:hover,
-        #roster-grid-ban-can-su > div:hover,
-        #roster-grid-thanh-vien > div:hover {
-            transform: translateY(-4px);
-            border-color: rgba(218, 41, 28, 0.75) !important;
-            box-shadow: 0 14px 34px -10px rgba(218, 41, 28, 0.42), 0 0 0 1px rgba(251, 225, 34, 0.12);
+        @media (hover: hover) and (pointer: fine) {
+            #courses-grid > div > div > div:hover::after {
+                transform: translate3d(280%, 0, 0) skewX(-18deg);
+            }
+            #courses-grid > div > div > div:hover,
+            #roster-grid-goat > div:hover,
+            #roster-grid-giang-vien > div:hover,
+            #roster-grid-ban-can-su > div:hover,
+            #roster-grid-thanh-vien > div:hover {
+                transform: translate3d(0, -4px, 0);
+                border-color: rgba(218, 41, 28, 0.75) !important;
+                box-shadow: 0 14px 34px -10px rgba(218, 41, 28, 0.42), 0 0 0 1px rgba(251, 225, 34, 0.12);
+            }
         }
 
-        /* Hiệu ứng 3: Trượt êm khi chuyển câu hỏi (340ms, 60fps) */
+        /* Hiệu ứng 3: Trượt êm khi chuyển câu hỏi (220ms, 60fps) */
         @keyframes muQuestionSlideIn {
             from {
                 opacity: 0;
-                transform: translate3d(22px, 0, 0);
+                transform: translate3d(14px, 0, 0);
             }
             to {
                 opacity: 1;
@@ -276,7 +316,13 @@
             }
         }
         .mu-question-slide {
-            animation: muQuestionSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: muQuestionSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-view, .mu-question-slide, [id$="-modal"]:not(.hidden) > div {
+                animation: none !important;
+            }
+            * { transition-duration: 0.01ms !important; }
         }
 
         /* Hiệu ứng từ khóa bị che mờ (Active Reading Cloze) */
@@ -6618,7 +6664,7 @@
             document.getElementById('view-home').classList.remove('hidden');
             renderHomeCourses();
             updateGlobalStats();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         const ESSAY_STORAGE_KEY = 'mu_exam_essay_progress_v1';
@@ -6820,7 +6866,7 @@
             syncEssayAiConfigButton();
             pickRandomEssayQuestion(false);
             switchEssayTab('practice');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         function updateEssayProgressUI() {
@@ -7797,7 +7843,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             hideAllViews();
             document.getElementById('view-roster').classList.remove('hidden');
             renderClassRoster();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         function navigateToCourse(courseId) {
@@ -7812,7 +7858,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             hideAllViews();
             document.getElementById('view-course').classList.remove('hidden');
             renderCourseDetail(course);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         function navigateToGpa() {
@@ -7823,7 +7869,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             hideAllViews();
             document.getElementById('view-gpa').classList.remove('hidden');
             renderGpaView();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         function navigateToMatchday() {
@@ -7834,7 +7880,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             stopMockTimer();
             hideAllViews();
             document.getElementById('view-matchday').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         function clearRosterSearch() {
@@ -9697,7 +9743,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             // 2.1 Video Intro giây 30-41 kèm âm thanh (đồng hồ bắt đầu chạy khi intro kết thúc hoặc bấm Bỏ qua)
             playMockIntroOverlay();
             enterMockFullscreen();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         let mockIntroTimers = { endTimer: null, hideTimer: null, audioFadeId: null, startedExamTimer: false };
@@ -12045,22 +12091,26 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             }
         });
 
-        // Global Ripple FX & Active Nav Highlight
+        // Global Ripple FX (Non-blocking RAF + bỏ qua nút nhỏ để cuộn/bấm mượt)
         document.addEventListener('pointerdown', (e) => {
             const btn = e.target.closest('button');
             if (!btn || btn.disabled) return;
-            const rect = btn.getBoundingClientRect();
-            if (!rect.width || !rect.height) return;
-            const size = Math.max(rect.width, rect.height) * 0.9;
-            const ripple = document.createElement('span');
-            ripple.className = 'mu-ripple';
-            ripple.style.width = `${size}px`;
-            ripple.style.height = `${size}px`;
-            ripple.style.left = `${e.clientX - rect.left}px`;
-            ripple.style.top = `${e.clientY - rect.top}px`;
-            btn.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 600);
-        });
+            const cx = e.clientX;
+            const cy = e.clientY;
+            requestAnimationFrame(() => {
+                const rect = btn.getBoundingClientRect();
+                if (rect.width < 48 || rect.height < 28) return;
+                const size = Math.max(rect.width, rect.height) * 0.9;
+                const ripple = document.createElement('span');
+                ripple.className = 'mu-ripple';
+                ripple.style.width = `${size}px`;
+                ripple.style.height = `${size}px`;
+                ripple.style.left = `${cx - rect.left}px`;
+                ripple.style.top = `${cy - rect.top}px`;
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 560);
+            });
+        }, { passive: true });
 
         window.addEventListener('beforeunload', () => {
             if (!document.getElementById('view-quiz')?.classList.contains('hidden')) {
