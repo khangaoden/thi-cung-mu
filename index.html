@@ -757,11 +757,12 @@
     <div id="hot-streak-led" class="hidden" aria-hidden="true"></div>
     <!-- 4.2 Fergie Time 4-Corner Vignette (Active < 5 mins remaining) -->
     <div id="fergie-time-vignette" class="hidden" aria-hidden="true"></div>
-    <!-- 2.1 Video Intro Overlay tràn màn hình khi vào phòng thi thử (giây 30-41) -->
-    <div id="tunnel-transition-overlay" class="hidden fixed inset-0 z-[100] w-screen h-screen bg-[#050505] overflow-hidden">
-        <video id="mock-intro-video" src="./assets/mu-mock-intro.mp4#t=30,41" playsinline webkit-playsinline preload="auto" class="absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-200 pointer-events-none select-none"></video>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
-        <div class="absolute bottom-5 inset-x-5 sm:bottom-6 sm:inset-x-6 z-20 flex items-center justify-between gap-3 pointer-events-none">
+    <!-- 2.1 Video Intro Overlay tràn màn hình 100% khi vào phòng thi thử (giây 30-41, kèm MP3 gốc) -->
+    <div id="tunnel-transition-overlay" class="hidden fixed inset-0 z-[100] bg-[#050505] overflow-hidden" style="position:fixed;inset:0;width:100vw;height:100vh;margin:0;padding:0;border-radius:0;overflow:hidden;">
+        <video id="mock-intro-video" src="./assets/mu-mock-intro.mp4#t=30,41" muted playsinline webkit-playsinline preload="auto" class="opacity-0 transition-opacity duration-200 pointer-events-none select-none" style="position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;object-position:center;border-radius:0;"></video>
+        <audio id="mock-intro-audio" src="./assets/mu-mock-intro.mp3#t=30,41" preload="auto" class="hidden"></audio>
+        <div class="pointer-events-none fixed inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/25 to-transparent z-10"></div>
+        <div class="fixed bottom-5 inset-x-5 sm:bottom-6 sm:inset-x-6 z-20 flex items-center justify-between gap-3 pointer-events-none">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/70 border border-mu-gold/45 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] backdrop-blur-sm shadow-mu-glow">
                 <span class="w-1.5 h-1.5 rounded-full bg-mu-gold animate-pulse"></span>
                 <span>OLD TRAFFORD • KICK-OFF</span>
@@ -9654,167 +9655,29 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
         const MOCK_INTRO_START_SEC = 30.06;
         const MOCK_INTRO_END_SEC = 40.65;
         let mockIntroTimers = { endTimer: null, hideTimer: null, audioFadeId: null, startedExamTimer: false };
-        let mockIntroAudio = { ctx: null, master: null, isMuted: false, scheduledStages: {} };
-
-        function stopMockIntroSynthAudio(fadeOut = false) {
-            const { ctx, master } = mockIntroAudio;
-            if (!ctx) return;
-            try {
-                if (fadeOut && master && ctx.state === 'running') {
-                    const now = ctx.currentTime;
-                    master.gain.cancelScheduledValues(now);
-                    master.gain.setValueAtTime(master.gain.value, now);
-                    master.gain.linearRampToValueAtTime(0.0001, now + 0.35);
-                    setTimeout(() => {
-                        try { ctx.close(); } catch (e) {}
-                    }, 380);
-                } else {
-                    ctx.close();
-                }
-            } catch (e) {}
-            mockIntroAudio.ctx = null;
-            mockIntroAudio.master = null;
-            mockIntroAudio.scheduledStages = {};
-        }
-
-        function initMockIntroSynthAudio() {
-            stopMockIntroSynthAudio(false);
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-            try {
-                const ctx = new AudioCtx();
-                if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-                const master = ctx.createGain();
-                master.gain.value = mockIntroAudio.isMuted ? 0 : 0.78;
-                master.connect(ctx.destination);
-                mockIntroAudio.ctx = ctx;
-                mockIntroAudio.master = master;
-                mockIntroAudio.scheduledStages = {};
-            } catch (e) {}
-        }
-
-        function triggerMockIntroAudioStage(stage) {
-            const { ctx, master, scheduledStages } = mockIntroAudio;
-            if (!ctx || !master || scheduledStages[stage]) return;
-            scheduledStages[stage] = true;
-            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-            const now = ctx.currentTime;
-
-            if (stage === 'ignite') {
-                // 30s-33s: Tiếng ngọn lửa bùng lên & nền trầm rền nhẹ
-                const bufSize = Math.floor(ctx.sampleRate * 3.8);
-                const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-                const data = noiseBuf.getChannelData(0);
-                let lastOut = 0;
-                for (let i = 0; i < bufSize; i++) {
-                    const white = Math.random() * 2 - 1;
-                    lastOut = (lastOut + 0.04 * white) / 1.04;
-                    data[i] = lastOut * 2.8;
-                }
-                const noise = ctx.createBufferSource();
-                noise.buffer = noiseBuf;
-                const bp = ctx.createBiquadFilter();
-                bp.type = 'bandpass';
-                bp.frequency.setValueAtTime(140, now);
-                bp.frequency.exponentialRampToValueAtTime(620, now + 2.4);
-                bp.Q.value = 1.1;
-                const g = ctx.createGain();
-                g.gain.setValueAtTime(0.01, now);
-                g.gain.linearRampToValueAtTime(0.32, now + 0.8);
-                g.gain.linearRampToValueAtTime(0.18, now + 3.4);
-                g.gain.exponentialRampToValueAtTime(0.001, now + 3.75);
-                noise.connect(bp);
-                bp.connect(g);
-                g.connect(master);
-                noise.start(now);
-
-                // Nền bass ấm
-                const drone = ctx.createOscillator();
-                drone.type = 'triangle';
-                drone.frequency.setValueAtTime(55, now);
-                drone.frequency.linearRampToValueAtTime(65.4, now + 3.2);
-                const dg = ctx.createGain();
-                dg.gain.setValueAtTime(0.001, now);
-                dg.gain.linearRampToValueAtTime(0.22, now + 1.0);
-                dg.gain.linearRampToValueAtTime(0.14, now + 3.6);
-                drone.connect(dg);
-                dg.connect(master);
-                drone.start(now);
-                drone.stop(now + 3.9);
-            } else if (stage === 'devil') {
-                // 33.5s-37s: Nhịp căng thẳng tăng dần trước khi nổ logo
-                const riser = ctx.createOscillator();
-                riser.type = 'sawtooth';
-                riser.frequency.setValueAtTime(82.4, now);
-                riser.frequency.exponentialRampToValueAtTime(220, now + 3.3);
-                const lp = ctx.createBiquadFilter();
-                lp.type = 'lowpass';
-                lp.frequency.setValueAtTime(240, now);
-                lp.frequency.exponentialRampToValueAtTime(1100, now + 3.3);
-                const rg = ctx.createGain();
-                rg.gain.setValueAtTime(0.01, now);
-                rg.gain.linearRampToValueAtTime(0.2, now + 3.1);
-                rg.gain.exponentialRampToValueAtTime(0.001, now + 3.45);
-                riser.connect(lp);
-                lp.connect(rg);
-                rg.connect(master);
-                riser.start(now);
-                riser.stop(now + 3.5);
-            } else if (stage === 'crest') {
-                // 37s: Cú nổ Sub-bass + hợp âm sân vận động khi logo Manchester United bung ra
-                const sub = ctx.createOscillator();
-                sub.type = 'sine';
-                sub.frequency.setValueAtTime(125, now);
-                sub.frequency.exponentialRampToValueAtTime(38, now + 1.15);
-                const sg = ctx.createGain();
-                sg.gain.setValueAtTime(0.75, now);
-                sg.gain.exponentialRampToValueAtTime(0.001, now + 1.65);
-                sub.connect(sg);
-                sg.connect(master);
-                sub.start(now);
-                sub.stop(now + 1.7);
-
-                // Hợp âm A minor / Stadium brass pad vang ấm
-                [110, 164.81, 220, 261.63].forEach((freq, i) => {
-                    const osc = ctx.createOscillator();
-                    osc.type = i % 2 === 0 ? 'sawtooth' : 'triangle';
-                    osc.frequency.setValueAtTime(freq, now);
-                    const lp = ctx.createBiquadFilter();
-                    lp.type = 'lowpass';
-                    lp.frequency.setValueAtTime(950, now);
-                    lp.frequency.linearRampToValueAtTime(420, now + 2.6);
-                    const cg = ctx.createGain();
-                    cg.gain.setValueAtTime(0.001, now);
-                    cg.gain.linearRampToValueAtTime(0.11, now + 0.14);
-                    cg.gain.exponentialRampToValueAtTime(0.001, now + 2.75);
-                    osc.connect(lp);
-                    lp.connect(cg);
-                    cg.connect(master);
-                    osc.start(now);
-                    osc.stop(now + 2.8);
-                });
-            }
-        }
 
         function syncMockIntroSoundUI() {
-            const video = document.getElementById('mock-intro-video');
+            const audio = document.getElementById('mock-intro-audio');
             const icon = document.getElementById('mock-intro-sound-icon');
             const label = document.getElementById('mock-intro-sound-label');
-            const muted = mockIntroAudio.isMuted || (video && video.muted && !mockIntroAudio.ctx);
+            const muted = audio ? !!audio.muted : false;
             if (icon) icon.className = muted ? 'fa-solid fa-volume-xmark text-gray-400' : 'fa-solid fa-volume-high text-mu-gold';
             if (label) label.textContent = muted ? 'Bật tiếng' : 'Âm thanh';
         }
 
         function toggleMockIntroMute() {
-            const video = document.getElementById('mock-intro-video');
-            mockIntroAudio.isMuted = !mockIntroAudio.isMuted;
-            if (video) {
-                video.muted = mockIntroAudio.isMuted;
-                if (!video.muted) video.volume = 0.92;
-            }
-            if (mockIntroAudio.master && mockIntroAudio.ctx) {
-                const now = mockIntroAudio.ctx.currentTime;
-                mockIntroAudio.master.gain.setValueAtTime(mockIntroAudio.isMuted ? 0 : 0.78, now);
+            const audio = document.getElementById('mock-intro-audio');
+            if (!audio) return;
+            audio.muted = !audio.muted;
+            if (!audio.muted) {
+                audio.volume = 0.95;
+                if (audio.paused) {
+                    const video = document.getElementById('mock-intro-video');
+                    if (video && video.currentTime >= MOCK_INTRO_START_SEC) {
+                        try { audio.currentTime = video.currentTime; } catch (e) {}
+                    }
+                    audio.play().catch(() => {});
+                }
             }
             syncMockIntroSoundUI();
         }
@@ -9829,18 +9692,19 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
         function finishMockIntroOverlay(immediate = false) {
             const overlay = document.getElementById('tunnel-transition-overlay');
             const video = document.getElementById('mock-intro-video');
+            const audio = document.getElementById('mock-intro-audio');
             if (mockIntroTimers.endTimer) { clearTimeout(mockIntroTimers.endTimer); mockIntroTimers.endTimer = null; }
             if (mockIntroTimers.hideTimer) { clearTimeout(mockIntroTimers.hideTimer); mockIntroTimers.hideTimer = null; }
             if (mockIntroTimers.audioFadeId) { clearInterval(mockIntroTimers.audioFadeId); mockIntroTimers.audioFadeId = null; }
 
             ensureExamTimerStartedAfterIntro();
             if (!overlay || overlay.classList.contains('hidden')) {
-                stopMockIntroSynthAudio(false);
+                if (audio) { try { audio.pause(); } catch (e) {} }
                 return;
             }
 
             if (immediate) {
-                stopMockIntroSynthAudio(false);
+                if (audio) { try { audio.pause(); } catch (e) {} }
                 if (video) {
                     try { video.pause(); } catch (e) {}
                     video.classList.add('opacity-0');
@@ -9850,21 +9714,21 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                 return;
             }
 
-            stopMockIntroSynthAudio(true);
             overlay.classList.add('tunnel-leaving');
-            if (video && !video.muted && video.volume > 0.05) {
+            if (audio && !audio.muted && !audio.paused && audio.volume > 0.05) {
                 mockIntroTimers.audioFadeId = setInterval(() => {
-                    if (!video || video.volume <= 0.08) {
+                    if (!audio || audio.volume <= 0.08) {
                         clearInterval(mockIntroTimers.audioFadeId);
                         mockIntroTimers.audioFadeId = null;
-                        if (video) video.volume = 0;
+                        if (audio) audio.volume = 0;
                     } else {
-                        video.volume = Math.max(0, video.volume - 0.14);
+                        audio.volume = Math.max(0, audio.volume - 0.14);
                     }
-                }, 45);
+                }, 40);
             }
             mockIntroTimers.hideTimer = setTimeout(() => {
                 if (mockIntroTimers.audioFadeId) { clearInterval(mockIntroTimers.audioFadeId); mockIntroTimers.audioFadeId = null; }
+                if (audio) { try { audio.pause(); } catch (e) {} }
                 if (video) {
                     try { video.pause(); } catch (e) {}
                     video.classList.add('opacity-0');
@@ -9877,12 +9741,8 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
         function playMockIntroOverlay() {
             const overlay = document.getElementById('tunnel-transition-overlay');
             const video = document.getElementById('mock-intro-video');
+            const audio = document.getElementById('mock-intro-audio');
             mockIntroTimers.startedExamTimer = false;
-            mockIntroAudio.isMuted = false;
-
-            // Khởi tạo AudioContext đồng bộ ngay trong user click để không bị chặn âm thanh
-            initMockIntroSynthAudio();
-
             if (!overlay) {
                 ensureExamTimerStartedAfterIntro();
                 return;
@@ -9895,24 +9755,43 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
             overlay.classList.remove('hidden', 'tunnel-active', 'tunnel-leaving');
             void overlay.offsetWidth;
             overlay.classList.add('tunnel-active');
+
+            if (audio) {
+                audio.muted = false;
+                audio.volume = audio.readyState >= 1 ? 0.95 : 0;
+                audio.onloadedmetadata = () => {
+                    audio.onloadedmetadata = null;
+                    try {
+                        const targetTime = (video && video.currentTime >= MOCK_INTRO_START_SEC)
+                            ? video.currentTime
+                            : MOCK_INTRO_START_SEC;
+                        audio.currentTime = targetTime;
+                    } catch (e) {}
+                };
+                audio.onseeked = () => {
+                    if (!audio.muted && !overlay.classList.contains('tunnel-leaving')) {
+                        audio.volume = 0.95;
+                    }
+                };
+                try {
+                    if (audio.readyState >= 1) {
+                        audio.currentTime = MOCK_INTRO_START_SEC;
+                        audio.volume = 0.95;
+                    }
+                    const ap = audio.play();
+                    if (ap && typeof ap.catch === 'function') {
+                        ap.catch(() => {
+                            audio.muted = true;
+                            syncMockIntroSoundUI();
+                        });
+                    }
+                } catch (e) {}
+            }
             syncMockIntroSoundUI();
 
             if (video) {
                 video.classList.add('opacity-0');
-                video.muted = false;
-                video.volume = 0.92;
-
-                let hasNativeAudioChecked = false;
-                const checkVideoHasNativeAudio = () => {
-                    if (hasNativeAudioChecked) return;
-                    const hasAudioTrack = (video.audioTracks && video.audioTracks.length > 0)
-                        || (typeof video.mozHasAudio === 'boolean' && video.mozHasAudio)
-                        || (typeof video.webkitAudioDecodedByteCount === 'number' && video.webkitAudioDecodedByteCount > 0);
-                    if (hasAudioTrack) {
-                        hasNativeAudioChecked = true;
-                        stopMockIntroSynthAudio(false);
-                    }
-                };
+                video.muted = true;
 
                 const revealVideoWhenReady = () => {
                     if (video.currentTime >= MOCK_INTRO_START_SEC - 0.15) {
@@ -9920,8 +9799,14 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                     }
                 };
 
-                video.onseeked = revealVideoWhenReady;
+                video.onseeked = () => {
+                    revealVideoWhenReady();
+                    if (audio && audio.readyState >= 1 && !audio.paused && Math.abs(audio.currentTime - video.currentTime) > 0.22) {
+                        try { audio.currentTime = video.currentTime; } catch (e) {}
+                    }
+                };
                 video.onloadedmetadata = () => {
+                    video.onloadedmetadata = null;
                     try {
                         if (video.currentTime < MOCK_INTRO_START_SEC - 0.2) {
                             video.currentTime = MOCK_INTRO_START_SEC;
@@ -9931,12 +9816,13 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                 video.ontimeupdate = () => {
                     const t = video.currentTime;
                     revealVideoWhenReady();
-                    checkVideoHasNativeAudio();
-
-                    if (mockIntroAudio.ctx) {
-                        if (t >= 30.0 && t < 33.4) triggerMockIntroAudioStage('ignite');
-                        if (t >= 33.4 && t < 36.8) triggerMockIntroAudioStage('devil');
-                        if (t >= 36.8) triggerMockIntroAudioStage('crest');
+                    if (audio && audio.readyState >= 1 && !audio.paused && t >= MOCK_INTRO_START_SEC) {
+                        if (audio.volume === 0 && !audio.muted && !overlay.classList.contains('tunnel-leaving')) {
+                            audio.volume = 0.95;
+                        }
+                        if (Math.abs(audio.currentTime - t) > 0.28) {
+                            try { audio.currentTime = t; } catch (e) {}
+                        }
                     }
                     if (t >= MOCK_INTRO_END_SEC) {
                         video.ontimeupdate = null;
@@ -9946,17 +9832,13 @@ Trả về DUY NHẤT JSON hợp lệ (không markdown):
                 video.onended = () => finishMockIntroOverlay(false);
                 video.onerror = () => finishMockIntroOverlay(true);
 
-                // Gọi seek + play đồng bộ trực tiếp trong luồng click để giữ nguyên quyền phát âm thanh
                 try {
                     if (video.readyState >= 1) {
                         video.currentTime = MOCK_INTRO_START_SEC;
                     }
-                    const p = video.play();
-                    if (p && typeof p.catch === 'function') {
-                        p.catch(() => {
-                            video.muted = true;
-                            video.play().catch(() => finishMockIntroOverlay(true));
-                        });
+                    const vp = video.play();
+                    if (vp && typeof vp.catch === 'function') {
+                        vp.catch(() => finishMockIntroOverlay(true));
                     }
                 } catch (e) {
                     finishMockIntroOverlay(true);
