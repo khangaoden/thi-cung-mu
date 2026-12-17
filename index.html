@@ -2489,7 +2489,7 @@
         </div>
     </div>
 
-    <!-- Modal Cài Đặt Nhanh Trước Khi Thi Thử (50 / 60 / 80 câu) -->
+    <!-- Modal Cài Đặt Nhanh Trước Khi Thi Thử (25 / 40 / 50 / 60 / 80 câu) -->
     <div id="mock-config-modal" onclick="if(event.target===this) closeMockConfigModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-mu-card border-2 border-mu-red/80 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl animate-view relative overflow-hidden my-auto">
             <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-mu-red via-mu-gold to-mu-red"></div>
@@ -2513,18 +2513,26 @@
                     <label class="block text-xs font-bold uppercase tracking-wider text-mu-muted mb-2.5">
                         Chọn nhanh số lượng câu hỏi &amp; thời gian
                     </label>
-                    <div class="grid grid-cols-3 gap-2.5">
-                        <button type="button" id="mock-cfg-count-50" onclick="selectMockConfigCount(50)" class="p-3 rounded-xl border-2 text-center transition-all">
-                            <span class="font-sport text-2xl sm:text-3xl font-bold block leading-none">50</span>
-                            <span class="text-[11px] font-bold uppercase tracking-wider block mt-1">60 phút</span>
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                        <button type="button" id="mock-cfg-count-25" onclick="selectMockConfigCount(25)" class="p-2.5 rounded-xl border-2 text-center transition-all">
+                            <span class="font-sport text-2xl sm:text-[26px] font-bold block leading-none">25</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider block mt-1">30 phút</span>
                         </button>
-                        <button type="button" id="mock-cfg-count-60" onclick="selectMockConfigCount(60)" class="p-3 rounded-xl border-2 text-center transition-all">
-                            <span class="font-sport text-2xl sm:text-3xl font-bold block leading-none">60</span>
-                            <span class="text-[11px] font-bold uppercase tracking-wider block mt-1">70 phút</span>
+                        <button type="button" id="mock-cfg-count-40" onclick="selectMockConfigCount(40)" class="p-2.5 rounded-xl border-2 text-center transition-all">
+                            <span class="font-sport text-2xl sm:text-[26px] font-bold block leading-none">40</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider block mt-1">30 phút</span>
                         </button>
-                        <button type="button" id="mock-cfg-count-80" onclick="selectMockConfigCount(80)" class="p-3 rounded-xl border-2 text-center transition-all">
-                            <span class="font-sport text-2xl sm:text-3xl font-bold block leading-none">80</span>
-                            <span class="text-[11px] font-bold uppercase tracking-wider block mt-1">90 phút</span>
+                        <button type="button" id="mock-cfg-count-50" onclick="selectMockConfigCount(50)" class="p-2.5 rounded-xl border-2 text-center transition-all">
+                            <span class="font-sport text-2xl sm:text-[26px] font-bold block leading-none">50</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider block mt-1">60 phút</span>
+                        </button>
+                        <button type="button" id="mock-cfg-count-60" onclick="selectMockConfigCount(60)" class="p-2.5 rounded-xl border-2 text-center transition-all">
+                            <span class="font-sport text-2xl sm:text-[26px] font-bold block leading-none">60</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider block mt-1">60 phút</span>
+                        </button>
+                        <button type="button" id="mock-cfg-count-80" onclick="selectMockConfigCount(80)" class="p-2.5 rounded-xl border-2 text-center transition-all">
+                            <span class="font-sport text-2xl sm:text-[26px] font-bold block leading-none">80</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider block mt-1">60 phút</span>
                         </button>
                     </div>
                 </div>
@@ -9529,7 +9537,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             } catch (e) {}
         }
 
-        const MOCK_DURATION_BY_COUNT = { 50: 3600, 60: 4200, 80: 5400 };
+        const MOCK_DURATION_BY_COUNT = { 25: 1800, 40: 1800, 50: 3600, 60: 3600, 80: 3600 };
         let mockConfigState = { courseId: null, count: 50, selectedChapterIds: [] };
 
         function startCourseMockTest(forceFresh = false) {
@@ -9556,7 +9564,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const mockChapters = (course.chapters || []).filter(ch => !ch.excludeFromMock && ch.questions && ch.questions.length > 0);
             mockConfigState.courseId = course.id;
             mockConfigState.selectedChapterIds = mockChapters.map(ch => ch.id);
-            if (![50, 60, 80].includes(mockConfigState.count)) mockConfigState.count = 50;
+            if (![25, 40, 50, 60, 80].includes(mockConfigState.count)) mockConfigState.count = 50;
 
             document.getElementById('mock-config-course-name').textContent = course.title;
             renderMockConfigChapters(mockChapters);
@@ -9571,13 +9579,13 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         function selectMockConfigCount(count) {
             mockConfigState.count = count;
-            [50, 60, 80].forEach(n => {
+            [25, 40, 50, 60, 80].forEach(n => {
                 const btn = document.getElementById(`mock-cfg-count-${n}`);
                 if (!btn) return;
                 if (n === count) {
-                    btn.className = 'p-3 rounded-xl border-2 border-mu-gold bg-mu-red text-white shadow-mu-glow text-center transition-all';
+                    btn.className = 'p-2.5 rounded-xl border-2 border-mu-gold bg-mu-red text-white shadow-mu-glow text-center transition-all';
                 } else {
-                    btn.className = 'p-3 rounded-xl border-2 border-mu-border bg-mu-black hover:bg-mu-hover text-gray-300 hover:text-white text-center transition-all';
+                    btn.className = 'p-2.5 rounded-xl border-2 border-mu-border bg-mu-black hover:bg-mu-hover text-gray-300 hover:text-white text-center transition-all';
                 }
             });
             updateMockConfigPoolSummary();
