@@ -439,7 +439,13 @@
             inset: 0;
             pointer-events: none;
             z-index: 12;
-            background: radial-gradient(closest-side circle at 50% 50%, transparent 86%, rgba(5, 5, 5, 0.94) 100%, #050505 100%);
+            background: radial-gradient(closest-side circle at 50% 50%, transparent 91%, rgba(5, 5, 5, 0.88) 99%, #050505 100%);
+        }
+        @media (max-aspect-ratio: 1/1) {
+            #mock-intro-canvas,
+            #mock-intro-video-fallback {
+                object-fit: contain;
+            }
         }
         #btn-mock-intro-skip {
             bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
@@ -9981,7 +9987,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             }
 
             overlay.classList.remove('hidden', 'tunnel-active', 'tunnel-leaving', 'intro-mobile-vignette');
-            if (profile.mode === 'mobile') overlay.classList.add('intro-mobile-vignette');
             void overlay.offsetWidth;
             overlay.classList.add('tunnel-active');
 
@@ -10010,6 +10015,9 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
                 video.ontimeupdate = () => {
                     const t = video.currentTime;
+                    if (profile.mode === 'mobile' && t >= 1.45) {
+                        overlay.classList.add('intro-mobile-vignette');
+                    }
                     if (profile.useExternalAudio && audio && audio.readyState >= 1 && !audio.paused && Math.abs(audio.currentTime - t) > 0.22) {
                         try { audio.currentTime = t; } catch (e) {}
                     }
