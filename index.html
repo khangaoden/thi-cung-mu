@@ -832,9 +832,10 @@
     <div id="hot-streak-led" class="hidden" aria-hidden="true"></div>
     <!-- 4.2 Fergie Time 4-Corner Vignette (Active < 5 mins remaining) -->
     <div id="fergie-time-vignette" class="hidden" aria-hidden="true"></div>
-    <!-- 2.1 Video Intro Overlay tràn màn hình 100% nền đen đồng bộ web (ngang cho laptop, dọc cho điện thoại) -->
+    <!-- 2.1 Video Intro Overlay tràn màn hình 100% nền đen đồng bộ web (ngang cho laptop, dọc cho điện thoại, chung âm thanh video dọc) -->
     <div id="tunnel-transition-overlay" class="hidden z-[100]">
         <video id="mock-intro-video" playsinline webkit-playsinline preload="metadata" class="fixed top-0 left-0 w-px h-px opacity-0 pointer-events-none select-none"></video>
+        <audio id="mock-intro-audio" src="./assets/mu-mock-intro-mobile.mp4#t=0,3.4" preload="auto" class="hidden"></audio>
         <canvas id="mock-intro-canvas" class="opacity-0 transition-opacity duration-200 pointer-events-none select-none"></canvas>
         <button type="button" id="btn-mock-intro-skip" onclick="finishMockIntroOverlay(true)" class="fixed z-20 min-h-[38px] px-4 py-2 rounded-xl bg-black/65 hover:bg-mu-red border border-white/25 hover:border-mu-gold/60 text-xs font-bold uppercase tracking-wider text-gray-100 hover:text-white transition-all flex items-center gap-1.5 backdrop-blur-sm">
             <span>Bỏ qua</span>
@@ -9759,6 +9760,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 return {
                     mode: 'mobile',
                     videoSrc: './assets/mu-mock-intro-mobile.mp4#t=0,3.4',
+                    useExternalAudio: false,
                     endSec: 3.30,
                     holdMs: 1100
                 };
@@ -9766,6 +9768,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             return {
                 mode: 'desktop',
                 videoSrc: './assets/mu-mock-intro.mp4#t=0,3.4',
+                useExternalAudio: true,
                 endSec: 3.28,
                 holdMs: 1100
             };
@@ -9783,7 +9786,11 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         function prewarmMockIntroMedia() {
             const profile = getMockIntroMediaProfile();
             const video = document.getElementById('mock-intro-video');
+            const audio = document.getElementById('mock-intro-audio');
             ensureMockIntroVideoSource(video, profile);
+            if (profile.useExternalAudio && audio) {
+                try { if (audio.readyState === 0) audio.load(); } catch (e) {}
+            }
         }
 
         function renderBlackBgIntroFrame() {
@@ -9863,13 +9870,14 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         function finishMockIntroOverlay(immediate = false, holdMs = 1100) {
             const overlay = document.getElementById('tunnel-transition-overlay');
             const video = document.getElementById('mock-intro-video');
-            const canvas = document.getElementById('mock-intro-canvas');
+            const audio = document.getElementById('mock-intro-audio');
             if (mockIntroTimers.endTimer) { clearTimeout(mockIntroTimers.endTimer); mockIntroTimers.endTimer = null; }
             if (mockIntroTimers.cutoffRafId) { cancelAnimationFrame(mockIntroTimers.cutoffRafId); mockIntroTimers.cutoffRafId = null; }
             if (mockIntroTimers.rafId) { cancelAnimationFrame(mockIntroTimers.rafId); mockIntroTimers.rafId = null; }
 
             if (!overlay || overlay.classList.contains('hidden')) {
                 ensureExamTimerStartedAfterIntro();
+                if (audio) { try { audio.pause(); } catch (e) {} }
                 return;
             }
 
@@ -9878,6 +9886,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 if (mockIntroTimers.hideTimer) { clearTimeout(mockIntroTimers.hideTimer); mockIntroTimers.hideTimer = null; }
                 if (mockIntroTimers.audioFadeId) { clearInterval(mockIntroTimers.audioFadeId); mockIntroTimers.audioFadeId = null; }
                 ensureExamTimerStartedAfterIntro();
+                if (audio) { try { audio.pause(); } catch (e) {} }
                 if (video) {
                     try { video.pause(); } catch (e) {}
                     video.className = 'fixed top-0 left-0 w-px h-px opacity-0 pointer-events-none select-none';
@@ -9902,19 +9911,23 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             const startDissolveOut = () => {
                 overlay.classList.add('tunnel-leaving');
-                if (video && !video.muted && video.volume > 0.05) {
+                const soundCarrier = (audio && !audio.paused && !audio.muted)
+                    ? audio
+                    : (video && !video.paused && !video.muted ? video : null);
+                if (soundCarrier && soundCarrier.volume > 0.05) {
                     mockIntroTimers.audioFadeId = setInterval(() => {
-                        if (!video || video.volume <= 0.06) {
+                        if (!soundCarrier || soundCarrier.volume <= 0.06) {
                             clearInterval(mockIntroTimers.audioFadeId);
                             mockIntroTimers.audioFadeId = null;
-                            if (video) video.volume = 0;
+                            if (soundCarrier) soundCarrier.volume = 0;
                         } else {
-                            video.volume = Math.max(0, video.volume - 0.12);
+                            soundCarrier.volume = Math.max(0, soundCarrier.volume - 0.12);
                         }
                     }, 45);
                 }
                 mockIntroTimers.hideTimer = setTimeout(() => {
                     if (mockIntroTimers.audioFadeId) { clearInterval(mockIntroTimers.audioFadeId); mockIntroTimers.audioFadeId = null; }
+                    if (audio) { try { audio.pause(); } catch (e) {} }
                     if (video) {
                         try { video.pause(); } catch (e) {}
                         video.className = 'fixed top-0 left-0 w-px h-px opacity-0 pointer-events-none select-none';
@@ -9937,6 +9950,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const profile = getMockIntroMediaProfile();
             const overlay = document.getElementById('tunnel-transition-overlay');
             const video = document.getElementById('mock-intro-video');
+            const audio = document.getElementById('mock-intro-audio');
             const canvas = document.getElementById('mock-intro-canvas');
             mockIntroTimers.startedExamTimer = false;
             if (!overlay) {
@@ -9963,15 +9977,34 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             void overlay.offsetWidth;
             overlay.classList.add('tunnel-active');
 
+            if (audio) {
+                if (profile.useExternalAudio) {
+                    audio.muted = false;
+                    audio.volume = 0.95;
+                    try {
+                        audio.currentTime = 0;
+                        const ap = audio.play();
+                        if (ap && typeof ap.catch === 'function') {
+                            ap.catch(() => { audio.muted = true; });
+                        }
+                    } catch (e) {}
+                } else {
+                    try { audio.pause(); } catch (e) {}
+                }
+            }
+
             if (video) {
                 ensureMockIntroVideoSource(video, profile);
                 video.className = 'fixed top-0 left-0 w-px h-px opacity-0 pointer-events-none select-none';
                 video.style.cssText = '';
-                video.muted = false;
-                video.volume = 0.92;
+                video.muted = profile.useExternalAudio;
+                if (!video.muted) video.volume = 0.95;
 
                 video.ontimeupdate = () => {
                     const t = video.currentTime;
+                    if (profile.useExternalAudio && audio && audio.readyState >= 1 && !audio.paused && Math.abs(audio.currentTime - t) > 0.22) {
+                        try { audio.currentTime = t; } catch (e) {}
+                    }
                     if (t >= profile.endSec) {
                         video.ontimeupdate = null;
                         finishMockIntroOverlay(false, profile.holdMs);
@@ -9998,12 +10031,16 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     mockIntroTimers.rafId = requestAnimationFrame(renderBlackBgIntroFrame);
                     if (vp && typeof vp.catch === 'function') {
                         vp.catch(() => {
-                            video.muted = true;
-                            video.play()
-                                .then(() => {
-                                    mockIntroTimers.rafId = requestAnimationFrame(renderBlackBgIntroFrame);
-                                })
-                                .catch(() => finishMockIntroOverlay(true));
+                            if (!profile.useExternalAudio) {
+                                video.muted = true;
+                                video.play()
+                                    .then(() => {
+                                        mockIntroTimers.rafId = requestAnimationFrame(renderBlackBgIntroFrame);
+                                    })
+                                    .catch(() => finishMockIntroOverlay(true));
+                            } else {
+                                finishMockIntroOverlay(true);
+                            }
                         });
                     }
                 } catch (e) {
