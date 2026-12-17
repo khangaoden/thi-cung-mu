@@ -9931,6 +9931,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const overlay = document.getElementById('tunnel-transition-overlay');
             const video = document.getElementById('mock-intro-video');
             const audio = document.getElementById('mock-intro-audio');
+            const canvas = document.getElementById('mock-intro-canvas');
             if (mockIntroTimers.endTimer) { clearTimeout(mockIntroTimers.endTimer); mockIntroTimers.endTimer = null; }
             if (mockIntroTimers.cutoffRafId) { cancelAnimationFrame(mockIntroTimers.cutoffRafId); mockIntroTimers.cutoffRafId = null; }
             if (mockIntroTimers.rafId) { cancelAnimationFrame(mockIntroTimers.rafId); mockIntroTimers.rafId = null; }
@@ -9986,20 +9987,23 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     }, 45);
                 }
                 mockIntroTimers.hideTimer = setTimeout(() => {
-                    if (mockIntroTimers.audioFadeId) { clearInterval(mockIntroTimers.audioFadeId); mockIntroTimers.audioFadeId = null; }
-                    if (audio) { try { audio.pause(); } catch (e) {} }
-                    if (video) {
-                        try { video.pause(); } catch (e) {}
-                        video.className = 'fixed top-0 left-0 w-px h-px opacity-0 pointer-events-none select-none';
-                        video.style.cssText = '';
+                    try {
+                        if (mockIntroTimers.audioFadeId) { clearInterval(mockIntroTimers.audioFadeId); mockIntroTimers.audioFadeId = null; }
+                        if (audio) { try { audio.pause(); } catch (e) {} }
+                        if (video) {
+                            try { video.pause(); } catch (e) {}
+                            video.className = 'fixed top-0 left-0 w-px h-px opacity-0 pointer-events-none select-none';
+                            video.style.cssText = '';
+                        }
+                        if (canvas) {
+                            canvas.classList.remove('hidden');
+                            canvas.classList.add('opacity-0');
+                        }
+                        overlay.classList.add('hidden');
+                        overlay.classList.remove('tunnel-active', 'tunnel-leaving', 'intro-mobile-vignette');
+                    } finally {
+                        ensureExamTimerStartedAfterIntro();
                     }
-                    if (canvas) {
-                        canvas.classList.remove('hidden');
-                        canvas.classList.add('opacity-0');
-                    }
-                    overlay.classList.add('hidden');
-                    overlay.classList.remove('tunnel-active', 'tunnel-leaving', 'intro-mobile-vignette');
-                    ensureExamTimerStartedAfterIntro();
                 }, 620);
             };
 
