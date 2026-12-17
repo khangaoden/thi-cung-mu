@@ -433,18 +433,12 @@
             border-radius: 0;
             filter: contrast(1.06) saturate(1.08);
         }
-        #tunnel-transition-overlay.intro-mobile-vignette::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 12;
-            background: radial-gradient(closest-side circle at 50% 50%, transparent 91%, rgba(5, 5, 5, 0.88) 99%, #050505 100%);
-        }
         @media (max-aspect-ratio: 1/1) {
             #mock-intro-canvas,
             #mock-intro-video-fallback {
                 object-fit: contain;
+                transform: scale(0.82);
+                transform-origin: center center;
             }
         }
         #btn-mock-intro-skip {
@@ -9807,6 +9801,55 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             }
         }
 
+        let introFloodBuf = { visited: null, queue: null };
+
+        function clearMobileOuterCrimsonBg(d, w, h) {
+            const cornerIdx = (2 * w + 2) * 4;
+            const cr = d[cornerIdx], cg = d[cornerIdx + 1], cb = d[cornerIdx + 2];
+            // Chỉ kích hoạt khi vùng nền góc là đỏ đặc (pha hiện logo của video dọc)
+            if (!(cr > 130 && cg < 85 && cb < 85 && (cr - cg) > 65)) return;
+
+            const total = w * h;
+            if (!introFloodBuf.visited || introFloodBuf.visited.length < total) {
+                introFloodBuf.visited = new Uint8Array(total);
+                introFloodBuf.queue = new Int32Array(total);
+            }
+            const visited = introFloodBuf.visited;
+            const queue = introFloodBuf.queue;
+            visited.fill(0, 0, total);
+
+            let head = 0, tail = 0;
+            const pushSeed = (px) => {
+                if (visited[px]) return;
+                const i = px * 4;
+                const r = d[i], g = d[i + 1], b = d[i + 2];
+                if (r > 115 && g < 92 && b < 92 && (r - g) > 55) {
+                    visited[px] = 1;
+                    queue[tail++] = px;
+                }
+            };
+
+            for (let x = 0; x < w; x++) {
+                pushSeed(x);
+                pushSeed((h - 1) * w + x);
+            }
+            for (let y = 1; y < h - 1; y++) {
+                pushSeed(y * w);
+                pushSeed(y * w + (w - 1));
+            }
+
+            while (head < tail) {
+                const px = queue[head++];
+                d[px * 4 + 3] = 0;
+                const x = px % w;
+                const y = (px / w) | 0;
+                if (x > 0) pushSeed(px - 1);
+                if (x + 1 < w) pushSeed(px + 1);
+                if (y > 0) pushSeed(px - w);
+                if (y + 1 < h) pushSeed(px + w);
+            }
+        }
+
         function renderBlackBgIntroFrame() {
             const video = document.getElementById('mock-intro-video');
             const canvas = document.getElementById('mock-intro-canvas');
@@ -9814,7 +9857,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (!video || !canvas || !overlay || overlay.classList.contains('hidden')) return;
 
             if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
-                const maxDim = video.videoWidth > video.videoHeight ? 720 : 540;
+                const maxDim = video.videoWidth > video.videoHeight ? 720 : 420;
                 const scale = Math.min(1, maxDim / video.videoWidth);
                 const targetW = Math.max(1, Math.round(video.videoWidth * scale));
                 const targetH = Math.max(1, Math.round(video.videoHeight * scale));
@@ -9857,6 +9900,9 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                                 d[i + 3] = Math.round(a * 255);
                             }
                         }
+                    }
+                    if (video.dataset.introMode === 'mobile') {
+                        clearMobileOuterCrimsonBg(d, targetW, targetH);
                     }
                     ctx.putImageData(img, 0, 0);
                     canvas.classList.remove('opacity-0');
@@ -10015,9 +10061,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
                 video.ontimeupdate = () => {
                     const t = video.currentTime;
-                    if (profile.mode === 'mobile' && t >= 1.45) {
-                        overlay.classList.add('intro-mobile-vignette');
-                    }
                     if (profile.useExternalAudio && audio && audio.readyState >= 1 && !audio.paused && Math.abs(audio.currentTime - t) > 0.22) {
                         try { audio.currentTime = t; } catch (e) {}
                     }
