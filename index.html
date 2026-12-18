@@ -5412,16 +5412,17 @@
                 badgeText: 'Navigation',
                 semester: 'Học kỳ 3',
                 title: 'Dẫn đường Hàng Không',
-                description: '2 phần (100 câu hỏi): Hướng bay TH/MH/CH, Variation/Deviation, Tam giác gió, Đài VOR/DME/NDB/ILS & Tọa độ CH/D LAT/LONG.',
+                description: 'Ngân hàng 100 câu hỏi Thi thử: Hướng bay TH/MH/CH, Variation/Deviation, Tam giác gió, Đài VOR/DME/NDB/ILS & Tọa độ CH/D LAT/LONG.',
                 icon: 'fa-compass',
                 coverImage: 'https://img.magnific.com/free-photo/top-view-compass-small-plane-arrangement_23-2149554765.jpg?semt=ais_hybrid&w=740&q=80',
                 coverPosition: '50% 50%',
                 chapters: [
                     {
                         id: "nav-ch1",
-                        number: "PHẦN 01",
-                        title: "Đề ôn tập số 1 (Câu 1 – 50)",
+                        number: "BỘ ĐỀ 01",
+                        title: "Đề thi thử số 1 (Câu 1 – 50)",
                         summary: "Hướng bay (TH/MH/CH), Variation/Deviation, bài toán đổi vận tốc ETA, tam giác gió & tọa độ CH/D LAT/LONG (50 câu hỏi).",
+                        mockOnly: true,
                         questions: [
                             {"id":"nav-q1","question":"Hướng bay thật (True Heading) = … Nếu hướng bay từ (Magnetic Heading) = 170° và độ lệch từ của trái đất = 20° Tây.","options":["190°","150°","160°","180°"],"correctIndex":1},
                             {"id":"nav-q2","question":"Độ lệch từ của trái đất (Variation) = … Nếu hướng bay từ (Magnetic Heading) = 125° và hướng bay thực (True Heading) = 132°.","options":["7° Đông","7° Tây","14° Tây","14° Đông"],"correctIndex":0},
@@ -5477,9 +5478,10 @@
                     },
                     {
                         id: "nav-ch2",
-                        number: "PHẦN 02",
-                        title: "Đề ôn tập số 2 (Câu 51 – 100)",
+                        number: "BỘ ĐỀ 02",
+                        title: "Đề thi thử số 2 (Câu 51 – 100)",
                         summary: "Bài toán vị trí đài VOR/NDB, tốc độ qua điểm báo cáo, tam giác gió và tính khoảng cách kinh tuyến/vĩ tuyến (50 câu hỏi).",
+                        mockOnly: true,
                         questions: [
                             {"id":"nav-q51","question":"Đài NDB (AB) nằm ở radial 060 của đài VOR/DME (ABC), khoảng cách giữa 2 đài là 60 dặm (NM). Tàu bay đang bay tới đài NDB ở phương vị 180 độ (QDR=180°), vào thời điểm này tàu bay đang ở radial 090 so với đài VOR/DME (ABC). Anh chị cho biết khoảng cách từ tàu bay tới đài NDB (AB)?","options":["60 cos (30°) NM","60 sin (60°) NM","60 sin (30°) NM","Các đáp án còn lại đều sai"],"correctIndex":2},
                             {"id":"nav-q52","question":"True Heading = 280°T; True Air Speed = 450 Knots; Track = 280°T; Ground speed = 500 Knots.","options":["Wind Direction 100°T, Wind speed = 50 Knots","Wind Direction 280°T, Wind speed = 50 Knots","Wind Direction 090°T, Wind speed = 50 Knots","Wind Direction 110°T, Wind speed = 50 Knots"],"correctIndex":0},
@@ -8206,19 +8208,22 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         }
 
         function getCourseStats(course) {
-            const totalChapters = course.chapters.length;
+            const practiceChapters = (course.chapters || []).filter(ch => !ch.mockOnly);
+            const totalChapters = practiceChapters.length;
             let completedChapters = 0;
             let totalQuestions = 0;
             let scoreSum = 0;
             let scoredCount = 0;
 
-            course.chapters.forEach(ch => {
-                totalQuestions += ch.questions.length;
-                const p = appState.progress[ch.id];
-                if (p && p.completed) {
-                    completedChapters++;
-                    scoreSum += (p.highScore || 0);
-                    scoredCount++;
+            (course.chapters || []).forEach(ch => {
+                totalQuestions += (ch.questions || []).length;
+                if (!ch.mockOnly) {
+                    const p = appState.progress[ch.id];
+                    if (p && p.completed) {
+                        completedChapters++;
+                        scoreSum += (p.highScore || 0);
+                        scoredCount++;
+                    }
                 }
             });
 
@@ -8271,10 +8276,12 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const bestIsGold = mockHist && Number(mockHist.bestScore10) >= 9.0;
             const mockDraft = getMockDraftsMap()[course.id];
             const chapterDrafts = getChapterDraftsMap();
-            const inProgressCh = (course.chapters || []).find(ch => {
+            const inProgressCh = (course.chapters || []).filter(ch => !ch.mockOnly).find(ch => {
                 const d = chapterDrafts[ch.id];
                 return d && Array.isArray(d.questions) && d.questions.length > 0 && d.currentIndex < d.questions.length;
             });
+            const isMockOnlyCourse = !course.isUpdating && !course.isEssay && stats.totalChapters === 0 && stats.totalQuestions > 0;
+            const mockScorePercent = mockHist ? Math.min(100, Math.round(Number(mockHist.bestScore10 || 0) * 10)) : 0;
             let recordBadgeHtml = '';
             if (!course.isEssay) {
                 if (mockDraft && mockDraft.secondsLeft > 0) {
@@ -8307,8 +8314,11 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                             : (course.isEssay
                                 ? `<span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626]"><i class="fa-solid ${course.icon || 'fa-pen-nib'} text-sky-400 mr-1.5"></i>Tự luận Random</span>
                                    <span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626] text-white font-bold">${essayTotal} Câu</span>`
-                                : `<span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626]"><i class="fa-solid ${course.icon || 'fa-book'} text-mu-red mr-1.5"></i>${stats.totalChapters} Chương</span>
-                                   <span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626] text-white font-bold">${stats.totalQuestions} Câu</span>`)}
+                                : (isMockOnlyCourse
+                                    ? `<span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626]"><i class="fa-solid ${course.icon || 'fa-stopwatch'} text-mu-gold mr-1.5"></i>Thi thử (${course.chapters.length} bộ đề)</span>
+                                       <span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626] text-white font-bold">${stats.totalQuestions} Câu</span>`
+                                    : `<span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626]"><i class="fa-solid ${course.icon || 'fa-book'} text-mu-red mr-1.5"></i>${stats.totalChapters} Chương</span>
+                                       <span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626] text-white font-bold">${stats.totalQuestions} Câu</span>`))}
                     </div>
                 </div>
 
@@ -8340,15 +8350,25 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                                            <div class="h-full bg-gradient-to-r from-mu-red to-mu-gold rounded-full transition-all duration-500" style="width: ${essayPercent}%"></div>
                                        </div>
                                    </div>`
-                                : `<div class="h-[42px] flex flex-col justify-center">
-                                       <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1">
-                                           <span class="text-gray-300">Đã xong: <strong class="text-white">${stats.completedChapters}/${stats.totalChapters}</strong></span>
-                                           <span class="text-mu-gold font-sport text-base font-bold">${stats.progressPercent}%</span>
-                                       </div>
-                                       <div class="w-full h-2 bg-mu-black rounded-full overflow-hidden border border-mu-border">
-                                           <div class="h-full bg-gradient-to-r from-mu-red to-mu-gold rounded-full transition-all duration-500" style="width: ${stats.progressPercent}%"></div>
-                                       </div>
-                                   </div>`)}
+                                : (isMockOnlyCourse
+                                    ? `<div class="h-[42px] flex flex-col justify-center">
+                                           <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1">
+                                               <span class="text-gray-300">Ngân hàng Thi thử: <strong class="text-white">${stats.totalQuestions} câu</strong></span>
+                                               <span class="text-mu-gold font-sport text-base font-bold">${mockHist ? Number(mockHist.bestScore10).toFixed(1) + 'đ' : 'Sẵn sàng'}</span>
+                                           </div>
+                                           <div class="w-full h-2 bg-mu-black rounded-full overflow-hidden border border-mu-border">
+                                               <div class="h-full bg-gradient-to-r from-mu-red to-mu-gold rounded-full transition-all duration-500" style="width: ${mockHist ? mockScorePercent : 100}%"></div>
+                                           </div>
+                                       </div>`
+                                    : `<div class="h-[42px] flex flex-col justify-center">
+                                           <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1">
+                                               <span class="text-gray-300">Đã xong: <strong class="text-white">${stats.completedChapters}/${stats.totalChapters}</strong></span>
+                                               <span class="text-mu-gold font-sport text-base font-bold">${stats.progressPercent}%</span>
+                                           </div>
+                                           <div class="w-full h-2 bg-mu-black rounded-full overflow-hidden border border-mu-border">
+                                               <div class="h-full bg-gradient-to-r from-mu-red to-mu-gold rounded-full transition-all duration-500" style="width: ${stats.progressPercent}%"></div>
+                                           </div>
+                                       </div>`))}
 
                         <div class="flex items-center justify-between gap-2 bg-mu-black/85 px-3 py-2 rounded-xl border border-mu-border">
                             <span id="countdown-badge-${course.id}" class="text-xs font-semibold text-gray-200 truncate"></span>
@@ -8513,11 +8533,13 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         function renderCourseDetail(course) {
             const stats = getCourseStats(course);
+            const mockHist = appState.mockHistory[course.id];
             document.getElementById('breadcrumb-course-name').textContent = course.title;
             document.getElementById('course-detail-code').textContent = course.code;
+            const isMockOnlyCourse = !course.isUpdating && !course.isEssay && stats.totalChapters === 0 && stats.totalQuestions > 0;
             document.getElementById('course-detail-stats-badge').textContent = course.isUpdating
                 ? 'Đang cập nhật'
-                : `${stats.totalChapters} Chương • ${stats.totalQuestions} Câu hỏi`;
+                : (isMockOnlyCourse ? `Ngân hàng Thi thử • ${stats.totalQuestions} Câu hỏi` : `${stats.totalChapters} Chương • ${stats.totalQuestions} Câu hỏi`);
             document.getElementById('course-detail-title').textContent = course.title;
             const descEl = document.getElementById('course-detail-desc');
             if (course.description) {
@@ -8528,13 +8550,16 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 descEl.classList.add('hidden');
             }
 
-            document.getElementById('course-detail-percent').textContent = `${stats.progressPercent}%`;
-            document.getElementById('course-detail-bar').style.width = `${stats.progressPercent}%`;
-            document.getElementById('course-detail-completed-text').textContent = `Đã xong: ${stats.completedChapters}/${stats.totalChapters} chương`;
-            document.getElementById('course-detail-avg-text').textContent = `TB: ${stats.avgHighScore}%`;
+            document.getElementById('course-detail-percent').textContent = isMockOnlyCourse ? '100%' : `${stats.progressPercent}%`;
+            document.getElementById('course-detail-bar').style.width = `${isMockOnlyCourse ? 100 : stats.progressPercent}%`;
+            document.getElementById('course-detail-completed-text').textContent = isMockOnlyCourse
+                ? `Chế độ: Chỉ Thi thử (${stats.totalQuestions} câu hỏi)`
+                : `Đã xong: ${stats.completedChapters}/${stats.totalChapters} chương`;
+            document.getElementById('course-detail-avg-text').textContent = isMockOnlyCourse
+                ? (mockHist ? `Kỷ lục: ${Number(mockHist.bestScore10).toFixed(2)} đ` : 'Thi thử 25–80 câu')
+                : `TB: ${stats.avgHighScore}%`;
 
             const mockBadge = document.getElementById('course-mock-history-badge');
-            const mockHist = appState.mockHistory[course.id];
             const mockDraft = getMockDraftsMap()[course.id];
             const varCountEl = document.getElementById('course-var-count');
             if (varCountEl) {
@@ -8555,19 +8580,34 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const listEl = document.getElementById('chapters-list');
             listEl.innerHTML = '';
             const chapterDrafts = getChapterDraftsMap();
+            const practiceChapters = (course.chapters || []).filter(ch => !ch.mockOnly);
 
-            if (course.chapters.length === 0) {
-                listEl.innerHTML = `
-                    <div class="bg-mu-card/70 border border-dashed border-amber-500/40 rounded-2xl p-8 text-center">
-                        <i class="fa-solid fa-clock-rotate-left text-3xl text-amber-300 mb-3"></i>
-                        <p class="text-base sm:text-lg text-amber-300 font-bold">Môn học đang cập nhật</p>
-                        <p class="text-xs sm:text-sm text-gray-300 mt-1">Ngân hàng câu hỏi và tài liệu tóm tắt của môn ${escapeHtml(course.title)} sẽ sớm được bổ sung.</p>
-                    </div>
-                `;
+            if (practiceChapters.length === 0) {
+                if (isMockOnlyCourse) {
+                    listEl.innerHTML = `
+                        <div class="bg-mu-card/80 border border-dashed border-mu-gold/45 rounded-2xl p-8 text-center space-y-3">
+                            <i class="fa-solid fa-stopwatch text-3xl text-mu-gold"></i>
+                            <p class="text-base sm:text-lg text-white font-bold uppercase tracking-wide">Chế độ Thi thử (${stats.totalQuestions} câu hỏi)</p>
+                            <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto">Môn học chưa có chương lý thuyết. Toàn bộ <strong class="text-mu-gold">${stats.totalQuestions} câu hỏi</strong> đã được nạp vào ngân hàng đề thi thử để bạn luyện đề ngẫu nhiên.</p>
+                            <button type="button" onclick="startCourseMockTest()" class="mu-tactile-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-mu-red hover:bg-mu-redDark border border-mu-gold/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-mu-glow transition-all">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Bắt đầu Thi thử</span>
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    listEl.innerHTML = `
+                        <div class="bg-mu-card/70 border border-dashed border-amber-500/40 rounded-2xl p-8 text-center">
+                            <i class="fa-solid fa-clock-rotate-left text-3xl text-amber-300 mb-3"></i>
+                            <p class="text-base sm:text-lg text-amber-300 font-bold">Môn học đang cập nhật</p>
+                            <p class="text-xs sm:text-sm text-gray-300 mt-1">Ngân hàng câu hỏi và tài liệu tóm tắt của môn ${escapeHtml(course.title)} sẽ sớm được bổ sung.</p>
+                        </div>
+                    `;
+                }
                 return;
             }
 
-            course.chapters.forEach(ch => {
+            practiceChapters.forEach(ch => {
                 const prog = appState.progress[ch.id];
                 const draft = chapterDrafts[ch.id];
                 const isDone = !!(prog && prog.completed);
