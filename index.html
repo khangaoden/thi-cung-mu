@@ -1147,7 +1147,7 @@
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-2.5 mb-3">
                             <span id="tactics-chapter-num" class="px-2.5 py-0.5 bg-mu-red text-white text-xs font-bold uppercase tracking-widest">CHƯƠNG 01</span>
-                            <span class="px-2.5 py-0.5 bg-[#050505] border border-[#262626] text-gray-200 text-xs font-bold uppercase tracking-widest">UNITED REVIEW // MATCHDAY PROGRAMME</span>
+                            <span id="tactics-badge-label" class="px-2.5 py-0.5 bg-[#050505] border border-[#262626] text-gray-200 text-xs font-bold uppercase tracking-widest">UNITED REVIEW // MATCHDAY PROGRAMME</span>
                         </div>
                         <div class="border-t-2 border-b-2 border-[#DA291C] py-2.5 my-1">
                             <h1 id="tactics-chapter-title" class="font-sport text-3xl sm:text-5xl font-bold uppercase text-white tracking-wide">Tên Chương</h1>
@@ -1160,9 +1160,13 @@
                             <input type="checkbox" id="tactics-cloze-toggle" onchange="toggleTacticsClozeMode()" class="accent-mu-red w-4 h-4">
                             <span class="text-xs font-bold text-gray-200">Che từ khóa (Active Recall)</span>
                         </label>
-                        <button onclick="startQuizFromTactics()" class="px-5 py-2.5 rounded-xl bg-mu-red hover:bg-mu-redDark text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-mu-glow transition-all flex items-center gap-2">
+                        <button id="tactics-quiz-btn" onclick="startQuizFromTactics()" class="px-5 py-2.5 rounded-xl bg-mu-red hover:bg-mu-redDark text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-mu-glow transition-all flex items-center gap-2">
                             <i class="fa-solid fa-play"></i>
                             <span>Làm trắc nghiệm</span>
+                        </button>
+                        <button id="tactics-mock-btn" onclick="startCourseMockTest()" class="hidden px-5 py-2.5 rounded-xl bg-mu-red hover:bg-mu-redDark border border-mu-gold/50 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-mu-glow transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-stopwatch"></i>
+                            <span>Vào Thi thử</span>
                         </button>
                     </div>
                 </div>
@@ -5412,7 +5416,7 @@
                 badgeText: 'Navigation',
                 semester: 'Học kỳ 3',
                 title: 'Dẫn đường Hàng Không',
-                description: 'Ngân hàng 100 câu hỏi Thi thử: Hướng bay TH/MH/CH, Variation/Deviation, Tam giác gió, Đài VOR/DME/NDB/ILS & Tọa độ CH/D LAT/LONG.',
+                description: 'Trọn bộ tài liệu 7 chương lý thuyết (GV: Phan Thị Diệu Thúy) & Ngân hàng 100 câu hỏi Thi thử: Hướng bay TH/MH/CH, Tam giác gió, Đài VOR/DME/NDB/ILS, GNSS & PBN/RNAV.',
                 icon: 'fa-compass',
                 coverImage: 'https://img.magnific.com/free-photo/top-view-compass-small-plane-arrangement_23-2149554765.jpg?semt=ais_hybrid&w=740&q=80',
                 coverPosition: '50% 50%',
@@ -5534,6 +5538,749 @@
                             {"id":"nav-q99","question":"Khoảng cách giữa hai điểm: Điểm A: 60°00'00\" N - 108°00'00\" E; Điểm B: 60°00'00\" N - 120°00'00\" E là:","options":["360 NM","720 KM","720 NM","360 KM"],"correctIndex":0},
                             {"id":"nav-q100","question":"Hướng bay La bàn (Compass Heading): … Hướng bay từ (Magnetic Heading) = 170°, Độ lệch La Bàn (Compass Deviation) = 2° Tây.","options":["172°","168°","170°","176°"],"correctIndex":0}
                         ]
+                    },
+                    {
+                        id: "nav-doc-ch1",
+                        number: "CHƯƠNG 01",
+                        title: "Nhập môn Dẫn đường Hàng Không",
+                        summary: "Đề cương HP 0301000323, khái niệm & 4 câu hỏi dẫn đường cơ bản, bảng 10 đơn vị ICAO và 3 phương pháp dẫn đường (Hoa tiêu, Dead Reckoning, Radio / GNSS / RNAV / RNP / PBN).",
+                        docOnly: true,
+                        excludeFromMock: true,
+                        slideCount: 43,
+                        questions: [],
+                        studyGuide: {
+                            subtitle: "GV: Phan Thị Diệu Thúy • Mã HP: 0301000323 (45 giờ: 30h LT + 15h TH) • Giáo trình VAA (09/2019), ICAO Doc 9828 & Trevor Thom.",
+                            cheatSheet: [
+                                {
+                                    type: "concepts",
+                                    title: "Thông Tin Học Phần & Tài Liệu Tham Khảo",
+                                    icon: "fa-graduation-cap",
+                                    items: [
+                                        "Học phần: Dẫn đường Hàng Không (Air Navigation) — Mã HP: {{0301000323}} — Thời lượng: {{45 giờ}} ({{30 giờ}} lý thuyết + {{15 giờ}} thực hành/bài tập).",
+                                        "Cơ cấu điểm đánh giá: Chuyên cần {{10%}} • Giữa kỳ (kiểm tra) {{30%}} • Cuối kỳ {{60%}}.",
+                                        "Nguồn học liệu chuẩn: [1] Giáo trình Dẫn đường hàng không (VAA, 09/2019 — đào tạo CCCM KSKL); [2] ICAO Eleventh Air Navigation Conference ({{Doc 9828}}, AN-Conf/11); Tham khảo: *The Air Pilot's Manual 3 – Air Navigation* (Trevor Thom)."
+                                    ]
+                                },
+                                {
+                                    type: "concepts",
+                                    title: "1.1 – 1.2 Khái Niệm & 4 Câu Hỏi Cơ Bản Trong Dẫn Đường",
+                                    icon: "fa-compass",
+                                    items: [
+                                        "Định nghĩa (Air Navigation): Tập hợp kỹ thuật xác định {{vị trí tàu bay}} để di chuyển theo {{quỹ đạo xác định trước}}; là khoa học hướng dẫn tàu bay bay đúng đường bay, đúng độ cao (mực bay), đến đúng thời gian và hạ cánh an toàn.",
+                                        "Đặc thù hàng không: Tàu bay bay với tốc độ cao và hầu như {{không thể dừng giữa không trung}} → cần KSKL và dẫn đường chính xác để không bị lạc, không vi phạm luật, đảm bảo an toàn, giảm thời gian và tiết kiệm chi phí.",
+                                        "4 câu hỏi cơ bản (Basic questions): (1) {{Where are you?}} (Vị trí); (2) {{Where do you want to go?}} (Đích đến); (3) {{Which is the most suitable and convenient route?}} (Đường bay thuận tiện nhất); (4) {{How much time and fuel will it take?}} (Thời gian & nhiên liệu).",
+                                        "4 tham số cốt lõi: • {{POSITION}} (Aircraft–Aircraft, Aircraft–Earth, Aircraft–Destination → cần hệ quy chiếu: hình dạng Trái Đất, bản đồ, đơn vị đo); • {{SPEED}} ({{IAS, TAS, GS}}); • {{DIRECTION}} (hệ quy chiếu, thiết bị & phương pháp dẫn đường); • {{TIME}} (Time to destination, Time to reporting point).",
+                                        "5 yếu tố liên quan cần tính đến: {{Weather}} (Thời tiết), {{Airspace}} (Vùng trời), {{Performance}} (Tính năng tàu bay), {{Terrain}} (Địa hình), {{Regulation (AIP)}} (Quy định/Tập thông báo tin tức hàng không)."
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "1.3 Đơn Vị Đo Lường Áp Dụng Trong Dịch Vụ Dẫn Đường HK (ICAO)",
+                                    icon: "fa-ruler-combined",
+                                    headers: ["Đại lượng đo", "Đơn vị áp dụng"],
+                                    rows: [
+                                        ["Kích thước sân bay", "{{Mét (meters)}}"],
+                                        ["Tốc độ bay bằng", "{{Km/h, hải lý/giờ (knots)}}"],
+                                        ["Tốc độ lên xuống thẳng đứng", "{{Km/h; feet/min}}"],
+                                        ["Tốc độ gió", "{{Km/h, hải lý/giờ (knots)}}"],
+                                        ["Chiều cao của mây", "{{Mét (meters)}}"],
+                                        ["Chỉnh cao độ kế", "{{Mi-li-bar; mmHg; Hectopascal (hPa)}}"],
+                                        ["Tầm nhìn xa", "{{Mét, km}}"],
+                                        ["Nhiệt độ", "{{°C (Centigrade)}}"],
+                                        ["Trọng lượng", "{{Tấn, tạ, kg}}"],
+                                        ["Thời gian", "{{H, min, second}}"]
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "2.2 So Sánh 3 Phương Pháp Dẫn Đường Cơ Bản",
+                                    icon: "fa-route",
+                                    headers: ["Phương pháp", "Nguyên lý hoạt động", "Ưu điểm", "Nhược điểm / Giới hạn"],
+                                    rows: [
+                                        ["1. Hoa tiêu ({{Pilotage / Piloting}})", "Phương pháp đơn giản và cổ điển nhất: quan sát {{địa tiêu trực quan}} (landmarks, thành phố/thị trấn, sông hồ, đường bộ/đường sắt).", "Đơn giản; là nền tảng cho các phương pháp dẫn đường hiện đại.", "Chỉ dùng trong thời tiết tốt ({{VMC}}); độ chính xác thấp, phải biết rõ định vị & bản đồ; kém an toàn và không tiết kiệm chi phí."],
+                                        ["2. Tính toán đoạn ({{Dead Reckoning}})", "Tính toán trước {{Heading, Distance, Time}} giữa các điểm chuẩn trực quan (chuẩn bị trước đường bay).", "Ước tính được thời gian đến ({{ETA}}); chính xác hơn và tiết kiệm thời gian hơn hoa tiêu.", "Bị ảnh hưởng mạnh bởi {{gió}} (phải hiệu chỉnh heading, vận tốc, cự ly); vẫn chỉ bay trong {{VMC}}."],
+                                        ["3. Vô tuyến ({{Radio Navigation}})", "Dùng đài dẫn đường mặt đất ({{VOR, DME, NDB, ILS}}) và thiết bị chứng nhận trên tàu bay; thiết kế đường bay IFR, DME Arc.", "Hỗ trợ đa dạng phương thức {{IFR}} và mạng đường bay quy chuẩn.", "Phải bay trong {{tầm phủ sóng}} của đài; khó phủ sóng ở vùng {{đại dương và vùng sâu vùng xa}}."]
+                                    ]
+                                },
+                                {
+                                    type: "concepts",
+                                    title: "2.2.3 Tiến Hóa Dẫn Đường Hiện Đại: GNSS, RNAV, RNP & PBN",
+                                    icon: "fa-satellite",
+                                    items: [
+                                        "GNSS (Global Navigation Satellite System): Hệ thống phổ biến nhất cho cả {{IFR & VFR}}, dùng chùm vệ tinh ({{GPS, GLONASS, GALILEO, BDS}}) xác định tọa độ địa lý bằng phương pháp giao hội khoảng cách {{Trilateration}}.",
+                                        "RNAV (Area Navigation): Tích hợp nhiều cảm biến dẫn đường được phê chuẩn ({{VOR/DME, DME/DME, INS, GNSS, LORAN-C}}) để bay linh hoạt giữa các Waypoints thay vì phải bay trực tiếp qua đài mặt đất.",
+                                        "RNP (Required Navigation Performance): Nguyên lý vận hành như RNAV nhưng bổ sung hệ thống {{giám sát và cảnh báo tính năng}} ({{Accuracy Monitoring}}) — cho biết độ chính xác hiện tại và cảnh báo tổ lái khi vượt giới hạn.",
+                                        "PBN (Performance Based Navigation): Thiết lập các tiêu chuẩn/đặc tả cho RNAV & RNP dựa trên 5 trụ cột: {{Accuracy, Integrity, Availability, Continuity, Functionality}}.\n• Nhánh RNAV: {{RNAV 10, RNAV 5, RNAV 2, RNAV 1}}.\n• Nhánh RNP: {{RNP 10, RNP 4, RNP 2, RNP 1, RNP 0.3, RNP APCH, RNP AR APCH}}.\n• Độ chính xác ngang (NM) giảm dần theo giai đoạn bay: En-route {{±2.0 NM}} (RNP 2.0) → Terminal/Departure/Arrival {{±1.0 NM}} (RNP 1.0) → Final Approach {{±0.3 NM}} (RNP 0.3)."
+                                    ]
+                                }
+                            ],
+                            mindMap: [
+                                {
+                                    title: "1. Tổng quan & Hệ quy chiếu Dẫn đường",
+                                    badge: "Slides 12–22",
+                                    children: [
+                                        { label: "4 Câu hỏi & 4 Tham số", details: ["Position → Speed (IAS/TAS/GS) → Direction → Time (destination / reporting point)", "5 yếu tố tác động: Weather, Airspace, Performance, Terrain, Regulation (AIP)"] },
+                                        { label: "Đơn vị đo ICAO", details: ["Sân bay/mây: m | Tốc độ bằng/gió: km/h, knots | Tốc độ đứng: km/h, ft/min", "Altimeter: mbar, mmHg, hPa | Nhiệt độ: °C | Khối lượng: tấn, tạ, kg"] }
+                                    ]
+                                },
+                                {
+                                    title: "2. Tiến trình các Phương pháp Dẫn đường",
+                                    badge: "Slides 23–43",
+                                    children: [
+                                        { label: "Truyền thống (VMC)", details: ["Pilotage (địa tiêu trực quan)", "Dead Reckoning (Heading/Distance/Time + hiệu chỉnh gió → ETA)"] },
+                                        { label: "Vô tuyến & Vệ tinh (IFR)", details: ["Ground NAVAIDs: NDB, VOR, DME, ILS", "GNSS (Trilateration): GPS, GLONASS, GALILEO, BDS", "PBN = RNAV (10/5/2/1) + RNP (10/4/2/1/0.3/APCH/AR APCH; có giám sát & cảnh báo)"] }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        id: "nav-doc-ch2",
+                        number: "CHƯƠNG 02",
+                        title: "Trái Đất và các vị trí trên Trái Đất",
+                        summary: "Hình dạng Trái Đất (WGS-84), vòng tròn lớn/nhỏ, Rhumb line, hệ tọa độ Sexagesimal, công thức CH LAT / D LAT / MLAT / CH LONG / D LONG, hải lý (1.852 m) và công thức Departure.",
+                        docOnly: true,
+                        excludeFromMock: true,
+                        slideCount: 60,
+                        questions: [],
+                        studyGuide: {
+                            subtitle: "GV: Phan Thị Diệu Thúy • Hình dạng địa cầu, lưới kinh-vĩ tuyến, phép tính tọa độ & khoảng cách trên bề mặt Trái Đất.",
+                            cheatSheet: [
+                                {
+                                    type: "concepts",
+                                    title: "1.1 – 1.2 Hình Dạng Trái Đất, Các Cực & Hướng Chính",
+                                    icon: "fa-earth-asia",
+                                    items: [
+                                        "Thực hành dẫn đường coi Trái Đất là {{hình cầu hoàn hảo (perfect sphere)}}; thực tế là khối {{ellipsoid / oblate spheroid}} dẹt ở hai cực (bổ sung dữ liệu vệ tinh cho thấy hơi hình quả lê do khối lượng lớn hơn ở Nam bán cầu).",
+                                        "Đường kính qua cực ngắn hơn đường kính xích đạo khoảng {{23.5 NM}} (tỷ lệ nén compression ratio ≈ {{1/297}}):\n• Bán kính cực (Polar Radius): {{6,356,752 m}} ({{3,432 NM}}).\n• Bán kính xích đạo (Equatorial Radius): {{6,378,137 m}} ({{3,443 NM}}).\n• Hệ quy chiếu chuẩn ICAO hiện hành: {{WGS-84}} (World Geodetic System 1984).",
+                                        "Cực & Chiều quay: Trái Đất tự quay quanh trục vô hình cắt bề mặt tại 2 cực (NP, SP). Hướng {{Đông (East)}} là chiều tự quay ({{ngược chiều kim đồng hồ}} khi nhìn xuống Cực Bắc); nhìn về hướng Đông thì Cực Bắc nằm bên tay trái.",
+                                        "Điểm cực đặc biệt: Đứng tại {{Cực Bắc (NP)}} mọi hướng đều là Nam (South); đứng tại {{Cực Nam (SP)}} mọi hướng đều là Bắc (North).",
+                                        "4 hướng chính (Cardinal Directions): {{North (000°), East (090°), South (180°), West (270°)}} — góc dẫn đường luôn đo theo chiều kim đồng hồ từ Bắc."
+                                    ]
+                                },
+                                {
+                                    type: "concepts",
+                                    title: "1.3 – 1.4 Vòng Tròn Lớn, Vòng Tròn Nhỏ, Kinh Vĩ Tuyến & Rhumb Line",
+                                    icon: "fa-globe",
+                                    items: [
+                                        "Vòng tròn lớn (Great Circle): Vòng tròn trên mặt cầu có tâm trùng {{tâm Trái Đất}} (đường tròn lớn nhất). Cung ngắn của vòng tròn lớn luôn là {{khoảng cách ngắn nhất}} giữa 2 điểm. Thường chỉ có 1 Great Circle qua 2 điểm (trừ 2 điểm {{đối xứng tâm / antipodal}} như 2 cực thì có {{vô số}}).",
+                                        "Tính chất đỉnh của Great Circle (Vertex Properties — điểm cực Bắc/cực Nam nhất):\n• Hai đỉnh đối xứng xuyên tâm ({{antipodal}}) và cách nhau đúng {{10,800 NM}}.\n• Tại đỉnh, hướng của vòng tròn lớn là {{090° – 270°}} (vuông góc kinh tuyến).\n• Vòng tròn lớn cắt Xích đạo tại kinh độ cách đỉnh đúng {{±90°}} (VD: đỉnh 73°N 020°W → đỉnh Nam 73°S 160°E; cắt Xích đạo tại 110°W và 070°E).",
+                                        "Vòng tròn nhỏ (Small Circle): Đường tròn trên mặt cầu không có tâm trùng tâm Trái Đất (mọi {{vĩ tuyến}} trừ Xích đạo đều là vòng tròn nhỏ).",
+                                        "Xích đạo (Equator) & Lưới địa lý (Graticule): • {{Xích đạo}} (0° Lat) là vòng tròn lớn chia đôi Đông–Tây; • {{Kinh tuyến (Meridian)}} là NỬA vòng tròn lớn nối hai cực (chạy Bắc–Nam, cắt Xích đạo góc vuông 90°, cùng kinh tuyến đối diện {{Anti-meridian}} tạo thành 1 vòng tròn lớn); • {{Vĩ tuyến (Parallel of Latitude)}} chạy Đông–Tây vuông góc mọi kinh tuyến.",
+                                        "Đường đẳng giác (Rhumb line): Đường cong đều cắt tất cả kinh tuyến dưới {{cùng một góc α}} không đổi. Qua 2 điểm chỉ vẽ được 1 Rhumb line. Ngoại trừ các kinh tuyến và Xích đạo, Rhumb line KHÔNG phải Great Circle và dài hơn Great Circle (chênh lệch lớn nhất ở {{khoảng cách xa}} và {{vĩ độ cao}})."
+                                    ]
+                                },
+                                {
+                                    type: "formulas",
+                                    title: "2.1 – 3.3 Hệ Tọa Độ & Công Thức Tính Khoảng Cách (Trọng Tâm Thi)",
+                                    icon: "fa-calculator",
+                                    items: [
+                                        {
+                                            name: "Hệ Sexagesimal & Quy ước ghi tọa độ",
+                                            expr: "1° = {{60'}} • 1' = {{60''}}",
+                                            note: "Luôn viết {{Vĩ độ (Lat)}} trước (0°–90° N/S), rồi mới đến {{Kinh độ (Long)}} (0°–180° E/W). Kinh tuyến gốc 0° đi qua Greenwich; 180°E ≡ 180°W (Greenwich Anti-Meridian)."
+                                        },
+                                        {
+                                            name: "Độ lệch Vĩ độ (CH LAT & D LAT)",
+                                            expr: "D LAT (') = {{CH LAT × 60}}",
+                                            note: "• Cùng bán cầu: CH LAT = |Lat1 − Lat2|\n• Khác bán cầu: CH LAT = Lat1 + Lat2\n• Ký hiệu N/S theo chiều bay (VD: 20°30'N → 41°30'S ⇒ 62°S)."
+                                        },
+                                        {
+                                            name: "Vĩ độ trung bình (MLAT)",
+                                            expr: "MLAT = {{trung điểm 2 vĩ độ}}",
+                                            note: "• Cùng bán cầu: (Lat1 + Lat2) / 2\n• Khác bán cầu: |Lat1 − Lat2| / 2 (theo bán cầu vĩ độ lớn hơn; VD 65°N & 25°S → tổng 90°/2 = 45° → 65° − 45° = 20°N)."
+                                        },
+                                        {
+                                            name: "Độ lệch Kinh độ (CH LONG & D LONG)",
+                                            expr: "CH LONG {{≤ 180°}} • D LONG = CH LONG × 60",
+                                            note: "• Luôn lấy cung nhỏ hơn (không vượt quá 180°).\n• Nếu tổng (Long1 + Long2) > 180° khi khác bán cầu E/W thì lấy {{360° − (Long1 + Long2)}} và ghi E/W theo hướng bay thực tế."
+                                        },
+                                        {
+                                            name: "Định nghĩa Hải lý (ICAO Nautical Mile)",
+                                            expr: "1 NM = {{1,852 m}} = 1' cung Great Circle",
+                                            note: "Trên cùng kinh tuyến hoặc trên Xích đạo: {{1' cung = 1 NM}}, {{1° = 60 NM}}. Khoảng cách qua cực cùng kinh tuyến/đối kinh tuyến: {{[(90°−LatA)+(90°−LatB)] × 60}}."
+                                        },
+                                        {
+                                            name: "Khoảng cách Đông–Tây dọc vĩ tuyến (Departure)",
+                                            expr: "Departure (NM) = {{DLong (') × cos(Lat)}}",
+                                            note: "Bán kính vĩ tuyến r = R·cos(θ). Tại Xích đạo cos(0°)=1 ⇒ 1° = 60 NM; tại 60° cos(60°)=0.5 ⇒ 1° = 30 NM; tại hai cực cos(90°)=0 ⇒ 0 NM."
+                                        }
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "3.1 Bảng Quy Đổi Đơn Vị Đo Chiều Dài Hệ Imperial – ICAO (Slide 50)",
+                                    icon: "fa-arrows-left-right",
+                                    headers: ["Đơn vị Imperial", "Hệ số quy đổi nội bộ", "Quy đổi sang mét (m)"],
+                                    rows: [
+                                        ["1 inch", "0.083 foot", "{{0.0254 m}}"],
+                                        ["1 foot", "12 inches", "{{0.3048 m}}"],
+                                        ["1 yard", "3 feet", "{{0.9144 m}}"],
+                                        ["1 fathom", "6 feet", "{{1.829 m}}"],
+                                        ["1 rod", "5.50 yards", "{{5.029 m}}"],
+                                        ["1 furlong", "220 yards", "{{201 m}}"],
+                                        ["1 statute mile", "1760 yards", "{{1609 m}}"],
+                                        ["1 nautical mile (NM)", "1.151 statute miles", "{{1852 m}}"]
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "Bài Tập Chuẩn Có Đáp Án Trong Slide (Slides 42, 48 & 56)",
+                                    icon: "fa-list-check",
+                                    headers: ["Bài toán", "Điểm A → Điểm B", "Kết quả chuẩn"],
+                                    rows: [
+                                        ["CH Lat / D Lat (1)", "54°35'N → 67°34'N", "Ch Lat: {{12°59'N}} | D Lat: {{779'N}}"],
+                                        ["CH Lat / D Lat (2)", "33°47'N → 23°55'S", "Ch Lat: {{57°42'S}} | D Lat: {{3462'S}}"],
+                                        ["CH Lat / D Lat (3)", "30°45'S → 78°33'N", "Ch Lat: {{109°18'N}} | D Lat: {{6558'N}}"],
+                                        ["CH Long / D Long (1)", "009°33'W → 156°45'W", "Ch Long: {{147°12'W}} (hoặc hướng E tùy chiều cung) | 147°12' = {{8832'}}"],
+                                        ["CH Long / D Long (2)", "144°23'W → 102°33'E", "144°23'+102°33'=246°56' > 180° ⇒ 360°−246°56' = {{113°04'W}} | D Long: {{6784'}}"],
+                                        ["Great Circle qua cực", "42°56'N 010°35'E → 55°33'N 169°25'W", "Qua Cực Bắc: (90°−42°56')+(90°−55°33') = 81°31' = {{4891 NM}}"],
+                                        ["Departure mẫu", "10° dọc vĩ tuyến 60°N", "600' × cos(60°) = {{300 NM}}"]
+                                    ]
+                                }
+                            ],
+                            mindMap: [
+                                {
+                                    title: "1. Hình học Trái Đất & Hệ quy chiếu",
+                                    badge: "WGS-84",
+                                    children: [
+                                        { label: "Kích thước địa cầu", details: ["Ellipsoid dẹt 23.5 NM, tỷ lệ nén ~1/297", "Polar R = 6,356,752 m (3,432 NM) | Equatorial R = 6,378,137 m (3,443 NM)"] },
+                                        { label: "Đường đặc biệt", details: ["Great Circle: ngắn nhất, tâm trùng tâm Trái Đất; đỉnh antipodal cách 10,800 NM, hướng 090°-270°", "Rhumb Line: cắt mọi kinh tuyến góc α bằng nhau (dài hơn GC ở vĩ độ cao & chặng xa)"] }
+                                    ]
+                                },
+                                {
+                                    title: "2. Quy tắc tính Tọa độ & Khoảng cách",
+                                    badge: "Công thức cốt lõi",
+                                    children: [
+                                        { label: "CH LAT / CH LONG", details: ["Cùng bán cầu: trừ | Khác bán cầu: cộng (CH Long luôn ≤ 180°, nếu > 180° lấy 360° trừ tổng)", "D LAT = CH LAT × 60 | D LONG = CH LONG × 60"] },
+                                        { label: "Khoảng cách NM", details: ["1 NM = 1852 m = 1' cung Great Circle", "Trên kinh tuyến / Xích đạo: Dist = DLat hoặc DLong", "Theo vĩ tuyến bất kỳ: Departure = DLong (') × cos(Lat)"] }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        id: "nav-doc-ch3",
+                        number: "CHƯƠNG 03",
+                        title: "Dẫn đường cơ bản",
+                        summary: "Thời gian mặt trời (Solar Time), 24 múi giờ LMT (15° = 1h, 1° = 4 phút), True/Magnetic/Compass North, Variation (Isogonic/Agonic), Compass Deviation và bảng giải TH/MH/CH.",
+                        docOnly: true,
+                        excludeFromMock: true,
+                        slideCount: 46,
+                        questions: [],
+                        studyGuide: {
+                            subtitle: "GV: Phan Thị Diệu Thúy • Quy đổi giờ mặt trời theo kinh độ, múi giờ LMT và chuyển đổi 3 hệ quy chiếu hướng bay (TH – MH – CH).",
+                            cheatSheet: [
+                                {
+                                    type: "formulas",
+                                    title: "1. Quy Đổi Thời Gian Mặt Trời (Solar Time) & Múi Giờ Chuẩn",
+                                    icon: "fa-clock",
+                                    items: [
+                                        {
+                                            name: "Chu kỳ quay 24 giờ của Trái Đất",
+                                            expr: "360° = {{24h}} | 15° = {{1h}}",
+                                            note: "Trái Đất quay quanh trục từ Tây sang Đông (West → East) hết 1 vòng 360° trong ~24 giờ."
+                                        },
+                                        {
+                                            name: "Quy đổi góc kinh độ → thời gian",
+                                            expr: "1° = {{4 phút}} | 1' = {{4 giây}}",
+                                            note: "Các điểm trên cùng một kinh tuyến có cùng giờ mặt trời (Solar time phụ thuộc kinh độ)."
+                                        },
+                                        {
+                                            name: "Quy tắc chiều giờ Đông – Tây",
+                                            expr: "W = {{Earlier}} | E = {{Later}}",
+                                            note: "Đi về phía Tây (West) giờ SỚM hơn (trừ); đi về phía Đông (East) giờ MUỘN hơn (cộng). VD: Quito 078°21'W (8:00 AM) → Guayaquil 079°53'W lệch 1°32' = 6m08s về Tây ⇒ {{07:53:52 AM}}."
+                                        },
+                                        {
+                                            name: "24 Múi giờ & Giờ địa phương chuẩn (LMT)",
+                                            expr: "Độ rộng = {{15°}} ({{±7°30'}})",
+                                            note: "Mỗi múi giờ rộng 15° (±7°30' hai bên kinh tuyến giữa). Mọi quốc gia/lãnh thổ trong cùng múi giờ dùng chung giờ chuẩn {{Local Mean Time (LMT)}}."
+                                        }
+                                    ]
+                                },
+                                {
+                                    type: "concepts",
+                                    title: "2. Hướng (Direction): True North – Magnetic North – Compass North",
+                                    icon: "fa-compass",
+                                    items: [
+                                        "Hệ Sexagesimal (360° từ Bắc): Đo theo chiều kim đồng hồ quanh 360°.",
+                                        "Heading vs Course:\n• {{Heading (H)}}: Hướng mũi tàu bay đang chỉ tới (so với Bắc thực hoặc Bắc từ).\n• {{Course (C)}}: Quỹ đạo dự định/mong muốn đi theo (Planned/desired path to follow).\n• {{WCA (Wind Correction Angle)}}: Góc kẹp giữa Heading và Course để bù gió.",
+                                        "True North (Geographic North Pole): Cực Bắc địa lý thực của Trái Đất, nơi các kinh tuyến hội tụ và trục quay đi qua ({{meridians always point to true north}}). {{True Course (TC)}} & {{True Heading (TH)}} đo từ True North.",
+                                        "Magnetic North: Trái Đất là nam châm khổng lồ; Magnetic North Pole là điểm đường sức từ đi vào hành tinh (nơi kim la bàn chỉ tới). Lưu ý: {{Bắc từ không cố định mà dịch chuyển qua từng năm}} và không trùng Bắc thực. {{MC}} & {{MH}} đo từ Magnetic North.",
+                                        "Đường đẳng thiên từ:\n• {{Isogonic lines}}: Đường nối các điểm có cùng giá trị độ lệch từ (Variation).\n• {{Agonic line}}: Đường nối các điểm có độ lệch từ bằng {{0°}}."
+                                    ]
+                                },
+                                {
+                                    type: "concepts",
+                                    title: "2.2 Độ Lệch Từ (Variation) & Độ Lệch La Bàn (Compass Deviation)",
+                                    icon: "fa-magnet",
+                                    items: [
+                                        "{{Variation (VAR)}}: Góc chênh lệch giữa Magnetic North và True North tại một vị trí trên Trái Đất (East hoặc West).\n• {{VAR East}}: Bắc từ nằm bên ĐÔNG Bắc thực → chỉ số hướng từ NHỎ hơn hướng thực.\n• {{VAR West}}: Bắc từ nằm bên TÂY Bắc thực → chỉ số hướng từ LỚN hơn hướng thực.",
+                                        "{{Compass Deviation (DEV)}}: Sai số la bàn từ do nhiễu từ lân cận trên tàu bay gây ra (mạnh nhất từ {{động cơ, thiết bị vô tuyến/avionics, điện thoại di động và thiết bị điện tử}}), làm kim chỉ về {{Compass North (Nc)}}.",
+                                        "Đặc điểm DEV: Khác với VAR (phụ thuộc vị trí địa lý), DEV phụ thuộc vào {{từng tàu bay}} và {{từng hướng bay}} cụ thể. Mỗi tàu bay đều gắn bảng hiệu chỉnh {{Compass Deviation Card}} (For ... / Steer ...) ngay cạnh la bàn.",
+                                        "{{Compass Heading (CH)}}: Góc giữa Compass North (Nc) và hướng mũi tàu bay — đây là hướng trực tiếp phi công nhìn trên la bàn từ để giữ đường bay."
+                                    ]
+                                },
+                                {
+                                    type: "formulas",
+                                    title: "Bộ Công Thức Chuyển Đổi TH ↔ MH ↔ CH (Mẹo nhớ: East is Least, West is Best)",
+                                    icon: "fa-arrows-spin",
+                                    items: [
+                                        {
+                                            name: "True → Magnetic (Variation East)",
+                                            expr: "MH = TH {{− VAR(E)}} | MC = TC {{− VAR(E)}}",
+                                            note: "Ví dụ: TH = 130°T, VAR = 15°E ⇒ MH = 130° − 15° = {{115°M}}."
+                                        },
+                                        {
+                                            name: "True → Magnetic (Variation West)",
+                                            expr: "MH = TH {{+ VAR(W)}} | MC = TC {{+ VAR(W)}}",
+                                            note: "Ví dụ: TH = 130°T, VAR = 15°W ⇒ MH = 130° + 15° = {{145°M}}."
+                                        },
+                                        {
+                                            name: "Magnetic → Compass (Deviation)",
+                                            expr: "CH = MH {{+ DEV(W)}} | CH = MH {{− DEV(E)}}",
+                                            note: "Áp dụng cùng quy tắc dấu: East trừ (−), West cộng (+) khi đi xuôi T → M → C."
+                                        },
+                                        {
+                                            name: "Chuỗi ghi nhớ đầy đủ (T-V-M-D-C)",
+                                            expr: "{{TH}} (± Var) → {{MH}} (± Dev) → {{CH}}",
+                                            note: "Đi xuôi (T → M → C): {{West cộng (+), East trừ (−)}}.\nĐi ngược (C → M → T): đảo dấu lại."
+                                        }
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "Bảng Đáp Án Bài Tập TH – VAR – MH – DEV – CH (Slide 46)",
+                                    icon: "fa-table-cells",
+                                    headers: ["True Heading", "Variation", "Magnetic Heading", "Deviation", "Compass Heading"],
+                                    rows: [
+                                        ["150°", "{{20°W}}", "170°", "2°W", "{{172°}}"],
+                                        ["{{132°}}", "7°E", "125°", "4°W", "{{129°}}"],
+                                        ["325°", "{{8°W}}", "333°", "{{3°E}}", "330°"],
+                                        ["247°", "12°W", "{{259°}}", "{{1°W}}", "260°"],
+                                        ["001°", "5°E", "{{356°}}", "5°W", "{{001°}}"],
+                                        ["{{232°}}", "15°W", "247°", "2°E", "{{245°}}"],
+                                        ["075°", "{{20°W}}", "095°", "3°W", "{{098°}}"],
+                                        ["213°", "9°W", "{{222°}}", "{{1°E}}", "221°"],
+                                        ["337°", "{{7°E}}", "330°", "{{2°W}}", "332°"],
+                                        ["{{275°}}", "17°E", "258°", "3°W", "{{261°}}"]
+                                    ]
+                                }
+                            ],
+                            mindMap: [
+                                {
+                                    title: "1. Thời gian & Kinh độ",
+                                    badge: "Solar Time & LMT",
+                                    children: [
+                                        { label: "Hệ số quy đổi", details: ["360° = 24h | 15° = 1h | 1° = 4 phút | 1' = 4 giây", "Đi về Tây (W): giờ sớm hơn (−) | Đi về Đông (E): giờ muộn hơn (+)"] },
+                                        { label: "Múi giờ chuẩn", details: ["24 múi giờ, mỗi múi rộng 15° (±7°30' quanh kinh tuyến giữa)", "Local Mean Time (LMT): giờ thống nhất trong múi giờ"] }
+                                    ]
+                                },
+                                {
+                                    title: "2. Hướng bay & Hiệu chỉnh Từ trường",
+                                    badge: "T - V - M - D - C",
+                                    children: [
+                                        { label: "3 mốc Bắc & 2 sai số", details: ["True North ↔ Magnetic North: Variation (VAR) — Isogonic / Agonic (0°)", "Magnetic North ↔ Compass North: Deviation (DEV) — nhiễu động cơ/avionics/điện thoại, tra Compass Deviation Card"] },
+                                        { label: "Công thức xuôi T → M → C", details: ["West là cộng (+): MH = TH + VAR(W); CH = MH + DEV(W)", "East là trừ (−): MH = TH − VAR(E); CH = MH − DEV(E)"] }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        id: "nav-doc-ch4",
+                        number: "CHƯƠNG 04",
+                        title: "Vận tốc & Tam giác gió",
+                        summary: "Hệ thống Pitot-static & 6 đồng hồ bay, chuỗi vận tốc IAS → CAS → EAS → TAS → GS, Tam giác vận tốc (Air/Wind/Ground Vector, Drift Angle) và 5 dạng bài Vận tốc tương đối.",
+                        docOnly: true,
+                        excludeFromMock: true,
+                        slideCount: 39,
+                        questions: [],
+                        studyGuide: {
+                            subtitle: "GV: Phan Thị Diệu Thúy • Đo lường vận tốc khí động, Tam giác vận tốc (Triangle of Velocities) và toán Vận tốc tương đối (Meeting, Overtaking, Speed Adjustment).",
+                            cheatSheet: [
+                                {
+                                    type: "concepts",
+                                    title: "1. Hệ Thống Pitot-Static & 6 Đồng Hồ Bay Cơ Bản",
+                                    icon: "fa-gauge-high",
+                                    items: [
+                                        "6 đồng hồ bay cơ bản (Basic Flight Instruments):\n• Nhóm Pitot-Static: {{Airspeed Indicator (ASI)}}, {{Altimeter}}, {{Vertical Speed Indicator (VSI)}}.\n• Nhóm Gyro / Khác: {{Attitude Indicator}}, {{Turn Coordinator}}, {{Heading Indicator}}.",
+                                        "Nguyên lý áp suất Pitot-Static:\n• {{Static Pressure}} (từ Static port): Áp suất khí quyển tác dụng đều mọi hướng không phụ thuộc chuyển động.\n• {{Dynamic Pressure}}: Áp suất khí động do tàu bay chuyển động qua không khí, tỷ lệ với vận tốc bay và mật độ không khí.\n• {{Total Pressure = Static Pressure + Dynamic Pressure}} (đưa vào từ ống Pitot).",
+                                        "Cách ASI hoạt động: Lấy áp suất toàn phần từ Pitot tube trừ đi áp suất tĩnh từ Static port để thu riêng {{Dynamic Pressure}} làm giãn màng ngăn (diaphragm) → kim chỉ {{IAS}} tỷ lệ trực tiếp với áp suất động."
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "1.1 – 1.4 Chuỗi Chuyển Đổi 5 Loại Vận Tốc: IAS → CAS → EAS → TAS → GS",
+                                    icon: "fa-arrow-right-arrow-left",
+                                    headers: ["Vận tốc", "Định nghĩa", "Sai số được hiệu chỉnh / Cách xác định"],
+                                    rows: [
+                                        ["{{IAS}} (Indicated Airspeed)", "Vận tốc đọc trực tiếp trên đồng hồ ASI.", "Không bao gồm bất kỳ hiệu chỉnh sai số nào."],
+                                        ["{{CAS}} (Calibrated Airspeed)", "IAS đã hiệu chỉnh sai số cơ khí & vị trí.", "Hiệu chỉnh {{Instrument Error}} (sai số chế tạo/mòn bánh răng) & {{Position Error}} (lệch dòng khí khi cơ động/thay đổi cấu hình cánh tà Flaps) bằng bảng hiệu chuẩn của nhà sản xuất."],
+                                        ["{{EAS}} (Equivalent Airspeed)", "CAS đã hiệu chỉnh sai số nén khí.", "Hiệu chỉnh {{Compressibility Error}} (do thiết kế Pitot-static giả định không khí không nén được; thường do máy tính avionics tính)."],
+                                        ["{{TAS}} (True Airspeed)", "Vận tốc THỰC của tàu bay đối với khối không khí.", "Hiệu chỉnh {{Density Error}} (nhiệt độ OAT & độ cao áp suất PA) qua Flight Computer hoặc {{Air Data Computer (ADC)}}. Ở mực nước biển chuẩn: {{IAS = TAS}}; càng lên cao mật độ giảm nên với cùng IAS thì {{TAS > IAS}} (VD ở 10,000 ft: IAS 100 kts → TAS 120 kts)."],
+                                        ["{{GS}} (Ground Speed)", "Vận tốc thực của tàu bay so với mặt đất.", "Hiệu chỉnh TAS theo {{tốc độ & hướng gió}} (Wind Vector)."]
+                                    ]
+                                },
+                                {
+                                    type: "concepts",
+                                    title: "2. Tam Giác Vận Tốc (Triangle of Velocities)",
+                                    icon: "fa-play",
+                                    items: [
+                                        "3 cạnh vector hợp thành tam giác vận tốc:\n• {{Air Vector}}: Chuyển động tàu bay trong khối không khí, gồm {{Heading (HDG)}} + {{True Airspeed (TAS)}}.\n• {{Wind Vector}}: Chuyển động khối không khí so với mặt đất; ký hiệu luôn là hướng gió {{THỔI TỚI TỪ ĐÂU (from)}} + tốc độ (knots), viết nhóm 5–6 chữ số (VD: {{330/25}}, {{330/125}}).\n• {{Ground Vector}}: Tổng hợp vector (resultant) của Air Vector + Wind Vector, mô tả chuyển động so với mặt đất gồm {{Track (TRK)}} + {{Groundspeed (GS)}}.",
+                                        "Góc dạt gió ({{Drift Angle}}): Là góc kẹp giữa {{Heading (HDG)}} và {{Track (TRK)}}:\n• Bị gió thổi dạt sang phải (TRK > HDG): {{Right Drift}}.\n• Bị gió thổi dạt sang trái (TRK < HDG): {{Left Drift}}."
+                                    ]
+                                },
+                                {
+                                    type: "formulas",
+                                    title: "3. Vận Tốc Tương Đối & Các Dạng Toán Kinh Điển",
+                                    icon: "fa-plane-departure",
+                                    items: [
+                                        {
+                                            name: "Bay đối đầu / Bay ngược hướng ra xa",
+                                            expr: "Closing / Opening Speed = {{V1 + V2}}",
+                                            note: "VD: 120 kts + 250 kts = 370 kts (cộng hai vận tốc khi tiến lại gần hoặc rời xa nhau)."
+                                        },
+                                        {
+                                            name: "Đuổi kịp cùng hướng (Overtaking)",
+                                            expr: "Overtaking Speed = {{|V1 − V2|}}",
+                                            note: "VD: 250 kts − 120 kts = 130 kts. Bài toán mẫu Ex2: Tàu 1 đi lúc 10:15 (250 kt), Tàu 2 đi lúc 10:45 (350 kt) ⇒ lúc 10:45 Tàu 1 đi trước 125 NM, tốc độ đuổi 100 kt → vượt kịp sau 75 phút ({{12:00}}); cách 30 NM sau 95/100h = 57 phút ({{11:42}})."
+                                        },
+                                        {
+                                            name: "Điều chỉnh tốc độ để trễ/sớm giờ (ETA)",
+                                            expr: "D_new = D_ref × {{(Δt_new / Δt_ref)}}",
+                                            note: "Trên cùng cự ly D với cùng mức đổi tốc từ V0 sang V1, thời gian lệch tỷ lệ thuận với cự ly còn lại. (Mẹo nhanh kiểm tra đáp án Ex4/câu 6–9 ngân hàng thi)."
+                                        },
+                                        {
+                                            name: "3 Tình huống Vận tốc tương đối",
+                                            expr: "Same/Opposite • Different • Different Pos.",
+                                            note: "Slide 30: Hai tàu bay cùng/ngược đường bay; hai tàu bay cắt nhau trên đường bay khác; hai tàu bay xuất phát từ vị trí khác nhau."
+                                        }
+                                    ]
+                                }
+                            ],
+                            mindMap: [
+                                {
+                                    title: "1. Pitot-Static & 5 Vận tốc",
+                                    badge: "IAS → CAS → EAS → TAS → GS",
+                                    children: [
+                                        { label: "Áp suất & Đồng hồ", details: ["Total = Static + Dynamic", "ASI, Altimeter, VSI dùng Pitot-Static; Attitude, Turn Coordinator, Heading Indicator dùng Gyro"] },
+                                        { label: "Thứ tự hiệu chỉnh", details: ["IAS → (Instrument & Position) → CAS → (Compressibility) → EAS → (Density: Temp & Alt) → TAS → (Wind) → GS"] }
+                                    ]
+                                },
+                                {
+                                    title: "2. Tam giác gió & Vận tốc tương đối",
+                                    badge: "Vectors & Relative Speed",
+                                    children: [
+                                        { label: "Tam giác vận tốc", details: ["Air (HDG + TAS) + Wind (From/Speed VD 330/25) = Ground (TRK + GS)", "Drift Angle = |HDG − TRK| (Right/Left Drift)"] },
+                                        { label: "Vận tốc tương đối", details: ["Closing/Opening = V1 + V2 | Overtaking = |V1 − V2|", "Bài tập: Meeting, Overtaking, Speed Adjustment, Distance Between Beacons"] }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        id: "nav-doc-ch5",
+                        number: "CHƯƠNG 05",
+                        title: "Dẫn đường vô tuyến cơ bản",
+                        summary: "Sóng điện từ Maxwell, bảng 8 dải tần số (VLF→EHF), quy luật truyền sóng, bảng mã Morse, góc phương vị RB/QUJ/QDM/QTE/QDR, định luật thay đổi quỹ đạo và khái quát NDB, VOR, DME, ILS.",
+                        docOnly: true,
+                        excludeFromMock: true,
+                        slideCount: 60,
+                        questions: [],
+                        studyGuide: {
+                            subtitle: "GV: Phan Thị Diệu Thúy • Lý thuyết sóng vô tuyến, góc phương vị vô tuyến (RB/QDM/QDR/QUJ/QTE) và nhập môn các hệ thống NDB/ADF, VOR, DME, ILS.",
+                            cheatSheet: [
+                                {
+                                    type: "concepts",
+                                    title: "1.1 – 1.2 Cấu Trúc Hệ Thống, Sóng Điện Từ Maxwell & Sự Lan Truyền",
+                                    icon: "fa-wave-square",
+                                    items: [
+                                        "Cấu trúc hệ thống dẫn đường vô tuyến: Máy phát tín hiệu điện từ (A, Φ, ω, t) → Truyền tải điện → Nhận & xử lý thông số dẫn đường ({{θ, ρ, Δp, h}}) → Xác định vị trí tàu bay → So sánh với đường HK (vị trí, hướng bay, vận tốc).",
+                                        "Sóng điện từ (Maxwell): Điện trường (E) và từ trường (B) biến thiên kích thích lẫn nhau và {{vuông góc với nhau}}, vuông góc phương truyền sóng. Thành phần sóng: biên độ A, tần số f (Hz), bước sóng λ, vận tốc V, chu kỳ T ({{1 GHz = 1000 MHz = 10⁶ kHz = 10⁹ Hz}}).",
+                                        "2 điều kiện phát sóng điện từ hiệu quả: (1) Tần số dao động {{đủ cao}}; (2) Biến đổi mạch kín LC thành {{mạch hở không gian}} lớn nhất có thể (có {{ăng-ten}} và {{dây nối đất}}). Thành phần máy phát: dao động cao tần, khuếch đại công suất, bộ điều chế, khuếch đại tần thấp, nguồn điện.",
+                                        "Lan truyền sóng vô tuyến:\n• Khu vực đồng nhất: Truyền theo {{đường thẳng}} với tốc độ không đổi (VD: liên lạc VHF, điều hướng VHF, radar thứ cấp).\n• Khu vực không đồng nhất: Chịu {{Phản xạ}} (Incident = Reflection), {{Khúc xạ}}, {{Nhiễu xạ}} (sóng cong theo bề mặt), {{Tán xạ}} (xấu cho chất lượng sóng), {{Khuếch tán & Hấp thụ}} (chân không chỉ khuếch tán; môi trường thực vừa khuếch tán vừa hấp thụ theo tần số và độ dẫn điện)."
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "1.3 Bảng Phân Bổ 8 Dải Tần Số Sóng Vô Tuyến & Đặc Tính Truyền (Slides 19–22)",
+                                    icon: "fa-tower-broadcast",
+                                    headers: ["Dải tần", "Tần số (Frequency)", "Bước sóng (λ)", "Tên sóng", "Ứng dụng / Đặc tính truyền"],
+                                    rows: [
+                                        ["{{VLF}} (Very Low)", "≤ 30 kHz", "≥ 10,000 m", "Ultra-long wave", "Dẫn đường — {{chế độ ống dẫn sóng}}, ổn định, thất thoát ít, rất xa"],
+                                        ["{{LF}} (Low)", "30 ~ 300 kHz", "10,000 ~ 1,000 m", "Long wave", "Dẫn đường (NDB) — ống dẫn sóng, ổn định, lan truyền xa"],
+                                        ["{{MF}} (Medium)", "300 ~ 3,000 kHz", "1,000 ~ 100 m", "Medium wave", "Dẫn đường (NDB), phát thanh — chủ yếu {{ground wave}}, đêm có thêm sky wave"],
+                                        ["{{HF}} (High)", "3 ~ 30 MHz", "100 ~ 10 m", "Shortwave", "Thông tin liên lạc — chủ yếu {{sky wave}} diện rộng, dễ bị fading/mờ, truyền xa"],
+                                        ["{{VHF}} (Very High)", "30 ~ 300 MHz", "10 ~ 1 m", "Mipo / Metric", "Liên lạc & Dẫn đường (VOR, ILS LOC, Marker) — truyền thẳng"],
+                                        ["{{UHF}} (Ultra High)", "300 ~ 3,000 MHz", "100 ~ 10 cm", "Decimeter wave", "Dẫn đường (DME, ILS GP, GNSS) & liên lạc vệ tinh"],
+                                        ["{{SHF}} (Super High)", "3 ~ 30 GHz", "10 ~ 1 cm", "Centimeter wave", "Radar, dẫn đường vệ tinh (MLS ~5 GHz)"],
+                                        ["{{EHF}} (Extremely High)", "30 ~ 300 GHz", "1 cm ~ 1 mm", "Millimeter wave", "Radar bước sóng milimet"]
+                                    ]
+                                },
+                                {
+                                    type: "concepts",
+                                    title: "1.4 – 1.7 Hệ Thống Đường Định Vị, Mã Morse & Định Luật Quỹ Đạo Vô Tuyến",
+                                    icon: "fa-location-crosshairs",
+                                    items: [
+                                        "3 hệ thống đường định vị: • {{Hệ thống đo góc (θ)}} (NDB, VOR); • {{Hệ thống đo khoảng cách (ρ)}} (DME); • {{Hệ thống đo độ cao (h)}}.",
+                                        "Nhận diện đài bằng {{Mã Morse}}: Ký hiệu chấm/gạch (2–3 ký tự) giúp tổ lái kiểm tra đúng đài đang thu và hiển thị trên màn hình {{ND / PFD}} buồng lái (VD: TSH, LKH, VPH).",
+                                        "Các góc phương vị vô tuyến:\n• {{RB (Relative Bearing)}}: Góc theo chiều kim đồng hồ từ mũi/lộ trình tàu bay đến đường vô tuyến (0°~360°).\n• {{QUJ}}: Hướng bay thực TỚI đài (True Track to Station).\n• {{QDM}}: Hướng từ TỚI đài (Magnetic Bearing to Station): {{QDM = MH + RB}}.\n• {{QTE}}: Hướng thực TỪ đài ra tàu bay (True Track from Station).\n• {{QDR}}: Hướng từ TỪ đài ra tàu bay (Magnetic Bearing from Station): {{QDR = QDM ± 180°}}.",
+                                        "Định luật thay đổi quỹ đạo vô tuyến:\n• Khi tàu bay ở trên {{cùng 1 đường vô tuyến}}: nếu {{MH ↑ thì RB ↓}} (và ngược lại MH ↓ thì RB ↑), còn {{QDM và QDR không đổi}}.\n• Khi tàu bay {{duy trì hướng bay (MH không đổi)}}: nếu đài nằm {{bên phải}} tàu bay thì 3 góc {{RB, QDM, QDR cùng tăng dần}}; nếu đài nằm {{bên trái}} thì 3 góc cùng {{giảm dần}}."
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "Bảng Bài Tập RB – QDM – QDR (Slide 31)",
+                                    icon: "fa-calculator",
+                                    headers: ["MH", "RB", "QDM = (MH + RB) mod 360°", "QDR = QDM ± 180°"],
+                                    rows: [
+                                        ["313°", "66°", "{{019°}}", "{{199°}}"],
+                                        ["350°", "180°", "{{170°}}", "{{350°}}"],
+                                        ["008°", "350°", "{{358°}}", "{{178°}}"],
+                                        ["330°", "{{030°}}", "000°", "{{180°}}"],
+                                        ["028°", "{{320°}}", "348°", "{{168°}}"],
+                                        ["233°", "{{217°}}", "090°", "{{270°}}"],
+                                        ["120°", "{{150°}}", "{{270°}}", "090°"],
+                                        ["270°", "{{046°}}", "{{316°}}", "136°"],
+                                        ["000°", "{{116°}}", "{{116°}}", "296°"]
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "2.4 Bảng Phân Loại ILS Theo DH & RVR (Slide 55)",
+                                    icon: "fa-plane-arrival",
+                                    headers: ["Category", "Decision Height (DH)", "Runway Visual Range (RVR)"],
+                                    rows: [
+                                        ["Cat I", "{{200 ft (61 m)}}", "{{1,800 ft (550 m)}} (*1,200 ft/370 m ở một số sân bay; *2,600 ft/800 m Single Crew)"],
+                                        ["Cat II", "{{100 – 200 ft}}", "{{1,000 ft (300 m)}}"],
+                                        ["Cat IIIa", "{{50 – 100 ft}}", "{{600 ft (180 m)}}"],
+                                        ["Cat IIIb", "{{0 – 50 ft}}", "{{150 ft (46 m)}}"],
+                                        ["Cat IIIc", "{{Not needed}}", "{{No limit}}"]
+                                    ]
+                                }
+                            ],
+                            mindMap: [
+                                {
+                                    title: "1. Lý thuyết Sóng & Lan truyền vô tuyến",
+                                    badge: "Maxwell & Dải tần",
+                                    children: [
+                                        { label: "Sóng điện từ", details: ["E ⊥ B; phát sóng cần tần số cao + mạch hở LC (ăng-ten + nối đất)", "VLF/LF: ống dẫn sóng; MF: mặt đất + sky wave đêm; HF: sky wave dễ fading; VHF/UHF: truyền thẳng"] },
+                                        { label: "Hiện tượng truyền sóng", details: ["Đồng nhất: truyền thẳng (VHF, SSR)", "Không đồng nhất: Phản xạ, Khúc xạ, Nhiễu xạ (cong), Tán xạ (xấu), Hấp thụ & Khuếch tán"] }
+                                    ]
+                                },
+                                {
+                                    title: "2. Góc phương vị vô tuyến & Định luật quỹ đạo",
+                                    badge: "RB / QDM / QDR",
+                                    children: [
+                                        { label: "4 mã Q & Công thức", details: ["QDM = MH + RB (Magnetic TO station) | QDR = QDM ± 180° (Magnetic FROM station)", "QUJ (True TO station) | QTE (True FROM station)"] },
+                                        { label: "Định luật quỹ đạo", details: ["Cùng đường vô tuyến: MH ↑ ⇒ RB ↓, QDM/QDR không đổi", "Giữ MH: Đài bên phải ⇒ RB, QDM, QDR tăng | Đài bên trái ⇒ giảm"] }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        id: "nav-doc-ch6",
+                        number: "CHƯƠNG 06",
+                        title: "Phù trợ dẫn đường vô tuyến",
+                        summary: "Tiêu chuẩn ICAO chi tiết của NDB/ADF, VHF VOR (kèm 19 đài Việt Nam), DME, ILS (Localizer, Glidepath, IM/MM/OM), nhược điểm hệ thống mặt đất và GNSS (WGS-84/UTC, bảng đặc tính).",
+                        docOnly: true,
+                        excludeFromMock: true,
+                        slideCount: 49,
+                        questions: [],
+                        studyGuide: {
+                            subtitle: "GV: Phan Thị Diệu Thúy • Phần I: Hệ thống dẫn đường mặt đất (ADF/NDB, VOR, DME, ILS) & Phần II: Hệ thống vệ tinh toàn cầu GNSS.",
+                            cheatSheet: [
+                                {
+                                    type: "concepts",
+                                    title: "I.1 Hệ Thống Vô Hướng ADF / NDB — Nhiệm Vụ & Tiêu Chuẩn ICAO",
+                                    icon: "fa-broadcast-tower",
+                                    items: [
+                                        "3 nhiệm vụ của đài NDB: (1) Đài gần, đài xa ({{Locator}}) xác định trục tâm đường CHC kéo dài khi hạ cánh; (2) Đài điểm sân bay để bay về sân bay rồi hạ cánh bằng mắt; (3) Đài điểm đường bay ({{En-route}}) đặt tại giao điểm hoặc tâm Airway.",
+                                        "Tần số & Sai số NDB: Dải {{190 ÷ 1,750 kHz}}; sai số cho phép {{Δf ≈ 0.01%}} (nếu P > 200W và f > 1,606.5 kHz thì {{0.005%}}). Hai đài Locator bổ trợ ILS có khoảng cách tần số {{15 kHz < Δfcr < 25 kHz}}.",
+                                        "Tầm phủ & Công suất: Landing {{10 ÷ 25 NM}}; En-route {{25 ÷ 150 NM}}. Công suất phát không được vượt quá {{2 dB}} so với mức cần thiết cho cự ly cho phép.",
+                                        "Lắp đặt đài gần / đài xa: • Đài xa (Outer Locator): cao ăng-ten {{≥ 18 m}}, cách điểm chạm bánh {{6,500 ÷ 11,100 m}}; • Đài gần (Middle Locator): cao ăng-ten {{≤ 12 m}}, cách điểm chạm bánh {{900 ÷ 1,200 m}}.",
+                                        "Độ chính xác khai thác: Dẫn đường trung cận sai số {{±10°}}; dẫn đường tiếp cận và vùng chờ sai số {{±5°}} (dùng tối thiểu {{2 đài NDB}} cho 1 hướng tiếp cận)."
+                                    ]
+                                },
+                                {
+                                    type: "concepts",
+                                    title: "I.2 – I.3 VHF VOR (4 Loại, Tiêu Chuẩn ICAO) & Đài Đo Cự Ly DME",
+                                    icon: "fa-bullseye",
+                                    items: [
+                                        "4 loại đài VOR: {{SVOR}} (Standard VOR), {{CVOR}} (Conventional VOR), {{DVOR}} (Doppler VOR), {{PDVOR}} (Precision Doppler VOR). Kết hợp đo cự ly tạo {{VOR/DME}} hoặc với kênh TACAN quân sự thành {{VORTAC}}.",
+                                        "Tiêu chuẩn ICAO cho VOR: Dải tần {{112 ÷ 118 MHz}}, {{160 kênh}}, bước kênh {{50 kHz}}, sai số {{Δf ≈ ±0.005%}}, phân cực {{ngang}}. Tầm phủ En-route {{370 km}}, Landing {{185 km}} (trong góc ngẩng đến {{40°}}). Sai số góc phương vị cho phép {{±2°}} (một đài VOR phục vụ được cả hai đầu và nhiều đường CHC).",
+                                        "DME (Distance Measuring Equipment): Đo {{cự ly xiên (slant range)}} từ tàu bay đến đài.\n• En-route: DME vô hướng kết hợp VOR.\n• Landing: Kết hợp VOR dùng DME vô hướng; kết hợp ILS dùng DME định hướng hoặc vô hướng (xác định cự ly tới ngưỡng đường CHC); kết hợp MLS bắt buộc dùng DME chính xác ({{DME/P}})."
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "I.2 Danh Sách 19 Đài VOR/DME Tại Việt Nam (Slide 15 — Nguồn AIP VN)",
+                                    icon: "fa-map-location-dot",
+                                    headers: ["STT", "Khu vực / Sân bay", "Đài hiệu", "Tần số / Kênh", "Loại"],
+                                    rows: [
+                                        ["1", "Sân bay Điện Biên", "{{DBI}}", "113.6 MHz / 83X", "DVOR"],
+                                        ["2", "Sân bay Nội Bài", "{{NOB}}", "116.1 MHz / 108X", "DVOR"],
+                                        ["3", "Sân bay Cát Bi", "{{CAB}}", "115.1 MHz / 98X", "DVOR"],
+                                        ["4", "Nam Hà", "{{NAH}}", "115.5 MHz / 102X", "DVOR"],
+                                        ["5", "Sân bay Vinh", "{{VIN}}", "113.1 MHz / 78X", "DVOR"],
+                                        ["6", "Sân bay Phú Bài", "{{HUE}}", "115.8 MHz / 105X", "DVOR"],
+                                        ["7", "Sân bay Đà Nẵng", "{{DAN}}", "114.4 MHz / 91X", "DVOR"],
+                                        ["8", "Sân bay Phù Cát", "{{PCA}}", "116.3 MHz / 110X", "DVOR"],
+                                        ["9", "Sân bay BMT", "{{BMT}}", "112.1 MHz / 58X", "DVOR"],
+                                        ["10", "Phan Thiết", "{{PTH}}", "114.1 MHz / 88X", "{{CVOR}}"],
+                                        ["11", "Sân bay TSN", "{{TSN}}", "116.7 MHz / 114X", "DVOR"],
+                                        ["12", "Sân bay Cam Ranh", "{{CRA}}", "116.5 MHz / 112X", "DVOR"],
+                                        ["13", "Sân bay Côn Sơn", "{{CSN}}", "115.6 MHz / 103X", "DVOR"],
+                                        ["14", "Sân bay Vũng Tàu", "{{VTV}}", "114.7 MHz", "DVOR"],
+                                        ["15", "Sân bay Đồng Hới", "{{DOH}}", "116.2 MHz / 109X", "DVOR"],
+                                        ["16", "Sân bay Liên Khương", "{{LKH}}", "112.3 MHz / 70X", "DVOR"],
+                                        ["17", "Sân bay Phú Quốc", "{{ZDG}}", "115.2 MHz / 99X", "DVOR"],
+                                        ["18", "Sân bay Cần Thơ", "{{TRN}}", "113.2 MHz / 79X", "DVOR"],
+                                        ["19", "Đầu Tây Nội Bài", "{{VPH}}", "113.9 MHz / 86X", "DVOR"]
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "I.4 Thông Số Kỹ Thuật 3 Thành Phần Hệ Thống Hạ Cánh Chính Xác ILS",
+                                    icon: "fa-plane-arrival",
+                                    headers: ["Đài / Thành phần", "Tần số & Sai số", "Tầm phủ sóng & Góc", "Lắp đặt & Nhận dạng / Ghi chú"],
+                                    rows: [
+                                        ["{{Localizer (LLZ)}} — Xác định trục tâm CHC", "{{108 ÷ 111.975 MHz}} (phân cực ngang); sai số ±0.005% (1 tần) / ±0.002% (2 tần: 5 ≤ ΔF ≤ 14 kHz)", "Bình thường: {{46.3 km (25 NM)}} trong ±10°; {{31.5 km (17 NM)}} trong ±10°..35°; {{18.5 km (10 NM)}} ngoài ±35° (hoặc tối thiểu 33.3 km/18 NM & 18.5 km/10 NM)", "Đặt vuông góc trục CHC, cách cuối CHC {{1,000 ft (~300 m)}}. Morse 2–3 ký tự ({{1,020 Hz ± 50 Hz}}, điều chế 5–15%). Bức xạ nhìn từ hạ cánh: trái {{90 Hz}} (Vàng / Fly-Right), phải {{150 Hz}} (Xanh / Fly-Left)."],
+                                        ["{{Glidepath (GP)}} — Xác định đường trượt", "{{329 ÷ 335 MHz}} (phân cực ngang); 2 tần số cách 4 ≤ ΔF ≤ 32 kHz", "Ít nhất {{18.5 km (10 NM)}} trong {{±8°}} phương vị và {{+1.75θ / −0.45θ}} độ cao; góc trượt 2°–4° (thường {{3°}})", "Đặt lệch trái/phải CHC cách ngưỡng {{1,000 ft (~300 m)}}. Dưới đường trượt {{150 Hz}} (Fly-Up), trên đường trượt {{90 Hz}} (Fly-Down)."],
+                                        ["{{VHF Marker Beacon}} — Đài chỉ chuẩn", "{{75 MHz ± 0.005%}} (ΔF = ±3,750 Hz); giản đồ đứng", "• Inner (IM): {{150 ± 50 m}}\n• Middle (MM): {{300 ± 100 m}}\n• Outer (OM): {{600 ± 200 m}}", "• IM: 75–450 m từ ngưỡng (lệch ≤ 30 m)\n• MM: 1,050 ± 150 m (lệch ≤ 75 m)\n• OM: 7.2 km / 3.9 NM hoặc 6.5–11.1 km (lệch ≤ 75 m)\n(DME có thể thay thế một phần hoặc toàn bộ Marker)."],
+                                        ["Phân cấp ILS (Slide 24)", "Cat I / Cat II / Cat III", "Cat I: cao {{60 m}} | Cat II: cao {{15 m}} | Cat III: tới {{điểm chạm bánh}}", "Kết hợp MLS/DME/P trong lộ trình chuyển tiếp CNS/ATM."]
+                                    ]
+                                },
+                                {
+                                    type: "concepts",
+                                    title: "Nhược Điểm Hệ Thống Mặt Đất & II. Hệ Thống Vệ Tinh GNSS",
+                                    icon: "fa-satellite-dish",
+                                    items: [
+                                        "7 nhược điểm hệ thống mặt đất truyền thống (Slide 45): NDB & VOR/DME chính xác kém & tầm phủ hạn chế; khó lắp ở vùng sâu/cao/sa mạc/đại dương; nhiễu FM & hạn chế phân kênh ở ILS; khó lắp ILS tại mọi sân bay; công nghệ cũ; khó điều khiển/bảo trì từ xa; chi phí bảo trì và bay hiệu chuẩn tốn kém.",
+                                        "GNSS (Global Navigation Satellite System): Cung cấp dữ liệu {{vị trí}} và {{thời gian}} toàn cầu, gồm 8 thành phần: (1) {{GPS}}, (2) {{GLONASS}}, (3) {{GALILEO}}, (4) {{ABAS}} (trên tàu bay), (5) {{SBAS}} (vệ tinh), (6) {{GBAS}} (mặt đất), (7) {{GRAS}} (mặt đất diện rộng), (8) {{Máy thu GNSS}} trên tàu bay.",
+                                        "Hệ quy chiếu của GNSS: Không gian chuẩn {{WGS-84}}; Thời gian chuẩn {{UTC (Universal Time Coordinated)}}."
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "II.2 Bảng Đặc Tính Tín Hiệu GNSS Theo Giai Đoạn Bay (Slide 49)",
+                                    icon: "fa-satellite",
+                                    headers: ["Loại khai thác", "Chính xác ngang 95%", "Chính xác dọc 95%", "Vẹn toàn (Integrity)", "TTA (Báo động)", "Liên tục (Continuity)", "Sẵn sàng", "RNP tương ứng"],
+                                    rows: [
+                                        ["Bay đường dài", "{{3.7 km (2.0 NM)}}", "—", "10⁻⁷/h", "{{5 min}}", "10⁻⁴ đến 10⁻⁸/h", "0.99 – 0.99999", "{{20 đến 10}}"],
+                                        ["Đường dài & Trung cận", "{{0.74 km (0.4 NM)}}", "—", "10⁻⁷/h", "{{15 s}}", "10⁻⁴ đến 10⁻⁸/h", "0.999 – 0.99999", "{{5 đến 1}}"],
+                                        ["Tiếp cận đầu/giữa, NPA, hạ cánh", "{{220 m (720 ft)}}", "—", "10⁻⁷/h", "{{10 s}}", "10⁻⁴ đến 10⁻⁸/h", "0.99 – 0.99999", "{{0.5 đến 0.3}}"],
+                                        ["NPA với dẫn đường dọc (APV-I)", "220 m (720 ft)", "{{20 m (66 ft)}}", "1–2×10⁻⁷ / lần", "10 s", "1–8×10⁻⁶ / 15s", "0.99 – 0.99999", "{{0.3 / 125}}"],
+                                        ["NPA với dẫn đường dọc (APV-II)", "16.0 m (52 ft)", "{{8.0 m (26 ft)}}", "1–2×10⁻⁷ / lần", "{{6 s}}", "1–8×10⁻⁶ / 15s", "0.99 – 0.99999", "{{0.03 / 50}}"],
+                                        ["Tiếp cận chính xác cấp 1", "16.0 m (52 ft)", "{{6.0 m → 4.0 m}} (20→13 ft)", "1–2×10⁻⁷ / lần", "{{6 s}}", "1–8×10⁻⁶ / 15s", "0.99 – 0.99999", "{{0.02 / 40}}"]
+                                    ]
+                                }
+                            ],
+                            mindMap: [
+                                {
+                                    title: "I. Phù trợ Mặt đất (NDB, VOR, DME, ILS)",
+                                    badge: "Slides 1–45",
+                                    children: [
+                                        { label: "NDB/ADF & VOR/DME", details: ["NDB: 190–1750 kHz | Landing 10–25 NM (±5°), Enroute 25–150 NM (±10°)", "VOR: 112–118 MHz, 160 kênh/50 kHz, ngang | Enroute 370 km, Landing 185 km, ±2° | 19 đài VN (18 DVOR + PTH CVOR)"] },
+                                        { label: "ILS (LLZ / GP / Marker)", details: ["LLZ: 108–111.975 MHz | 25 NM (±10°), 17 NM (±35°), 10 NM | 90 Hz trái / 150 Hz phải", "GP: 329–335 MHz | 3° (±8°, 10 NM) | 150 Hz dưới / 90 Hz trên", "Markers 75 MHz: IM 150±50m | MM 300±100m | OM 600±200m"] }
+                                    ]
+                                },
+                                {
+                                    title: "II. Hệ thống Vệ tinh Toàn cầu GNSS",
+                                    badge: "Slides 46–49",
+                                    children: [
+                                        { label: "8 Thành phần & Hệ quy chiếu", details: ["Chòm sao: GPS, GLONASS, GALILEO | Tăng cường: ABAS, SBAS, GBAS, GRAS | Máy thu", "Không gian: WGS-84 | Thời gian: UTC"] },
+                                        { label: "Tiêu chuẩn tín hiệu", details: ["6 mức khai thác từ Đường dài (3.7 km, 5 min) đến Tiếp cận chính xác cấp 1 (16 m ngang / 4–6 m dọc, 6 s)"] }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        id: "nav-doc-ch7",
+                        number: "CHƯƠNG 07",
+                        title: "Dẫn đường bay khu vực (RNAV / PBN / RNP)",
+                        summary: "Định nghĩa RNAV & PBN, Navigation Application (NAVAID Infrastructure + Nav Spec), phân biệt RNAV vs RNP, tổng sai số TSE = PDE + FTE + NSE, đánh giá phương thức bay & điều kiện khai thác.",
+                        docOnly: true,
+                        excludeFromMock: true,
+                        slideCount: 22,
+                        questions: [],
+                        studyGuide: {
+                            subtitle: "GV: Phan Thị Diệu Thúy • Chuyển đổi từ dẫn đường truyền thống dựa trên cảm biến sang Dẫn đường theo tính năng (PBN).",
+                            cheatSheet: [
+                                {
+                                    type: "concepts",
+                                    title: "1. Định Nghĩa RNAV, PBN & Ứng Dụng Dẫn Đường (Navigation Application)",
+                                    icon: "fa-diagram-project",
+                                    items: [
+                                        "{{RNAV (Area Navigation)}}: Phương pháp dẫn đường từ vị trí đến vị trí trên bất kỳ đường bay mong muốn nào bên trong tầm phủ của đài mặt đất/trên không (VOR/DME, DME/DME, GPS), {{không nhất thiết phải bay trực tiếp qua các đài}}. Lưu ý: {{RNAV KHÔNG bao gồm tính năng giám sát và cảnh báo trên tàu bay}}.",
+                                        "{{PBN (Performance Based Navigation)}}: Chuyển đổi từ dẫn đường dựa trên cảm biến sang {{dẫn đường dựa trên tính năng}}, xác định chuẩn cho một vùng trời dựa trên 5 tiêu chuẩn: {{(1) Tính chính xác, (2) Tính toàn vẹn, (3) Khả năng sẵn sàng, (4) Tính liên tục, (5) Chức năng}}.",
+                                        "Cấu trúc PBN — {{Navigation Application}} gồm 2 thành phần:\n• {{NAVAID Infrastructure}} (Cơ sở hạ tầng thiết bị mặt đất VOR/DME — không gồm NDB, và trên không GNSS: GPS, GLONASS, Galileo).\n• {{Navigation Specification (Nav Spec)}} (Kiểu loại tính năng dẫn đường — quy định thông số Performance, Functionalities, Sensors, Air crew requirements).",
+                                        "Phân nhánh ICAO Navigation Specifications (PBN Manual Vol II):\n• Nhánh {{RNAV}} (Không giám sát & cảnh báo): {{RNAV 10 (RNP 10)}} cho đại dương/lục địa xa; {{RNAV 5, RNAV 2, RNAV 1}} cho En-route & Terminal.\n• Nhánh {{RNP}} (Có giám sát & cảnh báo): {{RNP 4}} (đại dương/lục địa xa); {{Basic-RNP 2, Basic-RNP 1, Advanced-RNP 1, RNP APCH, RNP AR APCH}} và cấu hình mở rộng (3D, 4D).",
+                                        "Yêu cầu phê chuẩn: Khi áp dụng PBN, {{cả tàu bay và phi hành đoàn}} đều phải được phê chuẩn, cấp phép đạt chuẩn cho kiểu loại Nav Spec sử dụng."
+                                    ]
+                                },
+                                {
+                                    type: "table",
+                                    title: "2. So Sánh Conventional Navigation vs RNAV vs RNP",
+                                    icon: "fa-code-compare",
+                                    headers: ["Tiêu chí", "Conventional (Truyền thống)", "RNAV (Under PBN)", "RNP (Under PBN)"],
+                                    rows: [
+                                        ["Cơ sở dẫn đường", "Phải bay trực tiếp qua đài mặt đất (VOR/ADF).", "Bay theo {{Waypoints tọa độ địa lý}} bất kỳ trong vùng phủ.", "Bay theo Waypoints với đường cong {{Curved paths}} chính xác."],
+                                        ["Vùng bảo vệ đường bay", "Loe rộng theo góc từ đài ({{Splayed}}) → giới hạn thiết kế.", "Vùng bảo vệ hằng số tuyến tính ({{Linear Protected Area}}).", "Chứa chặt trong hành lang \"đường hầm\" hẹp ({{Reduced Buffer}})."],
+                                        ["Giám sát & cảnh báo trên tàu bay", "Không tích hợp.", "{{Không (No on-board monitoring & alerting)}}.", "{{Có (On-board Performance Monitoring & Alerting)}}."],
+                                        ["Hiệu quả không phận", "Hạn chế (Limited).", "Cải thiện (Improved).", "Tối ưu (Optimum) — giãn cách đường bay RNP giảm còn {{5×RNP / 6×RNP}} (VD {{50–60 NM}} so với 60–100 NM Pre-RNP)."]
+                                    ]
+                                },
+                                {
+                                    type: "formulas",
+                                    title: "3. Thành Phần Sai Số Tổng Hệ Thống (TSE) & Quy Định RNP",
+                                    icon: "fa-square-root-variable",
+                                    items: [
+                                        {
+                                            name: "Tổng sai số hệ thống (TSE)",
+                                            expr: "TSE = {{PDE + FTE (PSE) + NSE (PEE)}}",
+                                            note: "• {{PDE}} (Path Definition Error): Sai số giữa Desired Path và Defined Path.\n• {{FTE / PSE}} (Flight Technical / Path Steering Error): Sai số điều khiển bám quỹ đạo từ Defined Path đến Estimated Position.\n• {{NSE / PEE}} (Navigation System / Position Estimation Error): Sai số từ Estimated Position đến True Position."
+                                        },
+                                        {
+                                            name: "Ngưỡng xác suất RNP (VD: RNP 10)",
+                                            expr: "Sai số ≤ RNP ít nhất {{95%}} thời gian bay",
+                                            note: "Với RNP 10: vị trí thực của tàu bay nằm trong phạm vi ±10 NM so với vị trí hệ thống ít nhất 95% thời gian bay; giảm chi phí các phương thức tiếp cận step-down NPA và circling."
+                                        }
+                                    ]
+                                },
+                                {
+                                    type: "concepts",
+                                    title: "4 – 5. Đánh Giá Phương Thức Bay Thiết Bị & Điều Kiện Khai Thác Hãng Bay",
+                                    icon: "fa-clipboard-check",
+                                    items: [
+                                        "Nguyên tắc đánh giá phương thức bay (Slide 20):\n• Phải được đánh giá trên mặt đất bởi {{nhân viên thiết kế thực hiện độc lập}} với người đã thiết kế phương thức đó.\n• Phương thức PBN và phương thức truyền thống tại khu vực {{địa hình phức tạp}} phải đánh giá trên hệ thống huấn luyện bay giả định (có sự tham gia của nhân viên thiết kế liên quan), trừ khi được bay đánh giá theo quy định.",
+                                        "3 trường hợp BẮT BUỘC đánh giá phương thức bay bằng thiết bị (Slide 21):\n1. Phương thức tiếp cận bằng thiết bị {{mới}} trước khi đưa vào khai thác.\n2. Phương thức tiếp cận bằng thiết bị được {{điều chỉnh lại}} có sự thay đổi về tiêu chuẩn thiết kế.\n3. {{SID, STAR}} tại khu vực có địa hình phức tạp do {{Cục Hàng không Việt Nam}} xác định.",
+                                        "3 điều kiện Hãng hàng không phải đảm bảo khi khai thác đường bay/khu vực (Slide 22):\n• Trang thiết bị mặt đất và các dịch vụ (kể cả {{dịch vụ khí tượng}}) được cung cấp đầy đủ.\n• Tính năng máy bay dự kiến sử dụng phù hợp với yêu cầu {{độ cao bay tối thiểu}}.\n• Thiết bị trên máy bay đáp ứng {{yêu cầu tối thiểu}} đối với kế hoạch khai thác."
+                                    ]
+                                }
+                            ],
+                            mindMap: [
+                                {
+                                    title: "1. Khái niệm PBN, RNAV & RNP",
+                                    badge: "Slides 1–19",
+                                    children: [
+                                        { label: "Navigation Application", details: ["= NAVAID Infrastructure (VOR/DME not NDB, GNSS) + Navigation Specification (Performance, Functionalities, Sensors, Air crew)", "5 tiêu chí PBN: Accuracy, Integrity, Availability, Continuity, Functionality"] },
+                                        { label: "RNAV vs RNP & Sai số TSE", details: ["RNAV (không giám sát/cảnh báo) vs RNP (có giám sát/cảnh báo, đạt ngưỡng 95% thời gian bay)", "TSE = PDE + FTE (PSE) + NSE (PEE)"] }
+                                    ]
+                                },
+                                {
+                                    title: "2. Đánh giá phương thức & Khai thác",
+                                    badge: "Slides 20–22",
+                                    children: [
+                                        { label: "3 trường hợp đánh giá", details: ["Phương thức tiếp cận mới; Phương thức điều chỉnh đổi tiêu chuẩn thiết kế; SID/STAR địa hình phức tạp (Cục HKVN xác định)", "Đánh giá mặt đất độc lập + hệ thống giả định khi địa hình phức tạp"] },
+                                        { label: "Trách nhiệm hãng bay", details: ["Đủ thiết bị mặt đất & khí tượng; tính năng đạt độ cao tối thiểu; thiết bị tàu bay đạt chuẩn tối thiểu"] }
+                                    ]
+                                }
+                            ]
+                        }
                     }
                 ]
             },
@@ -8208,7 +8955,8 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         }
 
         function getCourseStats(course) {
-            const practiceChapters = (course.chapters || []).filter(ch => !ch.mockOnly);
+            const practiceChapters = (course.chapters || []).filter(ch => !ch.mockOnly && !ch.docOnly);
+            const docChaptersCount = (course.chapters || []).filter(ch => !!ch.docOnly).length;
             const totalChapters = practiceChapters.length;
             let completedChapters = 0;
             let totalQuestions = 0;
@@ -8217,7 +8965,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             (course.chapters || []).forEach(ch => {
                 totalQuestions += (ch.questions || []).length;
-                if (!ch.mockOnly) {
+                if (!ch.mockOnly && !ch.docOnly) {
                     const p = appState.progress[ch.id];
                     if (p && p.completed) {
                         completedChapters++;
@@ -8229,7 +8977,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             const progressPercent = totalChapters > 0 ? Math.round((completedChapters / totalChapters) * 100) : 0;
             const avgHighScore = scoredCount > 0 ? Math.round(scoreSum / scoredCount) : 0;
-            return { totalChapters, completedChapters, totalQuestions, progressPercent, avgHighScore };
+            return { totalChapters, completedChapters, totalQuestions, progressPercent, avgHighScore, docChaptersCount };
         }
 
         function updateGlobalStats() {
@@ -8276,7 +9024,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const bestIsGold = mockHist && Number(mockHist.bestScore10) >= 9.0;
             const mockDraft = getMockDraftsMap()[course.id];
             const chapterDrafts = getChapterDraftsMap();
-            const inProgressCh = (course.chapters || []).filter(ch => !ch.mockOnly).find(ch => {
+            const inProgressCh = (course.chapters || []).filter(ch => !ch.mockOnly && !ch.docOnly).find(ch => {
                 const d = chapterDrafts[ch.id];
                 return d && Array.isArray(d.questions) && d.questions.length > 0 && d.currentIndex < d.questions.length;
             });
@@ -8315,7 +9063,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                                 ? `<span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626]"><i class="fa-solid ${course.icon || 'fa-pen-nib'} text-sky-400 mr-1.5"></i>Tự luận Random</span>
                                    <span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626] text-white font-bold">${essayTotal} Câu</span>`
                                 : (isMockOnlyCourse
-                                    ? `<span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626]"><i class="fa-solid ${course.icon || 'fa-stopwatch'} text-mu-gold mr-1.5"></i>Thi thử (${course.chapters.length} bộ đề)</span>
+                                    ? `<span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626]"><i class="fa-solid ${course.icon || 'fa-stopwatch'} text-mu-gold mr-1.5"></i>${stats.docChaptersCount > 0 ? `${stats.docChaptersCount} Chương LT • Thi thử` : `Thi thử (${course.chapters.length} bộ đề)`}</span>
                                        <span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626] text-white font-bold">${stats.totalQuestions} Câu</span>`
                                     : `<span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626]"><i class="fa-solid ${course.icon || 'fa-book'} text-mu-red mr-1.5"></i>${stats.totalChapters} Chương</span>
                                        <span class="px-2 py-0.5 rounded-md bg-black/80 border border-[#262626] text-white font-bold">${stats.totalQuestions} Câu</span>`))}
@@ -8536,10 +9284,14 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const mockHist = appState.mockHistory[course.id];
             document.getElementById('breadcrumb-course-name').textContent = course.title;
             document.getElementById('course-detail-code').textContent = course.code;
+            const docChapters = (course.chapters || []).filter(ch => ch.docOnly);
+            const hasDocChapters = docChapters.length > 0;
             const isMockOnlyCourse = !course.isUpdating && !course.isEssay && stats.totalChapters === 0 && stats.totalQuestions > 0;
             document.getElementById('course-detail-stats-badge').textContent = course.isUpdating
                 ? 'Đang cập nhật'
-                : (isMockOnlyCourse ? `Ngân hàng Thi thử • ${stats.totalQuestions} Câu hỏi` : `${stats.totalChapters} Chương • ${stats.totalQuestions} Câu hỏi`);
+                : (isMockOnlyCourse
+                    ? (hasDocChapters ? `${docChapters.length} Chương tài liệu • ${stats.totalQuestions} Câu thi thử` : `Ngân hàng Thi thử • ${stats.totalQuestions} Câu hỏi`)
+                    : `${stats.totalChapters} Chương • ${stats.totalQuestions} Câu hỏi`);
             document.getElementById('course-detail-title').textContent = course.title;
             const descEl = document.getElementById('course-detail-desc');
             if (course.description) {
@@ -8553,7 +9305,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             document.getElementById('course-detail-percent').textContent = isMockOnlyCourse ? '100%' : `${stats.progressPercent}%`;
             document.getElementById('course-detail-bar').style.width = `${isMockOnlyCourse ? 100 : stats.progressPercent}%`;
             document.getElementById('course-detail-completed-text').textContent = isMockOnlyCourse
-                ? `Chế độ: Chỉ Thi thử (${stats.totalQuestions} câu hỏi)`
+                ? (hasDocChapters ? `${docChapters.length} Chương tài liệu • ${stats.totalQuestions} Câu thi thử` : `Chế độ: Chỉ Thi thử (${stats.totalQuestions} câu hỏi)`)
                 : `Đã xong: ${stats.completedChapters}/${stats.totalChapters} chương`;
             document.getElementById('course-detail-avg-text').textContent = isMockOnlyCourse
                 ? (mockHist ? `Kỷ lục: ${Number(mockHist.bestScore10).toFixed(2)} đ` : 'Thi thử 25–80 câu')
@@ -8580,21 +9332,58 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const listEl = document.getElementById('chapters-list');
             listEl.innerHTML = '';
             const chapterDrafts = getChapterDraftsMap();
-            const practiceChapters = (course.chapters || []).filter(ch => !ch.mockOnly);
+            const practiceChapters = (course.chapters || []).filter(ch => !ch.mockOnly && !ch.docOnly);
 
             if (practiceChapters.length === 0) {
                 if (isMockOnlyCourse) {
                     listEl.innerHTML = `
-                        <div class="bg-mu-card/80 border border-dashed border-mu-gold/45 rounded-2xl p-8 text-center space-y-3">
+                        <div class="bg-mu-card/80 border border-dashed border-mu-gold/45 rounded-2xl p-6 sm:p-8 text-center space-y-3">
                             <i class="fa-solid fa-stopwatch text-3xl text-mu-gold"></i>
-                            <p class="text-base sm:text-lg text-white font-bold uppercase tracking-wide">Chế độ Thi thử (${stats.totalQuestions} câu hỏi)</p>
-                            <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto">Môn học chưa có chương lý thuyết. Toàn bộ <strong class="text-mu-gold">${stats.totalQuestions} câu hỏi</strong> đã được nạp vào ngân hàng đề thi thử để bạn luyện đề ngẫu nhiên.</p>
+                            <p class="text-base sm:text-lg text-white font-bold uppercase tracking-wide">Ngân hàng Thi thử (${stats.totalQuestions} câu hỏi)</p>
+                            <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto">${hasDocChapters
+                                ? `Toàn bộ <strong class="text-mu-gold">${stats.totalQuestions} câu hỏi</strong> đã được nạp vào chế độ Thi thử. Bên dưới là <strong class="text-white">${docChapters.length} chương tài liệu bài giảng</strong> để bạn ôn lý thuyết, công thức và bảng thông số.`
+                                : `Môn học chưa có chương trắc nghiệm lẻ. Toàn bộ <strong class="text-mu-gold">${stats.totalQuestions} câu hỏi</strong> đã được nạp vào ngân hàng đề thi thử để bạn luyện đề ngẫu nhiên.`}</p>
                             <button type="button" onclick="startCourseMockTest()" class="mu-tactile-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-mu-red hover:bg-mu-redDark border border-mu-gold/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-mu-glow transition-all">
                                 <i class="fa-solid fa-play"></i>
                                 <span>Bắt đầu Thi thử</span>
                             </button>
                         </div>
                     `;
+                    if (hasDocChapters) {
+                        const docHeader = document.createElement('div');
+                        docHeader.className = 'pt-3 flex items-center justify-between flex-wrap gap-2';
+                        docHeader.innerHTML = `
+                            <h3 class="font-sport text-2xl sm:text-3xl font-bold uppercase text-white flex items-center gap-2.5">
+                                <i class="fa-solid fa-book-open text-mu-gold"></i>
+                                <span>Tài liệu bài giảng lý thuyết (${docChapters.length} Chương)</span>
+                            </h3>
+                            <span class="px-3 py-1 rounded-full bg-mu-black border border-mu-border text-xs font-semibold text-mu-muted">Chỉ xem lý thuyết &bull; Hỗ trợ Active Recall</span>
+                        `;
+                        listEl.appendChild(docHeader);
+
+                        docChapters.forEach(ch => {
+                            const slideTag = ch.slideCount ? `${ch.slideCount} slides` : 'Tài liệu bài giảng';
+                            const card = document.createElement('div');
+                            card.className = 'bg-mu-card hover:bg-mu-hover/70 border border-mu-border hover:border-mu-gold/70 rounded-2xl p-5 sm:p-6 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-md';
+                            card.innerHTML = `
+                                <div class="space-y-1.5 max-w-2xl">
+                                    <div class="flex items-center flex-wrap gap-2">
+                                        <span class="px-2.5 py-0.5 rounded bg-mu-red text-white text-[11px] font-bold uppercase tracking-wider">${escapeHtml(ch.number)}</span>
+                                        <span class="px-2.5 py-0.5 rounded-lg bg-mu-black border border-mu-gold/40 text-mu-gold text-xs font-semibold"><i class="fa-solid fa-file-lines mr-1"></i>${escapeHtml(slideTag)}</span>
+                                    </div>
+                                    <h3 class="font-sport text-2xl sm:text-3xl font-bold uppercase text-white">${escapeHtml(ch.title)}</h3>
+                                    <p class="text-xs sm:text-sm text-mu-muted">${escapeHtml(ch.summary || '')}</p>
+                                </div>
+                                <div class="flex items-center flex-shrink-0">
+                                    <button type="button" onclick="openChapterTacticsBoard('${course.id}', '${ch.id}')" class="mu-tactile-btn w-full sm:w-auto px-5 py-3 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-gold/70 text-mu-gold font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-book-open"></i>
+                                        <span>Đọc tài liệu</span>
+                                    </button>
+                                </div>
+                            `;
+                            listEl.appendChild(card);
+                        });
+                    }
                 } else {
                     listEl.innerHTML = `
                         <div class="bg-mu-card/70 border border-dashed border-amber-500/40 rounded-2xl p-8 text-center">
@@ -8753,6 +9542,22 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             document.getElementById('tactics-chapter-title').textContent = chapter.title;
             document.getElementById('tactics-chapter-subtitle').textContent = guide.subtitle || 'Tổng hợp kiến thức trọng tâm & đáp án chuẩn.';
 
+            const badgeLabel = document.getElementById('tactics-badge-label');
+            if (badgeLabel) {
+                badgeLabel.textContent = chapter.docOnly ? 'TÀI LIỆU BÀI GIẢNG // AIR NAVIGATION' : 'UNITED REVIEW // MATCHDAY PROGRAMME';
+            }
+            const quizBtn = document.getElementById('tactics-quiz-btn');
+            const mockBtn = document.getElementById('tactics-mock-btn');
+            if (quizBtn && mockBtn) {
+                if (chapter.docOnly) {
+                    quizBtn.classList.add('hidden');
+                    mockBtn.classList.remove('hidden');
+                } else {
+                    quizBtn.classList.remove('hidden');
+                    mockBtn.classList.add('hidden');
+                }
+            }
+
             hideAllViews();
             document.getElementById('view-tactics').classList.remove('hidden');
             switchTacticsTab('sheet');
@@ -8863,9 +9668,61 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                                 <i class="fa-solid ${block.icon || 'fa-bolt'} text-mu-red"></i>
                                 <span>${block.title}</span>
                             </h3>
-                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">PULL-QUOTE // ${String(bIdx + 1).padStart(2, '0')}</span>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">SECTION // ${String(bIdx + 1).padStart(2, '0')}</span>
                         </div>
                         <ul class="space-y-3">${itemsHtml}</ul>
+                    `;
+                    container.appendChild(card);
+                } else if (block.type === 'formulas') {
+                    const card = document.createElement('div');
+                    card.className = 'bg-[#0B0B0D] border border-[#262626] border-l-4 border-l-[#FBE122] p-5 sm:p-7 shadow-lg relative';
+                    const cardsHtml = (block.items || []).map(f => `
+                        <div class="bg-[#070709] border border-[#262626] rounded-xl p-4 space-y-2">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-300">${escapeHtml(f.name || '')}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-mu-red/15 border border-mu-red/50 text-mu-gold font-mono text-xs sm:text-sm font-bold">${formatClozeText(f.expr || '')}</span>
+                            </div>
+                            ${f.note ? `<p class="text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line">${formatClozeText(f.note)}</p>` : ''}
+                        </div>
+                    `).join('');
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-3 border-b border-[#262626] pb-3 mb-4">
+                            <h3 class="font-sport text-xl sm:text-2xl font-bold uppercase text-white flex items-center gap-2.5">
+                                <i class="fa-solid ${block.icon || 'fa-square-root-variable'} text-mu-gold"></i>
+                                <span>${block.title}</span>
+                            </h3>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-mu-gold">FORMULA // ${String(bIdx + 1).padStart(2, '0')}</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${cardsHtml}</div>
+                    `;
+                    container.appendChild(card);
+                } else if (block.type === 'table') {
+                    const card = document.createElement('div');
+                    card.className = 'bg-[#0B0B0D] border border-[#262626] border-l-4 border-l-sky-500 p-5 sm:p-7 shadow-lg relative';
+                    const headersHtml = (block.headers || []).map(h => `
+                        <th class="px-3 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-mu-gold border-b border-[#262626] whitespace-nowrap">${escapeHtml(h)}</th>
+                    `).join('');
+                    const rowsHtml = (block.rows || []).map((row, rIdx) => `
+                        <tr class="${rIdx % 2 === 0 ? 'bg-[#070709]' : 'bg-[#0E0E12]'} hover:bg-[#16161C] transition-colors">
+                            ${row.map((cell, cIdx) => `
+                                <td class="px-3 py-2.5 text-xs sm:text-sm ${cIdx === 0 ? 'font-bold text-white' : 'text-gray-200'} border-b border-[#262626]/60 align-top whitespace-pre-line">${formatClozeText(cell)}</td>
+                            `).join('')}
+                        </tr>
+                    `).join('');
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-3 border-b border-[#262626] pb-3 mb-4">
+                            <h3 class="font-sport text-xl sm:text-2xl font-bold uppercase text-white flex items-center gap-2.5">
+                                <i class="fa-solid ${block.icon || 'fa-table'} text-sky-400"></i>
+                                <span>${block.title}</span>
+                            </h3>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-400">DATA TABLE // ${String(bIdx + 1).padStart(2, '0')}</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-[#262626]">
+                            <table class="min-w-full border-collapse">
+                                <thead class="bg-[#121216]"><tr>${headersHtml}</tr></thead>
+                                <tbody>${rowsHtml}</tbody>
+                            </table>
+                        </div>
                     `;
                     container.appendChild(card);
                 }
