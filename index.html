@@ -591,6 +591,56 @@
             background-repeat: no-repeat;
             background-position: bottom left;
         }
+        @keyframes atcRadarSweep {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .atc-radar-backdrop {
+            position: relative;
+            overflow: hidden;
+        }
+        .atc-radar-grid-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(to right, rgba(218, 41, 28, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(218, 41, 28, 0.035) 1px, transparent 1px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.016) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.016) 1px, transparent 1px);
+            background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+        }
+        .atc-radar-rings {
+            position: absolute;
+            left: 50%;
+            top: 46%;
+            width: 1120px;
+            height: 1120px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.035;
+        }
+        .atc-radar-sweep {
+            position: absolute;
+            left: 50%;
+            top: 46%;
+            width: 1120px;
+            height: 1120px;
+            border-radius: 9999px;
+            background: conic-gradient(from 0deg, rgba(218, 41, 28, 0.55) 0deg, rgba(251, 225, 34, 0.16) 18deg, transparent 52deg, transparent 360deg);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            animation: atcRadarSweep 28s linear infinite;
+            will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .atc-radar-sweep { animation: none; opacity: 0.02; }
+        }
         .goal-btn-active {
             animation: goalImpactPunch 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             box-shadow: 0 0 28px rgba(218, 41, 28, 0.95), 0 0 12px rgba(0, 255, 135, 0.55) !important;
@@ -1013,8 +1063,22 @@
                 </div>
             </div>
 
-            <!-- Danh sách môn học (Card Grid) -->
-            <div id="home-courses-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <!-- Danh sách môn học (Card Grid) + Nền lưới tọa độ & vòng cung Radar ATC siêu mờ -->
+            <div class="atc-radar-backdrop">
+                <div class="atc-radar-grid-layer" aria-hidden="true"></div>
+                <svg class="atc-radar-rings" viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+                    <circle cx="500" cy="500" r="140" stroke="#DA291C" stroke-width="1.2" stroke-dasharray="6 6"/>
+                    <circle cx="500" cy="500" r="260" stroke="#FFFFFF" stroke-width="1"/>
+                    <circle cx="500" cy="500" r="380" stroke="#DA291C" stroke-width="1.2" stroke-dasharray="10 8"/>
+                    <circle cx="500" cy="500" r="490" stroke="#FBE122" stroke-width="1"/>
+                    <line x1="500" y1="10" x2="500" y2="990" stroke="#FFFFFF" stroke-width="1"/>
+                    <line x1="10" y1="500" x2="990" y2="500" stroke="#FFFFFF" stroke-width="1"/>
+                    <line x1="154" y1="154" x2="846" y2="846" stroke="#DA291C" stroke-width="0.9" stroke-dasharray="4 8"/>
+                    <line x1="846" y1="154" x2="154" y2="846" stroke="#DA291C" stroke-width="0.9" stroke-dasharray="4 8"/>
+                    <circle cx="500" cy="500" r="5" fill="#DA291C"/>
+                </svg>
+                <div class="atc-radar-sweep" aria-hidden="true"></div>
+                <div id="home-courses-section" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 sm:mb-9 pb-4 border-b border-mu-border/60">
                     <div>
                         <div class="flex items-center gap-2 text-mu-red font-bold text-sm uppercase tracking-widest mb-1.5">
@@ -1041,6 +1105,7 @@
                 <!-- Grid thẻ môn học (Render bởi JS) -->
                 <div id="courses-semester-filter" class="flex items-center flex-wrap gap-2.5 mb-7"></div>
                 <div id="courses-grid" class="space-y-10"></div>
+                </div>
             </div>
         </section>
 
