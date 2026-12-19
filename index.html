@@ -1170,8 +1170,8 @@
                 </div>
             </div>
 
-            <div class="mb-4 flex items-center justify-between">
-                <h2 class="font-sport text-2xl sm:text-3xl font-bold uppercase text-white flex items-center gap-2.5">
+            <div class="mb-4 flex items-center justify-between gap-3">
+                <h2 id="course-sections-heading" class="font-sport text-2xl sm:text-3xl font-bold uppercase text-white flex items-center gap-2.5">
                     <i class="fa-solid fa-list-check text-mu-red"></i>
                     Danh Sách Chương Ôn Tập
                 </h2>
@@ -9969,53 +9969,56 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             const listEl = document.getElementById('chapters-list');
             listEl.innerHTML = '';
+            const sectionHeadingEl = document.getElementById('course-sections-heading');
+            if (sectionHeadingEl) {
+                sectionHeadingEl.innerHTML = hasHybridEssay
+                    ? `<i class="fa-solid fa-pen-nib text-mu-gold"></i><span>Ngân Hàng Ôn Tập Tự Luận (${essayList.length} Câu)</span>`
+                    : `<i class="fa-solid fa-list-check text-mu-red"></i><span>Danh Sách Chương Ôn Tập</span>`;
+            }
             const chapterDrafts = getChapterDraftsMap();
             const practiceChapters = (course.chapters || []).filter(ch => !ch.mockOnly && !ch.docOnly);
 
             if (practiceChapters.length === 0) {
                 if (isMockOnlyCourse) {
-                    const essayList = Array.isArray(course.essayQuestions) ? course.essayQuestions : [];
-                    listEl.innerHTML = `
-                        <div class="bg-mu-card/80 border border-dashed border-mu-gold/45 rounded-2xl p-6 sm:p-8 text-center space-y-3">
-                            <i class="fa-solid fa-stopwatch text-3xl text-mu-gold"></i>
-                            <p class="text-base sm:text-lg text-white font-bold uppercase tracking-wide">${hasHybridEssay ? `Phần 1: Trắc nghiệm Thi thử (${stats.totalQuestions} câu hỏi)` : `Ngân hàng Thi thử (${stats.totalQuestions} câu hỏi)`}</p>
-                            <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto">${hasHybridEssay
-                                ? `Toàn bộ <strong class="text-mu-gold">${stats.totalQuestions} câu trắc nghiệm</strong> được nạp vào chế độ Thi thử. Bên dưới là mục <strong class="text-white">Phần 2: Tự luận (${essayList.length} câu ôn tập)</strong> tách riêng kèm lưu ý Dạng 3 ôn tập trên lớp.`
-                                : (hasDocChapters
+                    if (!hasHybridEssay) {
+                        listEl.innerHTML = `
+                            <div class="bg-mu-card/80 border border-dashed border-mu-gold/45 rounded-2xl p-6 sm:p-8 text-center space-y-3">
+                                <i class="fa-solid fa-stopwatch text-3xl text-mu-gold"></i>
+                                <p class="text-base sm:text-lg text-white font-bold uppercase tracking-wide">Ngân hàng Thi thử (${stats.totalQuestions} câu hỏi)</p>
+                                <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto">${hasDocChapters
                                     ? `Toàn bộ <strong class="text-mu-gold">${stats.totalQuestions} câu hỏi</strong> đã được nạp vào chế độ Thi thử. Bên dưới là <strong class="text-white">${docChapters.length} chương tài liệu bài giảng</strong> để bạn ôn lý thuyết, công thức và bảng thông số.`
-                                    : `Môn học chưa có chương trắc nghiệm lẻ. Toàn bộ <strong class="text-mu-gold">${stats.totalQuestions} câu hỏi</strong> đã được nạp vào ngân hàng đề thi thử để bạn luyện đề ngẫu nhiên.`)}</p>
-                            <button type="button" onclick="startCourseMockTest()" class="mu-tactile-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-mu-red hover:bg-mu-redDark border border-mu-gold/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-mu-glow transition-all">
-                                <i class="fa-solid fa-play"></i>
-                                <span>Bắt đầu Thi thử</span>
-                            </button>
-                        </div>
-                    `;
+                                    : `Môn học chưa có chương trắc nghiệm lẻ. Toàn bộ <strong class="text-mu-gold">${stats.totalQuestions} câu hỏi</strong> đã được nạp vào ngân hàng đề thi thử để bạn luyện đề ngẫu nhiên.`}</p>
+                                <button type="button" onclick="startCourseMockTest()" class="mu-tactile-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-mu-red hover:bg-mu-redDark border border-mu-gold/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-mu-glow transition-all">
+                                    <i class="fa-solid fa-play"></i>
+                                    <span>Bắt đầu Thi thử</span>
+                                </button>
+                            </div>
+                        `;
+                    }
                     if (hasHybridEssay) {
                         const meta = course.essayMeta || {};
+                        const d1Count = essayList.filter(q => q.group === 'Dạng 1').length;
+                        const d2Count = essayList.filter(q => String(q.group || '').startsWith('Dạng 2')).length;
+                        const d3Count = essayList.filter(q => q.group === 'Dạng 3').length;
                         const essayWrap = document.createElement('div');
                         essayWrap.id = 'course-hybrid-essay-section';
-                        essayWrap.className = 'pt-4 space-y-4';
+                        essayWrap.className = 'space-y-4';
                         essayWrap.innerHTML = `
-                            <div class="bg-mu-card border border-mu-border border-l-4 border-l-mu-gold rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-mu-border/80 pb-4">
-                                    <div>
-                                        <div class="flex items-center flex-wrap gap-2 mb-1.5">
-                                            <span class="px-2.5 py-0.5 rounded bg-mu-gold text-black text-[11px] font-extrabold uppercase tracking-wider">PHẦN TỰ LUẬN</span>
-                                            ${meta.duration ? `<span class="px-2.5 py-0.5 rounded bg-mu-black border border-mu-border text-gray-200 text-xs font-semibold"><i class="fa-regular fa-clock text-mu-gold mr-1"></i>Dự kiến: ${escapeHtml(meta.duration)}</span>` : ''}
-                                            <span class="px-2.5 py-0.5 rounded bg-mu-black border border-mu-border text-amber-300 text-xs font-semibold"><i class="fa-solid fa-hourglass-half mr-1"></i>Chờ cập nhật đáp án</span>
-                                        </div>
-                                        <h3 class="font-sport text-2xl sm:text-3xl font-bold uppercase text-white flex items-center gap-2">
-                                            <i class="fa-solid fa-pen-nib text-mu-gold"></i>
-                                            <span>Câu Hỏi Ôn Tập Tự Luận (${essayList.length} câu)</span>
-                                        </h3>
+                            <div class="bg-mu-card border border-mu-border border-l-4 border-l-mu-gold rounded-2xl p-4 sm:p-6 shadow-lg space-y-4">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-mu-border/80 pb-3.5">
+                                    <div class="flex items-center flex-wrap gap-2">
+                                        <span class="px-2.5 py-0.5 rounded bg-mu-gold text-black text-[11px] font-extrabold uppercase tracking-wider">TỰ LUẬN ÔN TẬP</span>
+                                        ${meta.duration ? `<span class="px-2.5 py-0.5 rounded bg-mu-black border border-mu-border text-gray-200 text-xs font-semibold"><i class="fa-regular fa-clock text-mu-gold mr-1"></i>Dự kiến: ${escapeHtml(meta.duration)}</span>` : ''}
+                                        <span class="px-2.5 py-0.5 rounded bg-mu-black border border-mu-border text-amber-300 text-xs font-semibold"><i class="fa-solid fa-hourglass-half mr-1"></i>Chờ cập nhật đáp án</span>
                                     </div>
+                                    <span class="text-xs text-mu-muted font-medium">Trắc nghiệm (${stats.totalQuestions} câu) chọn ở nút <strong class="text-white">THI THỬ</strong> phía trên</span>
                                 </div>
 
                                 ${meta.inClassNote ? `
-                                    <div class="px-4 py-3 rounded-xl bg-amber-950/50 border border-amber-500/45 text-amber-200 text-xs sm:text-sm font-medium flex items-start gap-2.5">
+                                    <div class="px-3.5 py-2.5 rounded-xl bg-amber-950/50 border border-amber-500/45 text-amber-200 text-xs sm:text-sm font-medium flex items-start gap-2.5">
                                         <i class="fa-solid fa-chalkboard-user text-amber-400 mt-0.5 flex-shrink-0"></i>
                                         <div>
-                                            <span class="font-bold text-amber-300">Ghi chú ôn tập:</span> ${escapeHtml(meta.inClassNote)}
+                                            <span class="font-bold text-amber-300">Lưu ý:</span> ${escapeHtml(meta.inClassNote)}
                                             ${meta.answerNote ? `<span class="block text-gray-300 mt-0.5">${escapeHtml(meta.answerNote)}</span>` : ''}
                                         </div>
                                     </div>
@@ -10023,9 +10026,9 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
                                 <div id="hybrid-essay-filter-bar" class="flex items-center flex-wrap gap-2">
                                     <button type="button" data-essay-filter="all" onclick="renderCourseHybridEssayList('${course.id}', 'all')" class="px-3 py-1.5 rounded-lg bg-mu-red text-white text-xs font-bold uppercase tracking-wider transition-all">Tất cả (${essayList.length})</button>
-                                    <button type="button" data-essay-filter="Dạng 1" onclick="renderCourseHybridEssayList('${course.id}', 'Dạng 1')" class="px-3 py-1.5 rounded-lg bg-mu-black border border-mu-border text-gray-300 hover:text-white text-xs font-bold uppercase tracking-wider transition-all">Dạng 1 • Định nghĩa (15%)</button>
-                                    <button type="button" data-essay-filter="Dạng 2" onclick="renderCourseHybridEssayList('${course.id}', 'Dạng 2')" class="px-3 py-1.5 rounded-lg bg-mu-black border border-mu-border text-gray-300 hover:text-white text-xs font-bold uppercase tracking-wider transition-all">Dạng 2 • Lý thuyết (45%)</button>
-                                    <button type="button" data-essay-filter="Dạng 3" onclick="renderCourseHybridEssayList('${course.id}', 'Dạng 3')" class="px-3 py-1.5 rounded-lg bg-mu-black border border-amber-500/40 text-amber-300 hover:text-amber-200 text-xs font-bold uppercase tracking-wider transition-all">Dạng 3 • Ôn trên lớp (40%)</button>
+                                    <button type="button" data-essay-filter="Dạng 1" onclick="renderCourseHybridEssayList('${course.id}', 'Dạng 1')" class="px-3 py-1.5 rounded-lg bg-mu-black border border-mu-border text-gray-300 hover:text-white text-xs font-bold uppercase tracking-wider transition-all">Dạng 1 • Định nghĩa (${d1Count})</button>
+                                    <button type="button" data-essay-filter="Dạng 2" onclick="renderCourseHybridEssayList('${course.id}', 'Dạng 2')" class="px-3 py-1.5 rounded-lg bg-mu-black border border-mu-border text-gray-300 hover:text-white text-xs font-bold uppercase tracking-wider transition-all">Dạng 2 • Lý thuyết (${d2Count})</button>
+                                    <button type="button" data-essay-filter="Dạng 3" onclick="renderCourseHybridEssayList('${course.id}', 'Dạng 3')" class="px-3 py-1.5 rounded-lg bg-mu-black border border-amber-500/40 text-amber-300 hover:text-amber-200 text-xs font-bold uppercase tracking-wider transition-all">Dạng 3 • Ôn trên lớp (${d3Count})</button>
                                 </div>
 
                                 <div id="hybrid-essay-items-container" class="space-y-3"></div>
@@ -10133,10 +10136,14 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             if (filterBar) {
                 filterBar.querySelectorAll('button[data-essay-filter]').forEach(btn => {
-                    const active = btn.getAttribute('data-essay-filter') === filterKey;
+                    const key = btn.getAttribute('data-essay-filter');
+                    const active = key === filterKey;
+                    const isD3 = key === 'Dạng 3';
                     btn.className = active
                         ? 'px-3 py-1.5 rounded-lg bg-mu-red text-white text-xs font-bold uppercase tracking-wider transition-all shadow-mu-glow'
-                        : 'px-3 py-1.5 rounded-lg bg-mu-black border border-mu-border text-gray-300 hover:text-white text-xs font-bold uppercase tracking-wider transition-all';
+                        : (isD3
+                            ? 'px-3 py-1.5 rounded-lg bg-mu-black border border-amber-500/40 text-amber-300 hover:text-amber-200 text-xs font-bold uppercase tracking-wider transition-all'
+                            : 'px-3 py-1.5 rounded-lg bg-mu-black border border-mu-border text-gray-300 hover:text-white text-xs font-bold uppercase tracking-wider transition-all');
                 });
             }
 
