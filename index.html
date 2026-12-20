@@ -1719,8 +1719,11 @@
                         <div class="relative overflow-hidden rounded-xl px-4 py-3.5 border border-mu-red/45 border-l-4 border-l-mu-red bg-[#12081a]">
                             <img src="https://static.vecteezy.com/system/resources/previews/035/674/784/non_2x/zigzag-blue-background-epl-english-premier-league-thumbnail-video-print-web-background-free-vector.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-30 pointer-events-none select-none">
                             <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(115deg, rgba(16,6,24,0.90) 0%, rgba(28,10,36,0.74) 55%, rgba(16,6,24,0.92) 100%);"></div>
-                            <div class="relative z-10">
-                                <span class="text-xs font-extrabold uppercase tracking-widest text-mu-red block mb-2 whitespace-nowrap">PREMIER LEAGUE</span>
+                            <div class="relative z-10 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold uppercase tracking-widest text-mu-red whitespace-nowrap">PREMIER LEAGUE</span>
+                                    <div id="mu-epl-form" class="flex items-center gap-1" title="Phong độ 5 trận gần nhất"></div>
+                                </div>
                                 <div class="grid grid-cols-3 gap-2 text-center items-center">
                                     <div>
                                         <span class="text-[10px] uppercase text-gray-300/80 font-bold block whitespace-nowrap">Hạng</span>
@@ -1735,6 +1738,10 @@
                                         <span id="mu-epl-points" class="font-sport text-2xl sm:text-3xl font-bold text-mu-gold leading-tight whitespace-nowrap">-- đ</span>
                                     </div>
                                 </div>
+                                <div id="mu-epl-record-line" class="pt-1.5 border-t border-white/10 flex items-center justify-between text-[11px] text-gray-300 font-medium">
+                                    <span>Thành tích: --</span>
+                                    <span>HS: --</span>
+                                </div>
                             </div>
                         </div>
 
@@ -1742,10 +1749,13 @@
                         <div class="relative overflow-hidden rounded-xl px-4 py-3.5 border border-sky-500/40 border-l-4 border-l-sky-400 bg-[#060d22]">
                             <img src="https://wallpapers.com/images/hd/uefa-champions-league-star-football-logo-8dv90jbvwwhzp9c0.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none select-none">
                             <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(115deg, rgba(5,10,28,0.90) 0%, rgba(10,24,62,0.72) 55%, rgba(5,10,28,0.90) 100%);"></div>
-                            <div class="relative z-10">
-                                <span class="text-xs font-extrabold uppercase tracking-widest text-sky-300 flex items-center gap-1.5 mb-2 whitespace-nowrap">
-                                    <i class="fa-solid fa-star text-[10px] text-sky-400"></i> CHAMPIONS LEAGUE
-                                </span>
+                            <div class="relative z-10 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold uppercase tracking-widest text-sky-300 flex items-center gap-1.5 whitespace-nowrap">
+                                        <i class="fa-solid fa-star text-[10px] text-sky-400"></i> CHAMPIONS LEAGUE
+                                    </span>
+                                    <div id="mu-ucl-form" class="flex items-center gap-1" title="Phong độ 5 trận gần nhất"></div>
+                                </div>
                                 <div class="grid grid-cols-3 gap-2 text-center items-center">
                                     <div>
                                         <span class="text-[10px] uppercase text-sky-200/75 font-bold block whitespace-nowrap">Hạng</span>
@@ -1760,7 +1770,32 @@
                                         <span id="mu-ucl-points" class="font-sport text-2xl sm:text-3xl font-bold text-mu-gold leading-tight whitespace-nowrap">-- đ</span>
                                     </div>
                                 </div>
+                                <div id="mu-ucl-record-line" class="pt-1.5 border-t border-sky-400/15 flex items-center justify-between text-[11px] text-sky-100/80 font-medium">
+                                    <span>Thành tích: --</span>
+                                    <span>HS: --</span>
+                                </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Bảng xếp hạng chi tiết EPL / UCL -->
+                    <div id="mu-standings-board" class="bg-[#0E0F14] border border-mu-border/90 rounded-xl p-3 sm:p-4 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-mu-border/70">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <button type="button" id="standing-tab-epl" onclick="switchStandingsTab('epl')" class="px-3 py-1.5 rounded-lg bg-mu-red text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
+                                    BXH Ngoại hạng Anh
+                                </button>
+                                <button type="button" id="standing-tab-ucl" onclick="switchStandingsTab('ucl')" class="px-3 py-1.5 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
+                                    BXH Champions League
+                                </button>
+                            </div>
+                            <button type="button" id="standing-expand-btn" onclick="toggleFullStandingsTable()" class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-[11px] font-bold text-mu-gold uppercase tracking-wider transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-table-list text-[10px]"></i>
+                                <span>Xem đủ bảng</span>
+                            </button>
+                        </div>
+                        <div id="mu-standings-table-wrap" class="overflow-x-auto">
+                            <p class="text-xs text-mu-muted py-3 text-center">Đang đồng bộ bảng xếp hạng...</p>
                         </div>
                     </div>
                 </div>
@@ -1778,6 +1813,11 @@
                             <button type="button" id="match-tab-ucl" onclick="switchMatchWidgetTab('ucl')" class="px-3 py-1.5 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
                                 Lịch UCL
                             </button>
+                        </div>
+                        <div id="match-venue-filter-bar" class="hidden flex items-center gap-1.5 flex-wrap">
+                            <button type="button" data-venue-filter="all" onclick="setMatchFixtureFilter('all')" class="px-2.5 py-1 rounded-lg bg-mu-red text-white text-[11px] font-bold uppercase tracking-wider transition-all">Tất cả</button>
+                            <button type="button" data-venue-filter="home" onclick="setMatchFixtureFilter('home')" class="px-2.5 py-1 rounded-lg bg-mu-card border border-mu-border text-gray-300 text-[11px] font-bold uppercase tracking-wider transition-all">Sân nhà (H)</button>
+                            <button type="button" data-venue-filter="away" onclick="setMatchFixtureFilter('away')" class="px-2.5 py-1 rounded-lg bg-mu-card border border-mu-border text-gray-300 text-[11px] font-bold uppercase tracking-wider transition-all">Sân khách (A)</button>
                         </div>
                         <span id="mu-next-match-comp" class="text-xs text-gray-300 font-semibold whitespace-nowrap">Premier League / UCL</span>
                     </div>
@@ -1847,17 +1887,22 @@
                     </div>
 
                     <!-- Panel 2: Danh sách lịch EPL -->
-                    <div id="match-panel-epl" class="hidden relative overflow-hidden rounded-xl border border-mu-red/35 bg-[#12081a] p-3">
+                    <div id="match-panel-epl" class="hidden relative overflow-hidden rounded-xl border border-mu-red/35 bg-[#12081a] p-3 space-y-2.5">
                         <img src="https://static.vecteezy.com/system/resources/previews/035/674/784/non_2x/zigzag-blue-background-epl-english-premier-league-thumbnail-video-print-web-background-free-vector.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none select-none">
                         <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(16,6,24,0.80) 0%, rgba(16,6,24,0.90) 100%);"></div>
-                        <div id="match-panel-epl-items" class="relative z-10 space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
+                        <div id="match-panel-epl-items" class="relative z-10 space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
+                        <div class="relative z-10 flex justify-center">
+                            <button type="button" id="epl-fixtures-toggle-btn" onclick="toggleExpandEplFixtures()" class="px-3.5 py-1.5 rounded-lg bg-mu-black/90 hover:bg-mu-hover border border-mu-red/40 text-xs font-bold text-mu-gold uppercase tracking-wider transition-all">
+                                Xem thêm trận đấu
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Panel 3: Danh sách lịch UCL -->
                     <div id="match-panel-ucl" class="hidden relative overflow-hidden rounded-xl border border-sky-500/35 bg-[#050b1e] p-3">
                         <img src="https://wallpapers.com/images/hd/uefa-champions-league-star-football-logo-8dv90jbvwwhzp9c0.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none select-none">
                         <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(5,11,30,0.78) 0%, rgba(5,11,30,0.88) 100%);"></div>
-                        <div id="match-panel-ucl-items" class="relative z-10 space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
+                        <div id="match-panel-ucl-items" class="relative z-10 space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
                     </div>
                 </div>
             </div>
@@ -13720,6 +13765,49 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             }) || null;
         }
 
+        let muStandingsTab = 'epl';
+        let muStandingsExpanded = false;
+        let muCachedEplTable = [];
+        let muCachedUclTable = [];
+        let muMatchVenueFilter = 'all';
+        let muEplFixturesExpanded = false;
+        let muCachedUclEventsList = [];
+        const MU_EPL_FORM_CACHE_KEY = 'mu_epl_form_cache_v1';
+        const MU_UCL_FORM_CACHE_KEY = 'mu_ucl_form_cache_v1';
+
+        function renderFormBadges(containerId, outcomes) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            const list = Array.isArray(outcomes) ? outcomes.slice(0, 5) : [];
+            if (!list.length) {
+                el.innerHTML = '';
+                return;
+            }
+            const styleMap = {
+                W: { text: 'T', cls: 'bg-emerald-500/25 border-emerald-400/70 text-emerald-300', title: 'Thắng' },
+                D: { text: 'H', cls: 'bg-amber-500/20 border-amber-400/60 text-amber-300', title: 'Hòa' },
+                L: { text: 'B', cls: 'bg-rose-500/25 border-rose-400/70 text-rose-300', title: 'Bại' }
+            };
+            el.innerHTML = list.map(res => {
+                const cfg = styleMap[res] || styleMap.D;
+                return `<span title="${cfg.title}" class="w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-full border ${cfg.cls} text-[9px] font-extrabold flex items-center justify-center leading-none">${cfg.text}</span>`;
+            }).join('');
+        }
+
+        function renderStandingRecordLine(containerId, data) {
+            const el = document.getElementById(containerId);
+            if (!el || !data) return;
+            const w = data.wins ?? '--';
+            const d = data.draws ?? '--';
+            const l = data.losses ?? '--';
+            const gdNum = Number(data.goalDiff);
+            const gdText = Number.isFinite(gdNum) ? (gdNum > 0 ? `+${gdNum}` : String(gdNum)) : '--';
+            el.innerHTML = `
+                <span>Thành tích: <strong class="text-white">${w}T - ${d}H - ${l}B</strong></span>
+                <span>HS: <strong class="${gdNum >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${gdText}</strong></span>
+            `;
+        }
+
         function renderManUtdStandingUI(data) {
             const rankEl = document.getElementById('mu-epl-rank');
             const ptsEl = document.getElementById('mu-epl-points');
@@ -13729,6 +13817,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             rankEl.textContent = `#${data.rank}`;
             ptsEl.textContent = `${data.points} đ`;
             metaEl.textContent = `Vòng ${data.played}`;
+            renderStandingRecordLine('mu-epl-record-line', data);
 
             const miniEpl = document.getElementById('hero-mini-epl');
             if (miniEpl) miniEpl.textContent = `#${data.rank}`;
@@ -13741,6 +13830,10 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     : 'FL---';
                 atcBadgeEl.textContent = `MUN • ${flLabel}`;
             }
+            if (Array.isArray(data.tableEntries) && data.tableEntries.length) {
+                muCachedEplTable = data.tableEntries;
+                renderMatchdayStandingsTable();
+            }
         }
 
         function renderManUtdUclStandingUI(data) {
@@ -13752,9 +13845,154 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             rankEl.textContent = `#${data.rank}`;
             ptsEl.textContent = `${data.points} đ`;
             metaEl.textContent = `${data.played} trận`;
+            renderStandingRecordLine('mu-ucl-record-line', data);
 
             const miniUcl = document.getElementById('hero-mini-ucl');
             if (miniUcl) miniUcl.textContent = `#${data.rank}`;
+
+            if (Array.isArray(data.tableEntries) && data.tableEntries.length) {
+                muCachedUclTable = data.tableEntries;
+                renderMatchdayStandingsTable();
+            }
+        }
+
+        function switchStandingsTab(tab) {
+            muStandingsTab = tab === 'ucl' ? 'ucl' : 'epl';
+            ['epl', 'ucl'].forEach(t => {
+                const btn = document.getElementById(`standing-tab-${t}`);
+                if (!btn) return;
+                if (t === muStandingsTab) {
+                    btn.className = t === 'ucl'
+                        ? 'px-3 py-1.5 rounded-lg bg-sky-500 text-black text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap'
+                        : 'px-3 py-1.5 rounded-lg bg-mu-red text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap';
+                }
+            });
+            renderMatchdayStandingsTable();
+        }
+
+        function toggleFullStandingsTable() {
+            muStandingsExpanded = !muStandingsExpanded;
+            const btn = document.getElementById('standing-expand-btn');
+            if (btn) {
+                btn.innerHTML = muStandingsExpanded
+                    ? '<i class="fa-solid fa-compress text-[10px]"></i><span>Thu gọn BXH</span>'
+                    : '<i class="fa-solid fa-table-list text-[10px]"></i><span>Xem đủ bảng</span>';
+            }
+            renderMatchdayStandingsTable();
+        }
+
+        function parseStandingsTableRows(sortedEntries, getStatFn) {
+            return (sortedEntries || []).map((entry, idx) => {
+                const apiRank = getStatFn(entry, 'rank');
+                const rank = (apiRank && apiRank > 0) ? apiRank : (idx + 1);
+                const teamName = entry?.team?.shortDisplayName || entry?.team?.displayName || entry?.team?.name || `Đội #${rank}`;
+                const abbr = (entry?.team?.abbreviation || '').toUpperCase();
+                const fullName = (entry?.team?.displayName || entry?.team?.name || '').toLowerCase();
+                const isMu = String(entry?.team?.id) === '360' || fullName.includes('manchester united') || abbr === 'MUN';
+                const logo = getTeamLogoUrl(entry?.team?.displayName || teamName, entry?.team?.logos?.[0]?.href || entry?.team?.logo || '');
+                return {
+                    rank,
+                    name: teamName,
+                    logo,
+                    played: getStatFn(entry, 'gamesPlayed') ?? 0,
+                    wins: getStatFn(entry, 'wins') ?? 0,
+                    draws: getStatFn(entry, 'ties') ?? 0,
+                    losses: getStatFn(entry, 'losses') ?? 0,
+                    gd: getStatFn(entry, 'pointDifferential') ?? 0,
+                    points: getStatFn(entry, 'points') ?? 0,
+                    isMu
+                };
+            });
+        }
+
+        function renderMatchdayStandingsTable() {
+            const wrap = document.getElementById('mu-standings-table-wrap');
+            if (!wrap) return;
+            const isUcl = muStandingsTab === 'ucl';
+            const rows = isUcl ? muCachedUclTable : muCachedEplTable;
+            if (!Array.isArray(rows) || rows.length === 0) {
+                wrap.innerHTML = `<p class="text-xs text-mu-muted py-3 text-center">Chưa có dữ liệu bảng xếp hạng chi tiết (${isUcl ? 'Champions League' : 'Premier League'}).</p>`;
+                return;
+            }
+
+            let displayRows = rows;
+            if (!muStandingsExpanded && rows.length > 8) {
+                const muIdx = rows.findIndex(r => r.isMu);
+                const pickSet = new Set();
+                for (let i = 0; i < Math.min(4, rows.length); i++) pickSet.add(i);
+                if (muIdx !== -1) {
+                    for (let i = Math.max(0, muIdx - 1); i <= Math.min(rows.length - 1, muIdx + 2); i++) {
+                        pickSet.add(i);
+                    }
+                }
+                const orderedIdx = [...pickSet].sort((a, b) => a - b);
+                displayRows = [];
+                orderedIdx.forEach((idx, pos) => {
+                    if (pos > 0 && idx - orderedIdx[pos - 1] > 1) {
+                        displayRows.push({ isGap: true });
+                    }
+                    displayRows.push(rows[idx]);
+                });
+            }
+
+            const totalTeams = rows.length;
+            const bodyHtml = displayRows.map(row => {
+                if (row.isGap) {
+                    return `<tr><td colspan="6" class="py-1 text-center text-[10px] tracking-widest text-mu-muted border-b border-mu-border/40">•••</td></tr>`;
+                }
+                const gdFmt = row.gd > 0 ? `+${row.gd}` : String(row.gd);
+                let zoneCls = 'border-l-2 border-l-transparent';
+                if (!isUcl) {
+                    if (row.rank <= 4) zoneCls = 'border-l-2 border-l-sky-400';
+                    else if (row.rank === 5) zoneCls = 'border-l-2 border-l-amber-400';
+                    else if (totalTeams >= 18 && row.rank >= totalTeams - 2) zoneCls = 'border-l-2 border-l-rose-500';
+                } else {
+                    if (row.rank <= 8) zoneCls = 'border-l-2 border-l-emerald-400';
+                    else if (row.rank <= 24) zoneCls = 'border-l-2 border-l-sky-400';
+                }
+                const rowBg = row.isMu ? 'bg-mu-red/20 border-l-2 border-l-mu-red font-bold' : `hover:bg-white/[0.03] ${zoneCls}`;
+                return `
+                    <tr class="${rowBg} border-b border-mu-border/40 text-xs transition-colors">
+                        <td class="py-2 pl-2 pr-1.5 font-sport text-sm ${row.isMu ? 'text-mu-gold' : 'text-gray-300'} whitespace-nowrap">${row.rank}</td>
+                        <td class="py-2 pr-2 min-w-0">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <img src="${row.logo}" alt="${escapeHtml(row.name)}" onerror="this.style.display='none'" class="w-4 h-4 sm:w-5 sm:h-5 object-contain flex-shrink-0">
+                                <span class="truncate max-w-[125px] sm:max-w-none ${row.isMu ? 'text-white font-bold' : 'text-gray-200 font-medium'}">${escapeHtml(row.name)}</span>
+                            </div>
+                        </td>
+                        <td class="py-2 px-1.5 text-center text-gray-300 whitespace-nowrap">${row.played}</td>
+                        <td class="py-2 px-1.5 text-center text-gray-400 hidden sm:table-cell whitespace-nowrap">${row.wins}-${row.draws}-${row.losses}</td>
+                        <td class="py-2 px-1.5 text-center ${row.gd >= 0 ? 'text-emerald-300' : 'text-rose-300'} whitespace-nowrap">${gdFmt}</td>
+                        <td class="py-2 pl-1.5 pr-2 text-right font-sport text-sm font-bold ${row.isMu ? 'text-mu-gold' : 'text-white'} whitespace-nowrap">${row.points}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const legendText = !isUcl
+                ? '<span class="text-sky-400">■ Top 4 C1</span> <span class="text-amber-400 ml-2">■ C2</span> <span class="text-rose-400 ml-2">■ Xuống hạng</span>'
+                : '<span class="text-emerald-400">■ Top 8 Vòng 1/8</span> <span class="text-sky-400 ml-2">■ Hạng 9–24 Play-off</span>';
+
+            wrap.innerHTML = `
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-[10px] uppercase tracking-wider text-mu-muted border-b border-mu-border">
+                            <th class="py-1.5 pl-2 pr-1.5 w-7">#</th>
+                            <th class="py-1.5 pr-2">CLB</th>
+                            <th class="py-1.5 px-1.5 text-center w-9">Tr</th>
+                            <th class="py-1.5 px-1.5 text-center hidden sm:table-cell w-16">T-H-B</th>
+                            <th class="py-1.5 px-1.5 text-center w-10">HS</th>
+                            <th class="py-1.5 pl-1.5 pr-2 text-right w-10">Đ</th>
+                        </tr>
+                    </thead>
+                    <tbody>${bodyHtml}</tbody>
+                </table>
+                <div class="pt-2 flex items-center justify-between flex-wrap gap-2 text-[10px] text-mu-muted">
+                    <div>${legendText}</div>
+                    <span>${muStandingsExpanded ? `Hiển thị ${rows.length} đội` : `Thu gọn (Top 4 & quanh MU)`}</span>
+                </div>
+            `;
         }
 
         function switchMatchWidgetTab(tab) {
@@ -13765,10 +14003,10 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 if (btn) {
                     if (t === tab) {
                         btn.className = t === 'ucl'
-                            ? 'px-2.5 py-1 rounded-lg bg-sky-500 text-black text-[11px] font-bold uppercase tracking-wider transition-all'
-                            : 'px-2.5 py-1 rounded-lg bg-mu-red text-white text-[11px] font-bold uppercase tracking-wider transition-all';
+                            ? 'px-3 py-1.5 rounded-lg bg-sky-500 text-black text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap'
+                            : 'px-3 py-1.5 rounded-lg bg-mu-red text-white text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap';
                     } else {
-                        btn.className = 'px-2.5 py-1 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-[11px] font-bold uppercase tracking-wider transition-all';
+                        btn.className = 'px-3 py-1.5 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap';
                     }
                 }
                 if (panel) {
@@ -13776,6 +14014,35 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     else panel.classList.add('hidden');
                 }
             });
+            const filterBar = document.getElementById('match-venue-filter-bar');
+            const compLabel = document.getElementById('mu-next-match-comp');
+            const showVenueFilter = tab === 'epl' || tab === 'ucl';
+            if (filterBar) filterBar.classList.toggle('hidden', !showVenueFilter);
+            if (compLabel) compLabel.classList.toggle('hidden', showVenueFilter);
+        }
+
+        function setMatchFixtureFilter(venue) {
+            muMatchVenueFilter = venue;
+            const bar = document.getElementById('match-venue-filter-bar');
+            if (bar) {
+                bar.querySelectorAll('button[data-venue-filter]').forEach(btn => {
+                    const active = btn.getAttribute('data-venue-filter') === venue;
+                    btn.className = active
+                        ? 'px-2.5 py-1 rounded-lg bg-mu-red text-white text-[11px] font-bold uppercase tracking-wider transition-all'
+                        : 'px-2.5 py-1 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-[11px] font-bold uppercase tracking-wider transition-all';
+                });
+            }
+            renderEplFixturesList();
+            renderUclFixturesList(muCachedUclEventsList);
+        }
+
+        function toggleExpandEplFixtures() {
+            muEplFixturesExpanded = !muEplFixturesExpanded;
+            const btn = document.getElementById('epl-fixtures-toggle-btn');
+            if (btn) {
+                btn.textContent = muEplFixturesExpanded ? 'Thu gọn danh sách' : 'Xem thêm trận đấu';
+            }
+            renderEplFixturesList();
         }
 
         function formatVnDateTimeShort(dateIso) {
@@ -13788,60 +14055,77 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             return `${hh}:${min} • ${dd}/${mm}`;
         }
 
-        function renderEplFixturesList() {
-            const box = document.getElementById('match-panel-epl-items');
+        function isBigMatchOpponent(name) {
+            const lower = String(name || '').toLowerCase();
+            return ['arsenal', 'manchester city', 'liverpool', 'chelsea', 'tottenham', 'real madrid', 'barcelona', 'bayern', 'paris', 'inter', 'juventus', 'ac milan'].some(k => lower.includes(k));
+        }
+
+        function renderFixtureCardsList(box, items, isUcl, emptyText) {
             if (!box) return;
-            const now = Date.now();
-            const upcoming = MU_EPL_FIXTURES_2026_27
-                .filter(f => new Date(f.dateIso).getTime() + 2 * 3600 * 1000 > now)
-                .slice(0, 6);
-            if (!upcoming.length) {
-                box.innerHTML = `<p class="text-xs text-mu-muted py-2">Không có trận Premier League sắp tới.</p>`;
+            const filtered = items.filter(item => {
+                if (muMatchVenueFilter === 'home') return !!item.isHome;
+                if (muMatchVenueFilter === 'away') return !item.isHome;
+                return true;
+            });
+            if (!filtered.length) {
+                box.innerHTML = `<p class="text-xs text-mu-muted py-3 text-center">${escapeHtml(emptyText)}</p>`;
                 return;
             }
-            box.innerHTML = upcoming.map(f => {
-                const oppLogo = getTeamLogoUrl(f.opponent, '');
-                const venueTag = f.isHome ? '<span class="text-emerald-400 font-bold">(H)</span>' : '<span class="text-mu-gold font-bold">(A)</span>';
+            box.innerHTML = filtered.map(item => {
+                const oppLogo = getTeamLogoUrl(item.opponent, item.opponentLogo || '');
+                const venueTag = item.isHome
+                    ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-[10px]">H</span>'
+                    : `<span class="px-1.5 py-0.5 rounded ${isUcl ? 'bg-sky-500/15 border-sky-400/40 text-sky-300' : 'bg-mu-gold/15 border-mu-gold/40 text-mu-gold'} font-bold text-[10px]">A</span>`;
+                const isBig = isBigMatchOpponent(item.opponent);
+                const cardTone = isUcl
+                    ? (isBig ? 'bg-[#081538]/95 border-mu-gold/60' : 'bg-[#07112b]/85 border-sky-400/45')
+                    : (isBig ? 'bg-[#1c0924]/95 border-mu-gold/60' : 'bg-[#140920]/85 border-mu-red/35');
+                const tagText = isUcl ? 'C1' : `V${item.round}`;
+                const tagCls = isUcl
+                    ? 'bg-sky-400 text-black font-extrabold'
+                    : 'bg-mu-red/25 border border-mu-red/50 text-mu-red font-bold';
+                const liveBadge = item.state === 'in'
+                    ? `<span class="px-1.5 py-0.5 rounded bg-mu-red text-white text-[9px] font-extrabold uppercase animate-pulse">LIVE ${escapeHtml(item.scoreText || '')}</span>`
+                    : '';
                 return `
-                    <div class="flex items-center justify-between gap-2 bg-[#140920]/85 border border-mu-red/35 rounded-lg px-3 py-2 text-xs backdrop-blur-sm">
+                    <div class="flex items-center justify-between gap-2 ${cardTone} border rounded-lg px-3 py-2 text-xs backdrop-blur-sm">
                         <div class="flex items-center gap-2 min-w-0">
-                            <span class="px-1.5 py-0.5 rounded bg-mu-red/25 border border-mu-red/50 text-mu-red font-bold text-[10px] flex-shrink-0">V${f.round}</span>
-                            <img src="${oppLogo}" alt="${escapeHtml(f.opponent)}" onerror="this.style.display='none'" class="w-5 h-5 object-contain flex-shrink-0">
-                            <span class="font-semibold text-white truncate">${escapeHtml(f.opponent)} ${venueTag}</span>
+                            <span class="px-1.5 py-0.5 rounded ${tagCls} text-[10px] flex-shrink-0">${tagText}</span>
+                            ${venueTag}
+                            <img src="${oppLogo}" alt="${escapeHtml(item.opponent)}" onerror="this.style.display='none'" class="w-5 h-5 object-contain flex-shrink-0">
+                            <span class="font-semibold text-white truncate">${escapeHtml(item.opponent)}</span>
+                            ${isBig ? '<span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-mu-gold/20 border border-mu-gold/60 text-mu-gold text-[9px] font-extrabold uppercase flex-shrink-0">BIG</span>' : ''}
+                            ${liveBadge}
                         </div>
-                        <span class="text-[11px] text-gray-200 font-medium whitespace-nowrap flex-shrink-0">${formatVnDateTimeShort(f.dateIso)}</span>
+                        <span class="text-[11px] text-gray-200 font-medium whitespace-nowrap flex-shrink-0">${formatVnDateTimeShort(item.dateIso)}</span>
                     </div>
                 `;
             }).join('');
         }
 
+        function renderEplFixturesList() {
+            const box = document.getElementById('match-panel-epl-items');
+            if (!box) return;
+            const now = Date.now();
+            const upcomingAll = MU_EPL_FIXTURES_2026_27
+                .filter(f => new Date(f.dateIso).getTime() + 2 * 3600 * 1000 > now);
+            const sliceLimit = muEplFixturesExpanded ? 20 : 6;
+            const toggleBtn = document.getElementById('epl-fixtures-toggle-btn');
+            if (toggleBtn) {
+                toggleBtn.classList.toggle('hidden', upcomingAll.length <= 6);
+            }
+            renderFixtureCardsList(box, upcomingAll.slice(0, sliceLimit), false, 'Không có trận Premier League phù hợp bộ lọc.');
+        }
+
         function renderUclFixturesList(events) {
+            if (Array.isArray(events)) muCachedUclEventsList = events;
             const box = document.getElementById('match-panel-ucl-items');
             if (!box) return;
             const now = Date.now();
-            const upcoming = (Array.isArray(events) ? events : [])
+            const upcoming = (Array.isArray(muCachedUclEventsList) ? muCachedUclEventsList : [])
                 .filter(ev => ev.state !== 'post' && new Date(ev.dateIso).getTime() + 2 * 3600 * 1000 > now)
                 .sort((a, b) => new Date(a.dateIso).getTime() - new Date(b.dateIso).getTime());
-
-            if (!upcoming.length) {
-                box.innerHTML = `<p class="text-xs text-sky-200/80 py-2">Chưa có lịch trận UEFA Champions League sắp tới.</p>`;
-                return;
-            }
-
-            box.innerHTML = upcoming.map(ev => {
-                const oppLogo = getTeamLogoUrl(ev.opponent, ev.opponentLogo);
-                const venueTag = ev.isHome ? '<span class="text-emerald-400 font-bold">(H)</span>' : '<span class="text-sky-300 font-bold">(A)</span>';
-                return `
-                    <div class="flex items-center justify-between gap-2 bg-[#07112b]/85 border border-sky-400/50 rounded-lg px-3 py-2 text-xs backdrop-blur-sm">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="px-1.5 py-0.5 rounded bg-sky-400 text-black font-extrabold text-[10px] flex-shrink-0">SẮP ĐÁ</span>
-                            <img src="${oppLogo}" alt="${escapeHtml(ev.opponent)}" onerror="this.style.display='none'" class="w-5 h-5 object-contain flex-shrink-0">
-                            <span class="font-semibold text-white truncate">${escapeHtml(ev.opponent)} ${venueTag}</span>
-                        </div>
-                        <span class="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-sky-200 font-bold text-[11px] whitespace-nowrap">${formatVnDateTimeShort(ev.dateIso)}</span>
-                    </div>
-                `;
-            }).join('');
+            renderFixtureCardsList(box, upcoming, true, 'Chưa có lịch trận UEFA Champions League phù hợp bộ lọc.');
         }
 
         let muCachedEplLastMatch = null;
@@ -13993,10 +14277,15 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const badgeEl = document.getElementById('mu-next-match-badge');
             if (badgeEl) {
                 const isUcl = String(matchData.competition || '').toLowerCase().includes('champions');
-                badgeEl.className = isUcl
-                    ? 'px-2.5 py-0.5 rounded bg-sky-500 text-black text-[10px] font-bold uppercase tracking-wider shadow-sm'
-                    : 'px-2.5 py-0.5 rounded bg-mu-red text-white text-[10px] font-bold uppercase tracking-wider shadow-sm';
-                badgeEl.textContent = isUcl ? 'NEXT MATCH • UCL' : 'NEXT MATCH • EPL';
+                if (matchData.isLive) {
+                    badgeEl.className = 'px-2.5 py-0.5 rounded bg-emerald-500 text-black text-[10px] font-extrabold uppercase tracking-wider shadow-sm animate-pulse whitespace-nowrap';
+                    badgeEl.textContent = matchData.scoreText ? `LIVE • ${matchData.scoreText}` : 'LIVE • ĐANG ĐÁ';
+                } else {
+                    badgeEl.className = isUcl
+                        ? 'px-2.5 py-0.5 rounded bg-sky-500 text-black text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap'
+                        : 'px-2.5 py-0.5 rounded bg-mu-red text-white text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap';
+                    badgeEl.textContent = isUcl ? 'NEXT MATCH • UCL' : 'NEXT MATCH • EPL';
+                }
             }
 
             if (matchData.dateIso) {
@@ -14040,6 +14329,10 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         async function fetchManUtdNextMatch() {
             renderEplFixturesList();
+            try {
+                const cachedForm = JSON.parse(localStorage.getItem(MU_EPL_FORM_CACHE_KEY) || 'null');
+                if (Array.isArray(cachedForm) && cachedForm.length) renderFormBadges('mu-epl-form', cachedForm);
+            } catch (e) {}
             const officialFixture = getUpcomingManUtdFixtureFromOfficialList();
             if (officialFixture) {
                 muCachedEplNextMatch = officialFixture;
@@ -14068,13 +14361,21 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 );
                 const oppTeam = competitors.find(c => c !== muTeam);
                 if (!oppTeam) return null;
+                const state = comp?.status?.type?.state || 'pre';
+                const homeT = competitors.find(c => c.homeAway === 'home');
+                const awayT = competitors.find(c => c.homeAway === 'away');
+                const hS = homeT?.score?.displayValue ?? homeT?.score?.value ?? '';
+                const aS = awayT?.score?.displayValue ?? awayT?.score?.value ?? '';
+                const scoreText = (hS !== '' && aS !== '') ? `${hS} - ${aS}` : '';
 
                 return {
                     opponent: oppTeam.team?.displayName || oppTeam.team?.shortDisplayName || oppTeam.team?.name || 'Đối thủ',
                     opponentLogo: oppTeam.team?.logo || oppTeam.team?.logos?.[0]?.href || '',
                     isHome: muTeam?.homeAway === 'home',
                     dateIso: ev.date || comp?.date || '',
-                    competition: ev.league?.name || comp?.league?.name || 'Premier League'
+                    competition: ev.league?.name || comp?.league?.name || 'Premier League',
+                    isLive: state === 'in',
+                    scoreText
                 };
             };
 
@@ -14119,9 +14420,22 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     if (!res.ok) continue;
                     const json = await res.json();
                     if (Array.isArray(json?.events)) {
-                        const completed = json.events
+                        const completedList = json.events
                             .filter(ev => ev?.competitions?.[0]?.status?.type?.state === 'post')
-                            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
+                            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+                        const formList = completedList.slice(0, 5).map(ev => {
+                            const cs = ev?.competitions?.[0]?.competitors || [];
+                            const mT = cs.find(c => String(c?.team?.id) === '360' || (c?.team?.displayName || '').toLowerCase().includes('manchester united'));
+                            const oT = cs.find(c => c !== mT);
+                            const mS = Number(mT?.score?.value ?? mT?.score?.displayValue ?? 0);
+                            const oS = Number(oT?.score?.value ?? oT?.score?.displayValue ?? 0);
+                            return mS > oS ? 'W' : (mS === oS ? 'D' : 'L');
+                        });
+                        if (formList.length) {
+                            renderFormBadges('mu-epl-form', formList);
+                            try { localStorage.setItem(MU_EPL_FORM_CACHE_KEY, JSON.stringify(formList)); } catch (e) {}
+                        }
+                        const completed = completedList[0];
                         if (completed) {
                             const comp0 = completed.competitions?.[0];
                             const competitors = comp0?.competitors || [];
@@ -14169,6 +14483,10 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         }
 
         async function fetchManUtdUclSchedule() {
+            try {
+                const cachedUclForm = JSON.parse(localStorage.getItem(MU_UCL_FORM_CACHE_KEY) || 'null');
+                if (Array.isArray(cachedUclForm) && cachedUclForm.length) renderFormBadges('mu-ucl-form', cachedUclForm);
+            } catch (e) {}
             try {
                 const rawCache = localStorage.getItem(MU_UCL_SCHED_CACHE_KEY);
                 if (rawCache) {
@@ -14246,9 +14564,15 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             if (mergedEvents.length > 0) {
                 renderUclFixturesList(mergedEvents);
-                const latestUclPost = mergedEvents
+                const uclCompleted = mergedEvents
                     .filter(ev => ev.state === 'post' && ev.scoreText)
-                    .sort((a, b) => new Date(b.dateIso).getTime() - new Date(a.dateIso).getTime())[0];
+                    .sort((a, b) => new Date(b.dateIso).getTime() - new Date(a.dateIso).getTime());
+                if (uclCompleted.length) {
+                    const uclForm = uclCompleted.slice(0, 5).map(ev => ev.outcome);
+                    renderFormBadges('mu-ucl-form', uclForm);
+                    try { localStorage.setItem(MU_UCL_FORM_CACHE_KEY, JSON.stringify(uclForm)); } catch (e) {}
+                }
+                const latestUclPost = uclCompleted[0];
                 if (latestUclPost) {
                     muCachedUclLastMatch = latestUclPost;
                     updateLatestCompletedMatch();
@@ -14304,6 +14628,11 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     if (muIndex !== -1) {
                         const muEntry = rawEntries[muIndex];
                         const apiRank = getStat(muEntry, 'rank');
+                        const sortedUcl = [...rawEntries].sort((a, b) => {
+                            const rA = getStat(a, 'rank');
+                            const rB = getStat(b, 'rank');
+                            return (rA && rB && rA !== rB) ? rA - rB : ((getStat(b, 'points') || 0) - (getStat(a, 'points') || 0));
+                        });
                         const uclData = {
                             rank: (apiRank && apiRank > 0) ? apiRank : (muIndex + 1),
                             points: getStat(muEntry, 'points') ?? 0,
@@ -14311,7 +14640,8 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                             wins: getStat(muEntry, 'wins') ?? 0,
                             draws: getStat(muEntry, 'ties') ?? 0,
                             losses: getStat(muEntry, 'losses') ?? 0,
-                            goalDiff: getStat(muEntry, 'pointDifferential') ?? 0
+                            goalDiff: getStat(muEntry, 'pointDifferential') ?? 0,
+                            tableEntries: parseStandingsTableRows(sortedUcl, getStat)
                         };
                         renderManUtdUclStandingUI(uclData);
                         try {
@@ -14425,6 +14755,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                             draws: getStatFromEntry(muEntry, 'ties') ?? 0,
                             losses: getStatFromEntry(muEntry, 'losses') ?? 0,
                             goalDiff: getStatFromEntry(muEntry, 'pointDifferential') ?? 0,
+                            tableEntries: parseStandingsTableRows(sortedEntries, getStatFromEntry),
                             updatedAt: Date.now()
                         };
 
