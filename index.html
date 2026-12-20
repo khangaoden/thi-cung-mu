@@ -4448,7 +4448,7 @@
                 essayMeta: {
                     duration: '60 phút',
                     inClassNote: 'Dạng 3 (Dịch điện văn NOTAM — Câu 21, 22, 23): Ôn tập trên lớp.',
-                    answerNote: 'Đã trích xuất đáp án Chương 1–3 (đầy đủ: Câu 4, 5, 6, 7, 13; một phần: Câu 1, 2, 3). Các phần thuộc Chương 4–6 giữ nguyên chờ tài liệu bổ sung.'
+                    answerNote: 'Đã trích xuất đáp án Chương 1–4 (đầy đủ: Câu 3, 4, 5, 6, 7, 8, 13; một phần: Câu 1, 2, 14). Phần thuộc Chương 5–6 (AIP, AIC, AIRAC, PIB, sân bay) chờ tài liệu bổ sung.'
                 },
                 essayQuestions: [
                     {
@@ -4505,20 +4505,24 @@
                         number: 3,
                         group: 'Dạng 1',
                         groupTitle: 'Dạng 1: Trả lời định nghĩa (1 câu chiếm 15% điểm) – bậc 1',
-                        answerStatus: 'partial',
-                        answerSource: 'Chương 1 & 3 (trang 16, 56)',
+                        answerStatus: 'complete',
+                        answerScope: 'Ch.1, 3, 4',
+                        answerSource: 'Chương 1 & 3 (trang 16, 56) và Chương 4 (mục 4.5.2 & 4.5.3, trang 37, 39)',
                         question: 'Hãy trình bày khái niệm Sản phẩm tin tức hàng không. Khi nào thì ban hành NOTAM nhắc lại (TRIGGER NOTAM), NOTAM NIL AIRAC?',
                         sampleAnswer: [
-                            '【Đã trích xuất từ PDF Chương 1–3 (trang 16, 56)】',
-                            '• Sản phẩm tin tức hàng không là dữ liệu hàng không và tin tức hàng không được cung cấp dưới dạng bộ dữ liệu số hoặc dưới dạng bản giấy hoặc bản điện tử được tiêu chuẩn hóa, bao gồm:',
+                            '1. Sản phẩm tin tức hàng không (Chương 1 & 3):',
+                            '• Là dữ liệu hàng không và tin tức hàng không được cung cấp dưới dạng bộ dữ liệu số hoặc dưới dạng bản giấy hoặc bản điện tử được tiêu chuẩn hóa, bao gồm:',
                             '  a) AIP (các tập tu chỉnh AIP và các tập bổ sung AIP);',
                             '  b) AIC;',
                             '  c) Sơ đồ hàng không;',
                             '  d) NOTAM;',
                             '  đ) Bộ dữ liệu số.',
                             '',
-                            '【Chưa có trong PDF Chương 1–3 — chờ bài giảng Chương 4–5】',
-                            '• Khi nào ban hành NOTAM nhắc lại (TRIGGER NOTAM) và NOTAM NIL AIRAC.'
+                            '2. Khi nào ban hành NOTAM nhắc lại (TRIGGER NOTAM) (4.5.2):',
+                            '• Khi cơ sở AIS phát hành tập tu chỉnh AIP hoặc tập bổ sung AIP theo chu kỳ AIRAC, phải phát hành một NOTAM nhắc lại nêu tóm tắt nội dung, ngày có hiệu lực và số tập tu chỉnh AIP hoặc số tập bổ sung AIP theo chu kỳ AIRAC đó.',
+                            '',
+                            '3. Khi nào ban hành NOTAM NIL AIRAC (4.5.3):',
+                            '• Khi không có ấn phẩm phát hành theo chu kỳ AIRAC thì một NOTAM sẽ được phát hành để thông báo về việc không có tin tức được phổ biến dưới dạng ấn phẩm. NOTAM này được gọi là “NOTAM NIL AIRAC”.'
                         ].join('\n')
                     },
                     {
@@ -4611,7 +4615,23 @@
                             '  h) Các cơ quan, doanh nghiệp, tổ chức khác có liên quan.'
                         ].join('\n')
                     },
-                    { id: 'ais-e8', number: 8, group: 'Dạng 2.1', groupTitle: 'Dạng 2.1: Trình bày lý thuyết thuần túy (2,0 điểm) – bậc 2,3', question: 'Hãy trình bày Thời hạn và cách thức cung cấp tin tức phù hợp phát hành NOTAM.' },
+                    {
+                        id: 'ais-e8',
+                        number: 8,
+                        group: 'Dạng 2.1',
+                        groupTitle: 'Dạng 2.1: Trình bày lý thuyết thuần túy (2,0 điểm) – bậc 2,3',
+                        answerStatus: 'complete',
+                        answerScope: 'Ch.4',
+                        answerSource: 'Chương 4 (mục 4.4.4, trang 32)',
+                        question: 'Hãy trình bày Thời hạn và cách thức cung cấp tin tức phù hợp phát hành NOTAM.',
+                        sampleAnswer: [
+                            'Cơ quan, đơn vị có tin tức phù hợp phát hành NOTAM dự thảo NOTAM theo mẫu của các hệ thống AIS tự động, NOTAM bán tự động và gửi tới cơ sở AIS phù hợp kèm theo văn bản liên quan đến nội dung phát hành NOTAM theo thời hạn và cách thức sau:',
+                            '1. Ít nhất là 10 ngày trước ngày bắt đầu có hiệu lực đối với tin tức liên quan đến hoạt động của các khu vực cấm bay, nguy hiểm hoặc hạn chế bay và của hoạt động yêu cầu hạn chế tạm thời vùng trời ngoài các hoạt động khẩn nguy.',
+                            '2. Ít nhất là 03 ngày trước ngày bắt đầu có hiệu lực đối với tin tức liên quan đến công việc sẽ được tiến hành tại khu bay.',
+                            '3. Ít nhất là 24 giờ trước giờ tin tức bắt đầu có hiệu lực trong những trường hợp cần giải quyết gấp.',
+                            '4. Tin tức được gửi ngay trong các trường hợp khẩn cấp.'
+                        ].join('\n')
+                    },
                     { id: 'ais-e9', number: 9, group: 'Dạng 2.1', groupTitle: 'Dạng 2.1: Trình bày lý thuyết thuần túy (2,0 điểm) – bậc 2,3', question: 'Hãy trình bày quy định về AIP Việt Nam; Tập tu chỉnh AIP Việt Nam; Tập bổ sung AIP Việt Nam; AIP điện tử (eAIP).' },
                     { id: 'ais-e10', number: 10, group: 'Dạng 2.1', groupTitle: 'Dạng 2.1: Trình bày lý thuyết thuần túy (2,0 điểm) – bậc 2,3', question: 'Hãy trình bày quy định về Kiểu loại AIC của Việt Nam.' },
                     { id: 'ais-e11', number: 11, group: 'Dạng 2.1', groupTitle: 'Dạng 2.1: Trình bày lý thuyết thuần túy (2,0 điểm) – bậc 2,3', question: 'Hãy trình bày quy định về Cung cấp dịch vụ thông báo tin tức hàng không sân bay.' },
@@ -4648,7 +4668,73 @@
                             '  • Thực hiện các phương thức hướng dẫn khai thác của đơn vị.'
                         ].join('\n')
                     },
-                    { id: 'ais-e14', number: 14, group: 'Dạng 2.2', groupTitle: 'Dạng 2.2: Nắm lý thuyết thông qua bài tập (2,5 điểm) – bậc 2,3', question: 'Phân biệt các trường hợp khởi tạo và phát hành NOTAM, các trường hợp không Yêu cầu khởi tạo và phát hành NOTAM, các trường hợp phát hành AIC Việt Nam.' },
+                    {
+                        id: 'ais-e14',
+                        number: 14,
+                        group: 'Dạng 2.2',
+                        groupTitle: 'Dạng 2.2: Nắm lý thuyết thông qua bài tập (2,5 điểm) – bậc 2,3',
+                        answerStatus: 'partial',
+                        answerScope: 'Ch.4 (NOTAM)',
+                        answerSource: 'Chương 4 (mục 4.4.1 & 4.4.2, trang 4–26) — phần AIC thuộc Chương 5',
+                        hasRoleDrill: true,
+                        question: 'Phân biệt các trường hợp khởi tạo và phát hành NOTAM, các trường hợp không Yêu cầu khởi tạo và phát hành NOTAM, các trường hợp phát hành AIC Việt Nam.',
+                        sampleAnswer: [
+                            '【A. 26 TRƯỜNG HỢP KHỞI TẠO VÀ PHÁT HÀNH NOTAM (Mục 4.4.1, trang 4–20)】',
+                            '1. Mở, đóng cảng hàng không, sân bay hoặc những thay đổi quan trọng trong việc khai thác cảng hàng không, sân bay hoặc đường cất hạ cánh.',
+                            '2. Thiết lập, hủy bỏ hoặc những thay đổi quan trọng về hoạt động của các dịch vụ AGA, AIS, ATS, CNS, khí tượng hàng không (MET), tìm kiếm, cứu nạn HKDD (SAR).',
+                            '3. Thiết lập, hủy bỏ hoặc những thay đổi quan trọng về khả năng khai thác của thiết bị điện tử và thiết bị phụ trợ dẫn đường vô tuyến hàng không bao gồm:',
+                            '   a) Gián đoạn hay phục hồi hoạt động trở lại, thay đổi tần số, thay đổi thời gian hoạt động, thay đổi tên gọi, hướng đối với thiết bị phụ trợ chỉ hướng;',
+                            '   b) Thay đổi vị trí, tăng hoặc giảm công suất từ 50% trở lên;',
+                            '   c) Thay đổi về việc thông báo lịch phát sóng, nội dung, tính không đều đặn hay thiếu tin cậy của phụ trợ điện tử dẫn đường và dịch vụ thông tin liên lạc không - địa.',
+                            '4. Thiết lập, hủy bỏ hoặc có những thay đổi quan trọng về thiết bị phụ trợ bằng mắt.',
+                            '5. Việc gián đoạn hoặc phục hồi hoạt động trở lại của các bộ phận chính hệ thống chiếu sáng tại sân bay.',
+                            '6. Thiết lập, hủy bỏ hoặc có những thay đổi quan trọng trong các phương thức sử dụng cho dịch vụ bảo đảm hoạt động bay.',
+                            '7. Phát hiện, sửa chữa các hư hỏng hoặc hạn chế khai thác trên khu vực hoạt động tại sân bay.',
+                            '8. Thay đổi hoặc hạn chế về khả năng cung cấp nhiên liệu, dầu nhờn và ôxy.',
+                            '9. Thay đổi quan trọng về khả năng cung cấp phương tiện và dịch vụ SAR.',
+                            '10. Thiết lập, hủy bỏ hoặc phục hồi hoạt động của các đèn hiệu chỉ chướng ngại vật ảnh hưởng đến hoạt động bay.',
+                            '11. Thay đổi các quy định yêu cầu phải hành động tức thời như khu vực cấm bay sử dụng cho dịch vụ SAR.',
+                            '12. Xuất hiện các nguy hiểm chưa được công bố ảnh hưởng đến hoạt động bay bao gồm chướng ngại vật, tập trận, và hoạt động quân sự, can nhiễu tần số vô tuyến, phóng tên lửa, bay trình diễn, bay thể thao, bắn pháo hoa, thả đèn lồng, mảnh vỡ tên lửa và nhảy dù quy mô lớn ở ngoài những khu vực công bố; kế hoạch phát xạ la-de, trình chiếu la-de và các đèn tìm kiếm nếu tầm nhìn ban đêm của người lái có khả năng bị suy giảm.',
+                            '13. Xây dựng, di chuyển hoặc thay đổi các chướng ngại vật ảnh hưởng đến hoạt động bay trong khu vực cất cánh, lấy độ cao, tiếp cận hụt, tiếp cận và dải bảo hiểm đường cất hạ cánh.',
+                            '14. Thiết lập, chấm dứt hiệu lực hoặc thay đổi tình trạng hoạt động của các khu vực cấm bay, nguy hiểm hoặc hạn chế bay.',
+                            '15. Thiết lập, chấm dứt hiệu lực các khu vực hoặc đường bay hoặc phần đường bay có khả năng xảy ra bay chặn hoặc yêu cầu canh nghe trên tần số khẩn nguy VHF 121,5 MHz.',
+                            '16. Chỉ định, hủy bỏ hoặc thay đổi địa danh do ICAO quy định.',
+                            '17. Những thay đổi quan trọng về cấp độ công tác cứu hộ và cứu hỏa được cung cấp tại sân bay.',
+                            '18. Sự xuất hiện, di chuyển hoặc có những thay đổi quan trọng về các điều kiện nguy hiểm do tuyết, băng, tuyết tan, chất phóng xạ, hóa chất độc hại hoặc nước trên khu vực hoạt động tại sân bay.',
+                            '19. Xuất hiện dịch bệnh cần phải thông báo để tiêm chủng hoặc có những biện pháp cách ly để kiểm dịch.',
+                            '20. Quan trắc hoặc dự báo về hiện tượng thời tiết trong không gian, ngày và thời gian xảy ra, các mực bay và phần vùng trời có thể bị ảnh hưởng.',
+                            '21. Thay đổi quan trọng về hoạt động của núi lửa, vị trí, ngày, giờ núi lửa hoạt động, phạm vi hoạt động (ngang và cao) của mây tro bụi bao gồm cả hướng di chuyển, các mực bay và đường bay hoặc phần của đường bay có thể bị ảnh hưởng.',
+                            '22. Thông báo về việc thải vào bầu khí quyển chất phóng xạ hoặc hóa chất sau sự cố hạt nhân hay hóa học, vị trí, ngày giờ xảy ra sự cố, mực bay, đường bay hoặc các phần đường bay có thể bị ảnh hưởng và hướng di chuyển.',
+                            '23. Thực hiện các hoạt động cứu trợ nhân đạo có các phương thức và giới hạn ảnh hưởng đến hoạt động bay.',
+                            '24. Thực hiện các biện pháp ứng phó không lưu ngắn hạn trong trường hợp ngừng hoạt động hoặc ngừng hoạt động một phần của ATS và các dịch vụ hỗ trợ có liên quan.',
+                            '25. Hệ thống dự phòng không sẵn sàng để sử dụng, ảnh hưởng trực tiếp đến hoạt động khai thác.',
+                            '26. Khu vực có xung đột ảnh hưởng đến hoạt động bay bao gồm: tin tức cụ thể liên quan đến tính chất, mức độ đe dọa của xung đột và hậu quả của nó đối với HKDD.',
+                            '',
+                            '【B. 19 TRƯỜNG HỢP KHÔNG YÊU CẦU KHỞI TẠO VÀ PHÁT HÀNH NOTAM (Mục 4.4.2, trang 21–26)】',
+                            '1. Công việc bảo dưỡng thường xuyên trên sân đỗ và đường lăn mà không ảnh hưởng đến việc di chuyển an toàn của tàu bay.',
+                            '2. Công việc sơn kẻ dấu hiệu trên đường cất hạ cánh khi các hoạt động bay có thể được thực hiện một cách an toàn trên các đường cất hạ cánh khác hoặc các thiết bị được sử dụng để sơn kẻ có thể được di chuyển khi cần thiết.',
+                            '3. Chướng ngại vật tạm thời trong khu vực lân cận của sân bay, sân bay trực thăng không ảnh hưởng tới việc khai thác tàu bay một cách an toàn.',
+                            '4. Thiết bị chiếu sáng sân bay, sân bay trực thăng bị hư hỏng một phần mà không ảnh hưởng trực tiếp tới việc khai thác tàu bay.',
+                            '5. Thông tin liên lạc không - địa tạm thời bị hư hỏng một phần khi vẫn có các tần số phù hợp khác hoạt động và đáp ứng yêu cầu.',
+                            '6. Thiếu dịch vụ đánh tín hiệu sân đỗ và kiểm soát việc di chuyển trên mặt đất.',
+                            '7. Ký hiệu chỉ dẫn vị trí, điểm đến hoặc những ký hiệu chỉ dẫn khác trên khu vực hoạt động của sân bay mất khả năng cung cấp mà không ảnh hưởng trực tiếp tới việc khai thác tàu bay.',
+                            '8. Hoạt động nhảy dù theo quy tắc bay bằng mắt trong vùng trời không có kiểm soát, hoặc trong vùng trời có kiểm soát, tại những khu vực được công bố hoặc khu vực nguy hiểm hoặc khu vực cấm bay.',
+                            '9. Hoạt động huấn luyện do đơn vị mặt đất thực hiện mà không ảnh hưởng trực tiếp tới việc khai thác tàu bay.',
+                            '10. Hệ thống dự phòng không sẵn sàng để sử dụng, nếu các hệ thống này không ảnh hưởng trực tiếp đến hoạt động khai thác.',
+                            '11. Hạn chế đối với phương tiện hoặc dịch vụ của sân bay mà không ảnh hưởng đến khai thác.',
+                            '12. Quy định, hướng dẫn của các cơ quan liên quan của Việt Nam không ảnh hưởng đến hoạt động hàng không chung.',
+                            '13. Thông báo hoặc cảnh báo về hạn chế có thể xảy ra mà không ảnh hưởng đến hoạt động khai thác.',
+                            '14. Nhắc nhở chung về tin tức đã được công bố.',
+                            '15. Khả năng đáp ứng của thiết bị đối với các đơn vị mặt đất mà không bao gồm tin tức ảnh hưởng đến khai thác đối với người sử dụng thiết bị, vùng trời.',
+                            '16. Tin tức về chiếu la-de mà không ảnh hưởng đến khai thác, tin tức về bắn pháo hoa dưới độ cao bay tối thiểu.',
+                            '17. Đóng một phần khu vực hoạt động tại sân bay đối với công việc được tiến hành theo kế hoạch đã được phối hợp nội bộ với thời gian thực hiện ít hơn 01 giờ mà không ảnh hưởng trực tiếp tới việc khai thác tàu bay.',
+                            '18. Đóng, không đáp ứng hoặc thay đổi việc khai thác của sân bay, sân bay trực thăng ngoài giờ hoạt động của sân bay, sân bay trực thăng đó.',
+                            '19. Thông tin khác có tính chất tạm thời tương tự.',
+                            '',
+                            '【C. CÁC TRƯỜNG HỢP PHÁT HÀNH AIC VIỆT NAM — Chưa có trong PDF Chương 1–4】',
+                            '• Chờ tài liệu bài giảng Chương 5 để trích xuất đầy đủ các trường hợp phát hành AIC Việt Nam.'
+                        ].join('\n')
+                    },
                     { id: 'ais-e15', number: 15, group: 'Dạng 2.2', groupTitle: 'Dạng 2.2: Nắm lý thuyết thông qua bài tập (2,5 điểm) – bậc 2,3', question: 'Lựa chọn các trường hợp tin tức phát hành theo chu kỳ AIRAC. Vẽ sơ đồ các mốc thời gian theo chu kỳ AIRAC.' },
                     { id: 'ais-e21', number: 21, group: 'Dạng 3', groupTitle: 'Dạng 3: Dịch điện văn NOTAM (3 câu chiếm 40% điểm) – bậc 3,4', inClassOnly: true, question: 'Minh ngữ 1 điện văn NOTAM cơ bản (2,0 điểm) (sẽ cung cấp giải nghĩa code 2-3 và code 4-5 trong đề)' },
                     { id: 'ais-e22', number: 22, group: 'Dạng 3', groupTitle: 'Dạng 3: Dịch điện văn NOTAM (3 câu chiếm 40% điểm) – bậc 3,4', inClassOnly: true, question: 'Soạn dự thảo điện văn NOTAM với nội dung cho sẵn (1,0 điểm)' },
@@ -10196,7 +10282,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                                     <div class="flex items-center flex-wrap gap-2">
                                         <span class="px-2.5 py-0.5 rounded bg-mu-gold text-black text-[11px] font-extrabold uppercase tracking-wider">TỰ LUẬN ÔN TẬP</span>
                                         ${meta.duration ? `<span class="px-2.5 py-0.5 rounded bg-mu-black border border-mu-border text-gray-200 text-xs font-semibold"><i class="fa-regular fa-clock text-mu-gold mr-1"></i>Dự kiến: ${escapeHtml(meta.duration)}</span>` : ''}
-                                        <span class="px-2.5 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Đã trích xuất Ch.1–3: ${completeCount} đủ${partialCount ? `, ${partialCount} một phần` : ''}</span>
+                                        <span class="px-2.5 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Đã trích xuất Ch.1–4: ${completeCount} đủ${partialCount ? `, ${partialCount} một phần` : ''}</span>
                                     </div>
                                     <span class="text-xs text-mu-muted font-medium">Trắc nghiệm (${stats.totalQuestions} câu) chọn ở nút <strong class="text-white">THI THỬ</strong> phía trên</span>
                                 </div>
@@ -10323,32 +10409,116 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             });
         }
 
-        const AIS_ROLE_DRILL_TASKS = [
-            { id: 't1', role: 'nof', ref: '2.1.1 a (NOF)', text: 'Thu thập các tin tức cần phát hành NOTAM, các dự thảo NOTAM từ Phòng thông báo tin tức hàng không tại sân bay và các cơ quan, đơn vị liên quan; kiểm tra, xử lý và phát hành NOTAM đến phòng NOF của các quốc gia theo thoả thuận, các cơ sở TBTTHK trong nước, cơ sở điều hành bay và cho người khai thác tàu bay khi có yêu cầu.' },
-            { id: 't2', role: 'nof', ref: '2.1.1 c (NOF)', text: 'Nhận NOTAM nước ngoài; gửi NOTAM cho Phòng thông báo tin tức hàng không tại sân bay, cơ sở điều hành bay và gửi cho người khai thác tàu bay khi có yêu cầu.' },
-            { id: 't3', role: 'nof', ref: '2.1.1 d (NOF)', text: 'Soạn thảo và phát hành bản danh mục NOTAM còn hiệu lực.' },
-            { id: 't4', role: 'ais', ref: '2.2.1 a (AIS sân bay)', text: 'Soạn PIB cho tổ lái.' },
-            { id: 't5', role: 'ais', ref: '2.2.1 b (AIS sân bay)', text: 'Cung cấp và giải thích thông tin trực tiếp bằng lời cho tổ lái khi có yêu cầu.' },
-            { id: 't6', role: 'ais', ref: '2.2.1 c (AIS sân bay)', text: 'Thể hiện nội dung NOTAM về cảnh báo dẫn đường lên bản đồ để tổ lái và người khai thác dễ dàng nắm bắt tin tức.' },
-            { id: 't7', role: 'ais', ref: '2.2.1 d (AIS sân bay)', text: 'Thu thập, phân loại tin tức ảnh hưởng an toàn bay trong phạm vi trách nhiệm của sân bay: phù hợp NOTAM thì soạn dự thảo NOTAM chuyển cho phòng NOTAM quốc tế; không phù hợp NOTAM thì chuyển cho Phòng AIP và đồ bản hàng không.' },
-            { id: 't8', role: 'ais', ref: '2.2.1 e (AIS sân bay)', text: 'Thu thập NOTAM nhận từ Phòng NOTAM quốc tế.' },
-            { id: 't9', role: 'ais', ref: '2.2.1 g (AIS sân bay)', text: 'Đảm nhiệm dịch vụ thông báo tin tức sau chuyến bay bao gồm thu thập và xử lý tin tức ảnh hưởng đến hoạt động bay từ tổ lái.' },
-            { id: 't10', role: 'ais', ref: '2.2.1 h (AIS sân bay)', text: 'Thực hiện công tác báo cáo theo quy định.' },
-            { id: 't11', role: 'both', ref: 'Chung: 2.1.1 b & 2.2.1 đ', text: 'Tiếp nhận tin tức về hoạt động quân sự có khả năng gây nguy hiểm cho hoạt động hàng không dân dụng từ cơ quan, đơn vị của Bộ Quốc phòng và báo cáo cấp có thẩm quyền.' },
-            { id: 't12', role: 'both', ref: 'Chung: 2.1.1 e & 2.2.1 i', text: 'Lưu trữ và đảm bảo cập nhật cơ sở dữ liệu NOTAM; lưu trữ tài liệu thông báo tin tức hàng không theo quy định.' },
-            { id: 't13', role: 'both', ref: 'Chung: 2.1.1 f & 2.2.1 k', text: 'Đảm bảo / Thực hiện chế độ trực tại vị trí làm việc theo đúng quy định.' },
-            { id: 't14', role: 'both', ref: 'Chung: 2.1.1 g & 2.2.1 l', text: 'Thực hiện các phương thức hướng dẫn khai thác của đơn vị.' }
-        ];
+        const AIS_DRILLS_CONFIG = {
+            'ais-e13': {
+                buttonLabel: 'Luyện bảng phân biệt ngẫu nhiên',
+                title: 'Bảng Nhiệm Vụ Ngẫu Nhiên — Phân biệt NOF vs AIS Sân Bay',
+                subtitle: 'Chọn xem từng nhiệm vụ thuộc về Nhân viên NOF, Nhân viên AIS sân bay hay Cả hai vị trí.',
+                unitLabel: 'nhiệm vụ',
+                presets: [
+                    { count: 8, label: 'Đề 8 câu' },
+                    { count: 14, label: 'Cả 14 câu' }
+                ],
+                defaultCount: 8,
+                options: [
+                    { key: 'nof', shortLabel: 'NOF', fullLabel: 'Nhân viên NOF' },
+                    { key: 'ais', shortLabel: 'AIS sân bay', fullLabel: 'Nhân viên AIS sân bay' },
+                    { key: 'both', shortLabel: 'Cả hai', fullLabel: 'Cả 2 vị trí' }
+                ],
+                hintText: 'Đáp án gồm NOF (chỉ NOF), AIS sân bay (chỉ SB), hoặc Cả hai',
+                items: [
+                    { id: 't1', role: 'nof', ref: '2.1.1 a (NOF)', text: 'Thu thập các tin tức cần phát hành NOTAM, các dự thảo NOTAM từ Phòng thông báo tin tức hàng không tại sân bay và các cơ quan, đơn vị liên quan; kiểm tra, xử lý và phát hành NOTAM đến phòng NOF của các quốc gia theo thoả thuận, các cơ sở TBTTHK trong nước, cơ sở điều hành bay và cho người khai thác tàu bay khi có yêu cầu.' },
+                    { id: 't2', role: 'nof', ref: '2.1.1 c (NOF)', text: 'Nhận NOTAM nước ngoài; gửi NOTAM cho Phòng thông báo tin tức hàng không tại sân bay, cơ sở điều hành bay và gửi cho người khai thác tàu bay khi có yêu cầu.' },
+                    { id: 't3', role: 'nof', ref: '2.1.1 d (NOF)', text: 'Soạn thảo và phát hành bản danh mục NOTAM còn hiệu lực.' },
+                    { id: 't4', role: 'ais', ref: '2.2.1 a (AIS sân bay)', text: 'Soạn PIB cho tổ lái.' },
+                    { id: 't5', role: 'ais', ref: '2.2.1 b (AIS sân bay)', text: 'Cung cấp và giải thích thông tin trực tiếp bằng lời cho tổ lái khi có yêu cầu.' },
+                    { id: 't6', role: 'ais', ref: '2.2.1 c (AIS sân bay)', text: 'Thể hiện nội dung NOTAM về cảnh báo dẫn đường lên bản đồ để tổ lái và người khai thác dễ dàng nắm bắt tin tức.' },
+                    { id: 't7', role: 'ais', ref: '2.2.1 d (AIS sân bay)', text: 'Thu thập, phân loại tin tức ảnh hưởng an toàn bay trong phạm vi trách nhiệm của sân bay: phù hợp NOTAM thì soạn dự thảo NOTAM chuyển cho phòng NOTAM quốc tế; không phù hợp NOTAM thì chuyển cho Phòng AIP và đồ bản hàng không.' },
+                    { id: 't8', role: 'ais', ref: '2.2.1 e (AIS sân bay)', text: 'Thu thập NOTAM nhận từ Phòng NOTAM quốc tế.' },
+                    { id: 't9', role: 'ais', ref: '2.2.1 g (AIS sân bay)', text: 'Đảm nhiệm dịch vụ thông báo tin tức sau chuyến bay bao gồm thu thập và xử lý tin tức ảnh hưởng đến hoạt động bay từ tổ lái.' },
+                    { id: 't10', role: 'ais', ref: '2.2.1 h (AIS sân bay)', text: 'Thực hiện công tác báo cáo theo quy định.' },
+                    { id: 't11', role: 'both', ref: 'Chung: 2.1.1 b & 2.2.1 đ', text: 'Tiếp nhận tin tức về hoạt động quân sự có khả năng gây nguy hiểm cho hoạt động hàng không dân dụng từ cơ quan, đơn vị của Bộ Quốc phòng và báo cáo cấp có thẩm quyền.' },
+                    { id: 't12', role: 'both', ref: 'Chung: 2.1.1 e & 2.2.1 i', text: 'Lưu trữ và đảm bảo cập nhật cơ sở dữ liệu NOTAM; lưu trữ tài liệu thông báo tin tức hàng không theo quy định.' },
+                    { id: 't13', role: 'both', ref: 'Chung: 2.1.1 f & 2.2.1 k', text: 'Đảm bảo / Thực hiện chế độ trực tại vị trí làm việc theo đúng quy định.' },
+                    { id: 't14', role: 'both', ref: 'Chung: 2.1.1 g & 2.2.1 l', text: 'Thực hiện các phương thức hướng dẫn khai thác của đơn vị.' }
+                ]
+            },
+            'ais-e14': {
+                buttonLabel: 'Luyện bảng phân loại NOTAM ngẫu nhiên',
+                title: 'Bảng Tình Huống Ngẫu Nhiên — Phát hành / Không phát hành NOTAM',
+                subtitle: 'Hiện gồm 45 tình huống Chương 4 (26 Phát hành NOTAM & 19 Không phát hành NOTAM). Nhóm Phát hành AIC sẽ được bổ sung khi có slide Chương 5.',
+                unitLabel: 'tình huống',
+                presets: [
+                    { count: 10, label: 'Đề 10 câu' },
+                    { count: 20, label: 'Đề 20 câu' },
+                    { count: 45, label: 'Cả 45 câu' }
+                ],
+                defaultCount: 10,
+                options: [
+                    { key: 'emit', shortLabel: 'Phát hành NOTAM', fullLabel: 'Phát hành NOTAM' },
+                    { key: 'skip', shortLabel: 'Không phát hành', fullLabel: 'Không yêu cầu phát hành NOTAM' }
+                ],
+                hintText: 'Chọn Phát hành NOTAM (4.4.1) hoặc Không phát hành NOTAM (4.4.2)',
+                items: [
+                    { id: 'n1', role: 'emit', ref: '4.4.1 mục 1 (Phát hành NOTAM)', text: 'Mở, đóng cảng hàng không, sân bay hoặc những thay đổi quan trọng trong việc khai thác cảng hàng không, sân bay hoặc đường cất hạ cánh.' },
+                    { id: 'n2', role: 'emit', ref: '4.4.1 mục 2 (Phát hành NOTAM)', text: 'Thiết lập, hủy bỏ hoặc những thay đổi quan trọng về hoạt động của các dịch vụ AGA, AIS, ATS, CNS, khí tượng hàng không (MET), tìm kiếm, cứu nạn HKDD (SAR).' },
+                    { id: 'n3', role: 'emit', ref: '4.4.1 mục 3 (Phát hành NOTAM)', text: 'Thiết lập, hủy bỏ hoặc thay đổi quan trọng thiết bị điện tử/dẫn đường vô tuyến: gián đoạn/phục hồi, đổi tần số/giờ/tên gọi/hướng; đổi vị trí, tăng/giảm công suất từ 50% trở lên; đổi lịch phát sóng, thiếu tin cậy phụ trợ dẫn đường và liên lạc không - địa.' },
+                    { id: 'n4', role: 'emit', ref: '4.4.1 mục 4 (Phát hành NOTAM)', text: 'Thiết lập, hủy bỏ hoặc có những thay đổi quan trọng về thiết bị phụ trợ bằng mắt.' },
+                    { id: 'n5', role: 'emit', ref: '4.4.1 mục 5 (Phát hành NOTAM)', text: 'Việc gián đoạn hoặc phục hồi hoạt động trở lại của các bộ phận chính hệ thống chiếu sáng tại sân bay.' },
+                    { id: 'n6', role: 'emit', ref: '4.4.1 mục 6 (Phát hành NOTAM)', text: 'Thiết lập, hủy bỏ hoặc có những thay đổi quan trọng trong các phương thức sử dụng cho dịch vụ bảo đảm hoạt động bay.' },
+                    { id: 'n7', role: 'emit', ref: '4.4.1 mục 7 (Phát hành NOTAM)', text: 'Phát hiện, sửa chữa các hư hỏng hoặc hạn chế khai thác trên khu vực hoạt động tại sân bay.' },
+                    { id: 'n8', role: 'emit', ref: '4.4.1 mục 8 (Phát hành NOTAM)', text: 'Thay đổi hoặc hạn chế về khả năng cung cấp nhiên liệu, dầu nhờn và ôxy.' },
+                    { id: 'n9', role: 'emit', ref: '4.4.1 mục 9 (Phát hành NOTAM)', text: 'Thay đổi quan trọng về khả năng cung cấp phương tiện và dịch vụ SAR.' },
+                    { id: 'n10', role: 'emit', ref: '4.4.1 mục 10 (Phát hành NOTAM)', text: 'Thiết lập, hủy bỏ hoặc phục hồi hoạt động của các đèn hiệu chỉ chướng ngại vật ảnh hưởng đến hoạt động bay.' },
+                    { id: 'n11', role: 'emit', ref: '4.4.1 mục 11 (Phát hành NOTAM)', text: 'Thay đổi các quy định yêu cầu phải hành động tức thời như khu vực cấm bay sử dụng cho dịch vụ SAR.' },
+                    { id: 'n12', role: 'emit', ref: '4.4.1 mục 12 (Phát hành NOTAM)', text: 'Xuất hiện nguy hiểm chưa công bố ảnh hưởng hoạt động bay (chướng ngại vật, tập trận/quân sự, can nhiễu tần số, phóng tên lửa, bay trình diễn/thể thao, bắn pháo hoa, thả đèn lồng, mảnh vỡ tên lửa, nhảy dù quy mô lớn ngoài vùng công bố; phát xạ/chiếu la-de, đèn tìm kiếm làm suy giảm tầm nhìn ban đêm của người lái).' },
+                    { id: 'n13', role: 'emit', ref: '4.4.1 mục 13 (Phát hành NOTAM)', text: 'Xây dựng, di chuyển hoặc thay đổi các chướng ngại vật ảnh hưởng đến hoạt động bay trong khu vực cất cánh, lấy độ cao, tiếp cận hụt, tiếp cận và dải bảo hiểm đường cất hạ cánh.' },
+                    { id: 'n14', role: 'emit', ref: '4.4.1 mục 14 (Phát hành NOTAM)', text: 'Thiết lập, chấm dứt hiệu lực hoặc thay đổi tình trạng hoạt động của các khu vực cấm bay, nguy hiểm hoặc hạn chế bay.' },
+                    { id: 'n15', role: 'emit', ref: '4.4.1 mục 15 (Phát hành NOTAM)', text: 'Thiết lập, chấm dứt hiệu lực các khu vực hoặc đường bay hoặc phần đường bay có khả năng xảy ra bay chặn hoặc yêu cầu canh nghe trên tần số khẩn nguy VHF 121,5 MHz.' },
+                    { id: 'n16', role: 'emit', ref: '4.4.1 mục 16 (Phát hành NOTAM)', text: 'Chỉ định, hủy bỏ hoặc thay đổi địa danh do ICAO quy định.' },
+                    { id: 'n17', role: 'emit', ref: '4.4.1 mục 17 (Phát hành NOTAM)', text: 'Những thay đổi quan trọng về cấp độ công tác cứu hộ và cứu hỏa được cung cấp tại sân bay.' },
+                    { id: 'n18', role: 'emit', ref: '4.4.1 mục 18 (Phát hành NOTAM)', text: 'Sự xuất hiện, di chuyển hoặc có những thay đổi quan trọng về các điều kiện nguy hiểm do tuyết, băng, tuyết tan, chất phóng xạ, hóa chất độc hại hoặc nước trên khu vực hoạt động tại sân bay.' },
+                    { id: 'n19', role: 'emit', ref: '4.4.1 mục 19 (Phát hành NOTAM)', text: 'Xuất hiện dịch bệnh cần phải thông báo để tiêm chủng hoặc có những biện pháp cách ly để kiểm dịch.' },
+                    { id: 'n20', role: 'emit', ref: '4.4.1 mục 20 (Phát hành NOTAM)', text: 'Quan trắc hoặc dự báo về hiện tượng thời tiết trong không gian, ngày và thời gian xảy ra, các mực bay và phần vùng trời có thể bị ảnh hưởng.' },
+                    { id: 'n21', role: 'emit', ref: '4.4.1 mục 21 (Phát hành NOTAM)', text: 'Thay đổi quan trọng về hoạt động của núi lửa, vị trí, ngày, giờ núi lửa hoạt động, phạm vi hoạt động (ngang và cao) của mây tro bụi bao gồm cả hướng di chuyển, các mực bay và đường bay hoặc phần của đường bay có thể bị ảnh hưởng.' },
+                    { id: 'n22', role: 'emit', ref: '4.4.1 mục 22 (Phát hành NOTAM)', text: 'Thông báo về việc thải vào bầu khí quyển chất phóng xạ hoặc hóa chất sau sự cố hạt nhân hay hóa học, vị trí, ngày giờ xảy ra sự cố, mực bay, đường bay hoặc các phần đường bay có thể bị ảnh hưởng và hướng di chuyển.' },
+                    { id: 'n23', role: 'emit', ref: '4.4.1 mục 23 (Phát hành NOTAM)', text: 'Thực hiện các hoạt động cứu trợ nhân đạo có các phương thức và giới hạn ảnh hưởng đến hoạt động bay.' },
+                    { id: 'n24', role: 'emit', ref: '4.4.1 mục 24 (Phát hành NOTAM)', text: 'Thực hiện các biện pháp ứng phó không lưu ngắn hạn trong trường hợp ngừng hoạt động hoặc ngừng hoạt động một phần của ATS và các dịch vụ hỗ trợ có liên quan.' },
+                    { id: 'n25', role: 'emit', ref: '4.4.1 mục 25 (Phát hành NOTAM)', text: 'Hệ thống dự phòng không sẵn sàng để sử dụng, ảnh hưởng trực tiếp đến hoạt động khai thác.' },
+                    { id: 'n26', role: 'emit', ref: '4.4.1 mục 26 (Phát hành NOTAM)', text: 'Khu vực có xung đột ảnh hưởng đến hoạt động bay bao gồm: tin tức cụ thể liên quan đến tính chất, mức độ đe dọa của xung đột và hậu quả của nó đối với HKDD.' },
+                    { id: 's1', role: 'skip', ref: '4.4.2 mục 1 (Không phát hành NOTAM)', text: 'Công việc bảo dưỡng thường xuyên trên sân đỗ và đường lăn mà không ảnh hưởng đến việc di chuyển an toàn của tàu bay.' },
+                    { id: 's2', role: 'skip', ref: '4.4.2 mục 2 (Không phát hành NOTAM)', text: 'Công việc sơn kẻ dấu hiệu trên đường cất hạ cánh khi các hoạt động bay có thể được thực hiện một cách an toàn trên các đường cất hạ cánh khác hoặc các thiết bị được sử dụng để sơn kẻ có thể được di chuyển khi cần thiết.' },
+                    { id: 's3', role: 'skip', ref: '4.4.2 mục 3 (Không phát hành NOTAM)', text: 'Chướng ngại vật tạm thời trong khu vực lân cận của sân bay, sân bay trực thăng không ảnh hưởng tới việc khai thác tàu bay một cách an toàn.' },
+                    { id: 's4', role: 'skip', ref: '4.4.2 mục 4 (Không phát hành NOTAM)', text: 'Thiết bị chiếu sáng sân bay, sân bay trực thăng bị hư hỏng một phần mà không ảnh hưởng trực tiếp tới việc khai thác tàu bay.' },
+                    { id: 's5', role: 'skip', ref: '4.4.2 mục 5 (Không phát hành NOTAM)', text: 'Thông tin liên lạc không - địa tạm thời bị hư hỏng một phần khi vẫn có các tần số phù hợp khác hoạt động và đáp ứng yêu cầu.' },
+                    { id: 's6', role: 'skip', ref: '4.4.2 mục 6 (Không phát hành NOTAM)', text: 'Thiếu dịch vụ đánh tín hiệu sân đỗ và kiểm soát việc di chuyển trên mặt đất.' },
+                    { id: 's7', role: 'skip', ref: '4.4.2 mục 7 (Không phát hành NOTAM)', text: 'Ký hiệu chỉ dẫn vị trí, điểm đến hoặc những ký hiệu chỉ dẫn khác trên khu vực hoạt động của sân bay mất khả năng cung cấp mà không ảnh hưởng trực tiếp tới việc khai thác tàu bay.' },
+                    { id: 's8', role: 'skip', ref: '4.4.2 mục 8 (Không phát hành NOTAM)', text: 'Hoạt động nhảy dù theo quy tắc bay bằng mắt trong vùng trời không có kiểm soát, hoặc trong vùng trời có kiểm soát, tại những khu vực được công bố hoặc khu vực nguy hiểm hoặc khu vực cấm bay.' },
+                    { id: 's9', role: 'skip', ref: '4.4.2 mục 9 (Không phát hành NOTAM)', text: 'Hoạt động huấn luyện do đơn vị mặt đất thực hiện mà không ảnh hưởng trực tiếp tới việc khai thác tàu bay.' },
+                    { id: 's10', role: 'skip', ref: '4.4.2 mục 10 (Không phát hành NOTAM)', text: 'Hệ thống dự phòng không sẵn sàng để sử dụng, nếu các hệ thống này không ảnh hưởng trực tiếp đến hoạt động khai thác.' },
+                    { id: 's11', role: 'skip', ref: '4.4.2 mục 11 (Không phát hành NOTAM)', text: 'Hạn chế đối với phương tiện hoặc dịch vụ của sân bay mà không ảnh hưởng đến khai thác.' },
+                    { id: 's12', role: 'skip', ref: '4.4.2 mục 12 (Không phát hành NOTAM)', text: 'Quy định, hướng dẫn của các cơ quan liên quan của Việt Nam không ảnh hưởng đến hoạt động hàng không chung.' },
+                    { id: 's13', role: 'skip', ref: '4.4.2 mục 13 (Không phát hành NOTAM)', text: 'Thông báo hoặc cảnh báo về hạn chế có thể xảy ra mà không ảnh hưởng đến hoạt động khai thác.' },
+                    { id: 's14', role: 'skip', ref: '4.4.2 mục 14 (Không phát hành NOTAM)', text: 'Nhắc nhở chung về tin tức đã được công bố.' },
+                    { id: 's15', role: 'skip', ref: '4.4.2 mục 15 (Không phát hành NOTAM)', text: 'Khả năng đáp ứng của thiết bị đối với các đơn vị mặt đất mà không bao gồm tin tức ảnh hưởng đến khai thác đối với người sử dụng thiết bị, vùng trời.' },
+                    { id: 's16', role: 'skip', ref: '4.4.2 mục 16 (Không phát hành NOTAM)', text: 'Tin tức về chiếu la-de mà không ảnh hưởng đến khai thác, tin tức về bắn pháo hoa dưới độ cao bay tối thiểu.' },
+                    { id: 's17', role: 'skip', ref: '4.4.2 mục 17 (Không phát hành NOTAM)', text: 'Đóng một phần khu vực hoạt động tại sân bay đối với công việc được tiến hành theo kế hoạch đã được phối hợp nội bộ với thời gian thực hiện ít hơn 01 giờ mà không ảnh hưởng trực tiếp tới việc khai thác tàu bay.' },
+                    { id: 's18', role: 'skip', ref: '4.4.2 mục 18 (Không phát hành NOTAM)', text: 'Đóng, không đáp ứng hoặc thay đổi việc khai thác của sân bay, sân bay trực thăng ngoài giờ hoạt động của sân bay, sân bay trực thăng đó.' },
+                    { id: 's19', role: 'skip', ref: '4.4.2 mục 19 (Không phát hành NOTAM)', text: 'Thông tin khác có tính chất tạm thời tương tự.' }
+                ]
+            }
+        };
 
         function getHybridAnswerBadgeHtml(q) {
             const hasSample = !!(q.sampleAnswer && String(q.sampleAnswer).trim());
+            const scope = q.answerScope || 'Ch.1–3';
             if (!hasSample) {
-                return `<span class="text-[11px] font-semibold text-mu-muted italic"><i class="fa-regular fa-clock mr-1"></i>Chờ cập nhật đáp án (Ch.4–6)</span>`;
+                return `<span class="text-[11px] font-semibold text-mu-muted italic"><i class="fa-regular fa-clock mr-1"></i>Chờ cập nhật đáp án (Ch.5–6)</span>`;
             }
             if (q.answerStatus === 'partial') {
-                return `<span class="text-[11px] font-semibold text-sky-300"><i class="fa-solid fa-circle-half-stroke mr-1"></i>Có 1 phần (Ch.1–3)</span>`;
+                return `<span class="text-[11px] font-semibold text-sky-300"><i class="fa-solid fa-circle-half-stroke mr-1"></i>Có 1 phần (${escapeHtml(scope)})</span>`;
             }
-            return `<span class="text-[11px] font-semibold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Đã có đáp án (Ch.1–3)</span>`;
+            return `<span class="text-[11px] font-semibold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Đã có đáp án (${escapeHtml(scope)})</span>`;
         }
 
         function toggleHybridEssayAnswer(qId) {
@@ -10384,26 +10554,31 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         }
 
         function toggleAisRoleDrill(qId) {
+            const cfg = AIS_DRILLS_CONFIG[qId];
             const panel = document.getElementById(`ais-role-drill-panel-${qId}`);
-            if (!panel) return;
+            if (!cfg || !panel) return;
             const willOpen = panel.classList.contains('hidden');
             panel.classList.toggle('hidden', !willOpen);
-            if (willOpen && !window.__aisRoleDrillState?.items?.length) {
-                shuffleAisRoleDrill(qId, 8);
+            window.__aisDrillStates = window.__aisDrillStates || {};
+            if (willOpen && !window.__aisDrillStates[qId]?.items?.length) {
+                shuffleAisRoleDrill(qId, cfg.defaultCount);
             }
         }
 
-        function shuffleAisRoleDrill(qId, count = 8) {
-            const pool = [...AIS_ROLE_DRILL_TASKS];
+        function shuffleAisRoleDrill(qId, count) {
+            const cfg = AIS_DRILLS_CONFIG[qId];
+            if (!cfg) return;
+            const pickCount = count || cfg.defaultCount;
+            const pool = [...cfg.items];
             for (let i = pool.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [pool[i], pool[j]] = [pool[j], pool[i]];
             }
-            const picked = pool.slice(0, Math.min(count, pool.length));
-            window.__aisRoleDrillState = {
+            window.__aisDrillStates = window.__aisDrillStates || {};
+            window.__aisDrillStates[qId] = {
                 qId,
-                count,
-                items: picked,
+                count: pickCount,
+                items: pool.slice(0, Math.min(pickCount, pool.length)),
                 picks: {},
                 graded: false
             };
@@ -10411,27 +10586,28 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         }
 
         function selectAisRoleAnswer(qId, taskId, choice) {
-            const st = window.__aisRoleDrillState;
-            if (!st || st.qId !== qId) return;
+            const st = window.__aisDrillStates && window.__aisDrillStates[qId];
+            if (!st) return;
             st.picks[taskId] = choice;
             if (st.graded) st.graded = false;
             renderAisRoleDrillRows(qId);
         }
 
         function gradeAisRoleDrill(qId) {
-            const st = window.__aisRoleDrillState;
-            if (!st || st.qId !== qId) return;
+            const st = window.__aisDrillStates && window.__aisDrillStates[qId];
+            if (!st) return;
             st.graded = true;
             renderAisRoleDrillRows(qId);
         }
 
         function renderAisRoleDrillRows(qId) {
-            const st = window.__aisRoleDrillState;
+            const cfg = AIS_DRILLS_CONFIG[qId];
+            const st = window.__aisDrillStates && window.__aisDrillStates[qId];
             const rowsEl = document.getElementById(`ais-role-drill-rows-${qId}`);
             const scoreEl = document.getElementById(`ais-role-drill-score-${qId}`);
-            if (!st || !rowsEl) return;
+            if (!cfg || !st || !rowsEl) return;
 
-            const roleLabels = { nof: 'Nhân viên NOF', ais: 'Nhân viên AIS sân bay', both: 'Cả 2 vị trí' };
+            const labelMap = Object.fromEntries(cfg.options.map(o => [o.key, o.fullLabel]));
             let correctCount = 0;
 
             rowsEl.innerHTML = st.items.map((item, idx) => {
@@ -10453,20 +10629,18 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                             </div>
                             ${st.graded ? `
                                 <p class="text-[11px] font-semibold ${isCorrect ? 'text-emerald-400' : 'text-rose-300'} pl-6">
-                                    ${isCorrect ? '<i class="fa-solid fa-check mr-1"></i>Chính xác' : `<i class="fa-solid fa-xmark mr-1"></i>Đáp án đúng: <strong>${roleLabels[item.role]}</strong>`}
+                                    ${isCorrect ? '<i class="fa-solid fa-check mr-1"></i>Chính xác' : `<i class="fa-solid fa-xmark mr-1"></i>Đáp án đúng: <strong>${escapeHtml(labelMap[item.role] || item.role)}</strong>`}
                                     <span class="text-mu-muted font-normal"> • ${escapeHtml(item.ref)}</span>
                                 </p>
                             ` : ''}
                         </div>
                         <div class="flex items-center flex-wrap gap-1.5 flex-shrink-0">
-                            ${['nof', 'ais', 'both'].map(opt => {
-                                const isSel = picked === opt;
-                                const label = opt === 'nof' ? 'NOF' : (opt === 'ais' ? 'AIS sân bay' : 'Cả hai');
-                                let btnCls = 'bg-mu-card border-mu-border text-gray-300 hover:text-white hover:border-mu-gold/60';
-                                if (isSel) {
-                                    btnCls = 'bg-mu-red border-mu-gold text-white shadow-mu-glow';
-                                }
-                                return `<button type="button" onclick="selectAisRoleAnswer('${qId}', '${item.id}', '${opt}')" class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold uppercase tracking-wider transition-all ${btnCls}">${label}</button>`;
+                            ${cfg.options.map(opt => {
+                                const isSel = picked === opt.key;
+                                const btnCls = isSel
+                                    ? 'bg-mu-red border-mu-gold text-white shadow-mu-glow'
+                                    : 'bg-mu-card border-mu-border text-gray-300 hover:text-white hover:border-mu-gold/60';
+                                return `<button type="button" onclick="selectAisRoleAnswer('${qId}', '${item.id}', '${opt.key}')" class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold uppercase tracking-wider transition-all ${btnCls}">${escapeHtml(opt.shortLabel)}</button>`;
                             }).join('')}
                         </div>
                     </div>
@@ -10476,8 +10650,8 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (scoreEl) {
                 const answeredCount = Object.keys(st.picks).length;
                 scoreEl.innerHTML = st.graded
-                    ? `<span class="text-emerald-300 font-bold">Kết quả: ${correctCount}/${st.items.length} nhiệm vụ đúng</span>`
-                    : `<span class="text-mu-muted">Đã chọn: <strong class="text-white">${answeredCount}/${st.items.length}</strong> • Đáp án gồm NOF (chỉ NOF), AIS sân bay (chỉ SB), hoặc Cả hai</span>`;
+                    ? `<span class="text-emerald-300 font-bold">Kết quả: ${correctCount}/${st.items.length} ${escapeHtml(cfg.unitLabel)} đúng</span>`
+                    : `<span class="text-mu-muted">Đã chọn: <strong class="text-white">${answeredCount}/${st.items.length}</strong> • ${escapeHtml(cfg.hintText)}</span>`;
             }
         }
 
@@ -10513,6 +10687,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 lastGroupTitle = q.groupTitle || lastGroupTitle;
                 const isInClass = !!q.inClassOnly;
                 const hasSample = !!(q.sampleAnswer && String(q.sampleAnswer).trim());
+                const drillCfg = AIS_DRILLS_CONFIG[q.id];
                 return `
                     ${showGroupHeader ? `
                         <div class="pt-2 pb-1 flex items-center justify-between gap-2 flex-wrap border-b border-mu-border/60">
@@ -10530,7 +10705,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                             ${getHybridAnswerBadgeHtml(q)}
                         </div>
                         <p class="text-sm sm:text-base text-gray-100 leading-relaxed whitespace-pre-line">${escapeHtml(q.question)}</p>
-                        ${(hasSample || q.hasRoleDrill) ? `
+                        ${(hasSample || drillCfg) ? `
                             <div class="flex items-center flex-wrap gap-2 pt-0.5">
                                 ${hasSample ? `
                                     <button type="button" id="hybrid-ans-btn-${q.id}" onclick="toggleHybridEssayAnswer('${q.id}')" class="px-3 py-1.5 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-200 text-xs font-bold uppercase tracking-wider transition-all inline-flex items-center gap-1.5">
@@ -10538,27 +10713,28 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                                         <span>${expandedAll ? 'Ẩn đáp án' : 'Xem đáp án'}</span>
                                     </button>
                                 ` : ''}
-                                ${q.hasRoleDrill ? `
+                                ${drillCfg ? `
                                     <button type="button" onclick="toggleAisRoleDrill('${q.id}')" class="px-3 py-1.5 rounded-lg bg-mu-red/90 hover:bg-mu-red border border-mu-gold/60 text-white text-xs font-bold uppercase tracking-wider transition-all inline-flex items-center gap-1.5">
                                         <i class="fa-solid fa-table-list text-mu-gold"></i>
-                                        <span>Luyện bảng phân biệt ngẫu nhiên</span>
+                                        <span>${escapeHtml(drillCfg.buttonLabel)}</span>
                                     </button>
                                 ` : ''}
                             </div>
                         ` : ''}
-                        ${q.hasRoleDrill ? `
+                        ${drillCfg ? `
                             <div id="ais-role-drill-panel-${q.id}" class="hidden rounded-xl bg-mu-card/85 border border-mu-gold/40 p-3.5 sm:p-4 space-y-3">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-mu-border/80 pb-2.5">
                                     <div>
                                         <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-mu-gold flex items-center gap-1.5">
                                             <i class="fa-solid fa-shuffle"></i>
-                                            <span>Bảng Nhiệm Vụ Ngẫu Nhiên — Phân biệt NOF vs AIS Sân Bay</span>
+                                            <span>${escapeHtml(drillCfg.title)}</span>
                                         </h4>
-                                        <p class="text-[11px] text-gray-300 mt-0.5">Chọn xem từng nhiệm vụ thuộc về Nhân viên NOF, Nhân viên AIS sân bay hay Cả hai vị trí.</p>
+                                        <p class="text-[11px] text-gray-300 mt-0.5">${escapeHtml(drillCfg.subtitle)}</p>
                                     </div>
                                     <div class="flex items-center flex-wrap gap-1.5 flex-shrink-0">
-                                        <button type="button" onclick="shuffleAisRoleDrill('${q.id}', 8)" class="px-2.5 py-1.5 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-gray-200 text-[11px] font-bold uppercase tracking-wider">Đề 8 câu</button>
-                                        <button type="button" onclick="shuffleAisRoleDrill('${q.id}', 14)" class="px-2.5 py-1.5 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-gray-200 text-[11px] font-bold uppercase tracking-wider">Cả 14 câu</button>
+                                        ${drillCfg.presets.map(p => `
+                                            <button type="button" onclick="shuffleAisRoleDrill('${q.id}', ${p.count})" class="px-2.5 py-1.5 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-gray-200 text-[11px] font-bold uppercase tracking-wider">${escapeHtml(p.label)}</button>
+                                        `).join('')}
                                     </div>
                                 </div>
                                 <div id="ais-role-drill-rows-${q.id}" class="space-y-2"></div>
