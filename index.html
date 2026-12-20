@@ -916,59 +916,66 @@
         <div class="max-w-7xl mx-auto mu-floating-nav pointer-events-auto relative overflow-hidden">
             <div class="h-[3px] w-full mu-energy-bar"></div>
             <div class="px-2.5 sm:px-6 h-14 sm:h-[68px] flex items-center justify-between gap-1.5 sm:gap-3">
-            <!-- Logo CLB + Tên hệ thống -->
-            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <!-- Logo CLB + Logo VAA + Tên hệ thống -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
                 <label for="custom-logo-input" title="Bấm để tải lên Logo CLB từ máy của bạn" class="relative cursor-pointer group flex-shrink-0">
-                    <img id="navbar-logo" src="" alt="Manchester United Crest" class="w-8 h-8 sm:w-11 sm:h-11 object-contain drop-shadow-md group-hover:scale-105 transition-transform">
+                    <img id="navbar-logo" src="" alt="Manchester United Crest" class="w-6 h-6 sm:w-10 sm:h-10 object-contain drop-shadow-md group-hover:scale-105 transition-transform">
                     <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-mu-red text-white text-[9px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow">
                         <i class="fa-solid fa-camera"></i>
                     </span>
                     <input type="file" id="custom-logo-input" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)">
                 </label>
 
+                <span class="w-px h-4 sm:h-6 bg-white/15 flex-shrink-0"></span>
+
+                <button type="button" onclick="navigateToHome()" title="Học viện Hàng không Việt Nam (VAA)" class="flex-shrink-0 group focus:outline-none">
+                    <img id="navbar-vaa-logo" src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0D0D0D/FBE122?text=VAA'" class="w-6 h-6 sm:w-9 sm:h-9 object-contain drop-shadow-md group-hover:scale-105 transition-transform">
+                </button>
+
                 <button onclick="navigateToHome()" class="flex items-center gap-2 text-left group focus:outline-none min-w-0">
-                    <span id="nav-club-name" class="font-sport text-base sm:text-2xl font-bold tracking-wider text-white group-hover:text-mu-gold transition-colors truncate">
-                        Manchester United
+                    <span id="nav-club-name" class="font-sport text-sm sm:text-2xl font-bold tracking-wider text-white group-hover:text-mu-gold transition-colors whitespace-nowrap">
+                        <span class="sm:hidden">MAN UTD</span>
+                        <span class="hidden sm:inline">Manchester United</span>
                     </span>
-                    <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-mu-red text-white rounded flex-shrink-0">
+                    <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-mu-red text-white rounded flex-shrink-0">
                         EXAM EDITION
                     </span>
                 </button>
             </div>
 
             <!-- Thanh công cụ bên phải Navbar: Chuỗi Win Streak, Tab Tính GPA & Sao lưu dữ liệu -->
-            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+            <div class="flex items-center gap-1 sm:gap-2.5 flex-shrink-0">
                 <!-- Chuỗi Win Streak -->
-                <div id="navbar-streak-badge" title="Chuỗi ngày ôn tập liên tiếp (Win Streak)" class="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-black/50 border border-white/10 text-xs sm:text-sm font-bold">
+                <div id="navbar-streak-badge" title="Chuỗi ngày ôn tập liên tiếp (Win Streak)" class="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-black/50 border border-white/10 text-[11px] sm:text-sm font-bold">
                     <i class="fa-solid fa-fire text-orange-500 animate-pulse"></i>
-                    <span id="nav-streak-count" class="font-sport text-sm sm:text-base text-mu-gold">0</span>
+                    <span id="nav-streak-count" class="font-sport text-xs sm:text-base text-mu-gold">0</span>
                     <span class="hidden md:inline text-mu-muted text-xs font-sans font-medium">Win Streak</span>
                 </div>
 
                 <!-- Tab / Nút mở Danh sách lớp -->
-                <button id="nav-btn-roster" onclick="navigateToRoster()" class="mu-tactile-btn px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-xs sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                <button id="nav-btn-roster" onclick="navigateToRoster()" class="mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1 sm:gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-users text-mu-red"></i>
                     <span class="hidden sm:inline">Danh sách lớp</span>
                     <span class="sm:hidden">Lớp</span>
                 </button>
 
                 <!-- Tab / Nút mở BXH & Lịch thi đấu Man Utd -->
-                <button id="nav-btn-matchday" onclick="navigateToMatchday()" class="mu-tactile-btn px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-xs sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                <button id="nav-btn-matchday" onclick="navigateToMatchday()" class="mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1 sm:gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-futbol text-mu-red"></i>
                     <span class="hidden sm:inline">Lịch &amp; BXH</span>
                     <span class="sm:hidden">MU</span>
                 </button>
 
                 <!-- Tab / Nút mở Máy tính GPA Mục tiêu -->
-                <button id="nav-btn-gpa" onclick="navigateToGpa()" class="mu-tactile-btn px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-xs sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                <button id="nav-btn-gpa" onclick="navigateToGpa()" class="mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1 sm:gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-calculator text-mu-gold"></i>
                     <span class="hidden sm:inline">Tính GPA</span>
                     <span class="sm:hidden">GPA</span>
                 </button>
 
                 <!-- Nút Cài đặt / Backup JSON -->
-                <button onclick="openBackupModal()" title="Sao lưu & Khôi phục dữ liệu (Backup JSON)" class="mu-tactile-btn w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-mu-muted hover:text-white transition-all flex items-center justify-center flex-shrink-0">
-                    <i class="fa-solid fa-gear"></i>
+                <button onclick="openBackupModal()" title="Sao lưu & Khôi phục dữ liệu (Backup JSON)" class="mu-tactile-btn w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-mu-muted hover:text-white transition-all flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-gear text-xs sm:text-base"></i>
                 </button>
             </div>
             </div>
@@ -1339,6 +1346,11 @@
             </div>
 
             <div id="quiz-summary-container" class="hidden bg-mu-card border border-mu-border rounded-3xl p-6 sm:p-10 text-center shadow-2xl animate-view">
+                <div class="flex items-center justify-center gap-3.5 mb-4">
+                    <img id="quiz-summary-mu-logo" src="" alt="Manchester United" class="w-11 h-11 sm:w-12 sm:h-12 object-contain drop-shadow-[0_4px_12px_rgba(218,41,28,0.35)]">
+                    <span class="w-px h-8 bg-white/15"></span>
+                    <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0D0D0D/FBE122?text=VAA'" class="w-11 h-11 sm:w-12 sm:h-12 object-contain drop-shadow-[0_4px_12px_rgba(251,225,34,0.28)]">
+                </div>
                 <div id="summary-new-record" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mu-gold/20 border border-mu-gold text-mu-gold text-xs font-bold uppercase tracking-wider mb-4">
                     <i class="fa-solid fa-trophy"></i> Kỷ lục điểm mới!
                 </div>
@@ -1573,8 +1585,10 @@
                         </div>
                     </div>
 
-                    <div class="flex justify-center mb-3">
-                        <img id="mock-result-logo" src="" alt="Manchester United" class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-[0_4px_16px_rgba(218,41,28,0.4)]">
+                    <div class="flex items-center justify-center gap-3.5 sm:gap-4 mb-3">
+                        <img id="mock-result-logo" src="" alt="Manchester United" class="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-[0_4px_16px_rgba(218,41,28,0.4)]">
+                        <span class="w-px h-9 sm:h-10 bg-white/15"></span>
+                        <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.onerror=null;this.src='https://placehold.co/96x96/0D0D0D/FBE122?text=VAA'" class="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-[0_4px_16px_rgba(251,225,34,0.28)]">
                     </div>
 
                     <h2 id="mock-result-course-title" class="font-sport text-2xl sm:text-4xl font-bold uppercase text-white tracking-wide">
@@ -14448,7 +14462,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         function initBrandingAssets() {
             const customLogo = localStorage.getItem(STORAGE_KEYS.CUSTOM_LOGO) || ASSETS_CONFIG.logoUrl;
-            ['navbar-logo', 'footer-logo'].forEach(id => {
+            ['navbar-logo', 'footer-logo', 'quiz-summary-mu-logo'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) {
                     el.src = customLogo;
