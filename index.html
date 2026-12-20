@@ -916,26 +916,20 @@
         <div class="max-w-7xl mx-auto mu-floating-nav pointer-events-auto relative overflow-hidden">
             <div class="h-[3px] w-full mu-energy-bar"></div>
             <div class="px-2.5 sm:px-6 h-14 sm:h-[68px] flex items-center justify-between gap-1.5 sm:gap-3">
-            <!-- Logo CLB + Logo VAA + Badge EXAM EDITION -->
-            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+            <!-- Logo CLB + Logo VAA (Minimalist Header) -->
+            <div class="flex items-center gap-2.5 sm:gap-3.5 flex-shrink-0">
                 <label for="custom-logo-input" title="Bấm để tải lên Logo CLB từ máy của bạn" class="relative cursor-pointer group flex-shrink-0">
-                    <img id="navbar-logo" src="" alt="Manchester United Crest" class="w-6 h-6 sm:w-10 sm:h-10 object-contain drop-shadow-md group-hover:scale-105 transition-transform">
+                    <img id="navbar-logo" src="" alt="Manchester United Crest" class="w-8 h-8 sm:w-11 sm:h-11 object-contain drop-shadow-md group-hover:scale-105 transition-transform">
                     <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-mu-red text-white text-[9px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow">
                         <i class="fa-solid fa-camera"></i>
                     </span>
                     <input type="file" id="custom-logo-input" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)">
                 </label>
 
-                <span class="w-px h-4 sm:h-6 bg-white/15 flex-shrink-0"></span>
+                <span class="w-px h-5 sm:h-7 bg-white/15 flex-shrink-0"></span>
 
-                <button type="button" onclick="navigateToHome()" title="Học viện Hàng không Việt Nam (VAA)" class="flex-shrink-0 group focus:outline-none">
-                    <img id="navbar-vaa-logo" src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0D0D0D/FBE122?text=VAA'" class="w-6 h-6 sm:w-10 sm:h-10 object-contain drop-shadow-md group-hover:scale-105 transition-transform">
-                </button>
-
-                <button onclick="navigateToHome()" class="flex items-center text-left group focus:outline-none flex-shrink-0">
-                    <span id="nav-brand-badge" class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest bg-mu-red group-hover:bg-mu-redDark text-white rounded shadow-sm whitespace-nowrap transition-colors">
-                        EXAM EDITION
-                    </span>
+                <button type="button" onclick="navigateToHome()" title="Trang chủ — Học viện Hàng không Việt Nam (VAA)" class="flex-shrink-0 group focus:outline-none">
+                    <img id="navbar-vaa-logo" src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.onerror=null;this.src='https://placehold.co/88x88/0D0D0D/FBE122?text=VAA'" class="w-8 h-8 sm:w-11 sm:h-11 object-contain drop-shadow-md group-hover:scale-105 transition-transform">
                 </button>
             </div>
 
