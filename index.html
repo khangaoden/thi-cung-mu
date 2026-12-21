@@ -2075,7 +2075,7 @@
                             Máy Tính Điểm GPA Theo Học Kỳ
                         </h1>
                         <p class="mt-1.5 text-xs sm:text-sm text-gray-300 leading-relaxed">
-                            Mỗi môn tính theo <strong class="text-white">30% QT • 20% GK • 50% CK</strong> (làm tròn 1 chữ số thập phân). Điểm trung bình hệ 10 làm tròn <strong class="text-emerald-400">2 chữ số thập phân</strong>.
+                            Mặc định cố định <strong class="text-white">20% Tự học • 30% GK • 50% CK</strong> (làm tròn 1 chữ số thập phân; hỗ trợ đổi tỉ trọng riêng từng môn). Điểm TB hệ 10 làm tròn <strong class="text-emerald-400">2 chữ số thập phân</strong>.
                         </p>
                     </div>
 
@@ -2193,7 +2193,35 @@
                 <div id="gpa-quick-list" class="space-y-3"></div>
             </div>
 
-            <div class="mt-8 bg-mu-card/60 border border-mu-border rounded-2xl p-4 sm:p-5 text-xs text-mu-muted">
+            <!-- Biểu đồ xu hướng GPA theo học kỳ & Phân bố tín chỉ theo hạng chữ -->
+            <div id="gpa-analytics-panel" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-7 bg-[#0B0B0D] border border-mu-border rounded-2xl p-4 sm:p-5 shadow-lg">
+                    <div class="flex items-center justify-between gap-2 mb-4 pb-2.5 border-b border-mu-border/70">
+                        <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-column text-mu-gold"></i>
+                            Xu hướng GPA theo học kỳ (Hệ 4.0)
+                        </span>
+                        <span id="gpa-trend-summary" class="text-[11px] font-semibold text-gray-400 whitespace-nowrap">--</span>
+                    </div>
+                    <div id="gpa-trend-chart" class="min-h-[170px] flex items-end justify-around gap-2 sm:gap-3 px-2 pt-6 pb-2 bg-[#070709] border border-[#222] rounded-xl relative overflow-x-auto">
+                        <p class="text-xs text-mu-muted m-auto">Thêm học kỳ hoặc môn học để xem biểu đồ xu hướng.</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 bg-[#0B0B0D] border border-mu-border rounded-2xl p-4 sm:p-5 shadow-lg">
+                    <div class="flex items-center justify-between gap-2 mb-4 pb-2.5 border-b border-mu-border/70">
+                        <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-sky-400"></i>
+                            Phân bố tín chỉ (Chi tiết)
+                        </span>
+                        <span id="gpa-grade-dist-total" class="text-[11px] font-bold text-sky-300 whitespace-nowrap">0 TC</span>
+                    </div>
+                    <div id="gpa-grade-dist-chart" class="space-y-2">
+                        <p class="text-xs text-mu-muted text-center py-6">Chưa có dữ liệu môn học chi tiết.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-mu-card/60 border border-mu-border rounded-2xl p-4 sm:p-5 text-xs text-mu-muted">
                 <div class="font-bold text-white uppercase tracking-wider mb-2 flex items-center gap-2">
                     <i class="fa-solid fa-circle-info text-mu-gold"></i> Bảng quy đổi chuẩn Thang 10 sang Thang 4.0
                 </div>
@@ -13273,8 +13301,24 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             return Math.round((Number(val) || 0) * 10) / 10;
         }
 
-        function calcNeededFinal(procScore, midScore, targetTotal) {
-            const needed = (targetTotal - procScore * 0.3 - midScore * 0.2) / 0.5;
+        const GPA_WEIGHT_PRESETS = {
+            '20-30-50': { label: '20 / 30 / 50 (Mặc định)', wProc: 0.2, wMid: 0.3, wFinal: 0.5 },
+            '30-20-50': { label: '30 / 20 / 50', wProc: 0.3, wMid: 0.2, wFinal: 0.5 },
+            '20-20-60': { label: '20 / 20 / 60', wProc: 0.2, wMid: 0.2, wFinal: 0.6 },
+            '30-30-40': { label: '30 / 30 / 40', wProc: 0.3, wMid: 0.3, wFinal: 0.4 },
+            '25-25-50': { label: '25 / 25 / 50', wProc: 0.25, wMid: 0.25, wFinal: 0.5 },
+            '40-0-60': { label: '40 / 0 / 60 (Không GK)', wProc: 0.4, wMid: 0.0, wFinal: 0.6 }
+        };
+
+        function getGpaWeights(item) {
+            const key = item && item.weightPreset && GPA_WEIGHT_PRESETS[item.weightPreset] ? item.weightPreset : '20-30-50';
+            return { key, ...GPA_WEIGHT_PRESETS[key] };
+        }
+
+        function calcNeededFinal(procScore, midScore, targetTotal, weights) {
+            const w = weights || GPA_WEIGHT_PRESETS['20-30-50'];
+            if (!w.wFinal) return '--';
+            const needed = (targetTotal - procScore * w.wProc - midScore * w.wMid) / w.wFinal;
             if (needed <= 0) return 'Đạt sẵn';
             if (needed > 10) return `${needed.toFixed(1)} (Khó)`;
             return `${needed.toFixed(1)} đ`;
@@ -13355,20 +13399,23 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             let totalCredits = 0;
             let weightedSum4 = 0;
             let weightedSum10 = 0;
+            const gradeCredits = { A: 0, 'B+': 0, B: 0, 'C+': 0, C: 0, 'D+': 0, D: 0, F: 0 };
             appState.gpaList.forEach(item => {
                 const cr = Math.max(0, Number(item.credits) || 0);
+                const w = getGpaWeights(item);
                 const procScore = Math.min(10, Math.max(0, Number(item.processScore) || 0));
                 const midScore = Math.min(10, Math.max(0, item.midtermScore !== undefined ? Number(item.midtermScore) : 8.0));
                 const targetFinal = Math.min(10, Math.max(0, Number(item.targetFinal) || 0));
-                const score10 = roundScore1(procScore * 0.3 + midScore * 0.2 + targetFinal * 0.5);
+                const score10 = roundScore1(procScore * w.wProc + midScore * w.wMid + targetFinal * w.wFinal);
                 const conv = convertScore10To4(score10);
                 totalCredits += cr;
                 weightedSum10 += score10 * cr;
                 weightedSum4 += conv.gpa * cr;
+                if (gradeCredits[conv.letter] !== undefined) gradeCredits[conv.letter] += cr;
             });
             const gpa4 = totalCredits > 0 ? (weightedSum4 / totalCredits) : 0;
             const avg10 = totalCredits > 0 ? (Math.round((weightedSum10 / totalCredits) * 100) / 100) : 0;
-            return { totalCredits, gpa4, avg10 };
+            return { totalCredits, gpa4, avg10, gradeCredits };
         }
 
         function calcQuickGpaStats() {
@@ -13445,10 +13492,14 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             container.innerHTML = '';
 
             appState.gpaList.forEach((item, idx) => {
+                const w = getGpaWeights(item);
+                const procPct = Math.round(w.wProc * 100);
+                const midPct = Math.round(w.wMid * 100);
+                const finPct = Math.round(w.wFinal * 100);
                 const proc = Math.min(10, Math.max(0, Number(item.processScore) ?? 0));
                 const mid = Math.min(10, Math.max(0, item.midtermScore !== undefined ? Number(item.midtermScore) : 8.0));
                 const targetFinal = Math.min(10, Math.max(0, Number(item.targetFinal) ?? 0));
-                const total10 = roundScore1(proc * 0.3 + mid * 0.2 + targetFinal * 0.5);
+                const total10 = roundScore1(proc * w.wProc + mid * w.wMid + targetFinal * w.wFinal);
                 const conv = convertScore10To4(total10);
 
                 const isTopTier = total10 >= 8.5;
@@ -13457,6 +13508,10 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 const gradeBadgeCls = isTopTier
                     ? 'bg-mu-gold/15 border-mu-gold text-mu-gold'
                     : (isMidTier ? 'bg-emerald-950/70 border-emerald-500 text-emerald-300' : (total10 >= 5.0 ? 'bg-sky-950/60 border-sky-500 text-sky-300' : 'bg-red-950/70 border-mu-red text-mu-red'));
+
+                const weightOptionsHtml = Object.entries(GPA_WEIGHT_PRESETS).map(([k, cfg]) =>
+                    `<option value="${k}" ${w.key === k ? 'selected' : ''}>${cfg.label}</option>`
+                ).join('');
 
                 const card = document.createElement('div');
                 card.className = `mu-kit-texture border border-[#262626] border-l-4 ${accentBorder} rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-lg hover:border-mu-red/60 transition-all`;
@@ -13474,15 +13529,15 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                                 <input type="number" min="1" max="10" value="${item.credits}" onchange="updateGpaField('${item.id}', 'credits', Number(this.value))" class="w-full px-3 py-2 rounded-xl bg-[#070709] border border-[#262626] focus:border-mu-gold text-sm font-semibold text-white text-center focus:outline-none">
                             </div>
                             <div>
-                                <label class="block text-[10px] uppercase font-bold tracking-wider text-gray-300 mb-1">Quá trình <span class="text-mu-red">30%</span></label>
+                                <label class="block text-[10px] uppercase font-bold tracking-wider text-gray-300 mb-1">Tự học <span class="text-mu-red">${procPct}%</span></label>
                                 <input type="number" step="0.1" min="0" max="10" value="${proc}" onchange="updateGpaField('${item.id}', 'processScore', Number(this.value))" class="w-full px-3 py-2 rounded-xl bg-[#070709] border border-[#262626] focus:border-mu-gold text-sm font-semibold text-white text-center focus:outline-none">
                             </div>
                             <div>
-                                <label class="block text-[10px] uppercase font-bold tracking-wider text-gray-300 mb-1">Giữa kỳ <span class="text-sky-400">20%</span></label>
-                                <input type="number" step="0.1" min="0" max="10" value="${mid}" onchange="updateGpaField('${item.id}', 'midtermScore', Number(this.value))" class="w-full px-3 py-2 rounded-xl bg-[#070709] border border-[#262626] focus:border-mu-gold text-sm font-semibold text-white text-center focus:outline-none">
+                                <label class="block text-[10px] uppercase font-bold tracking-wider text-gray-300 mb-1">Giữa kỳ <span class="text-sky-400">${midPct}%</span></label>
+                                <input type="number" step="0.1" min="0" max="10" value="${mid}" ${midPct === 0 ? 'disabled' : ''} onchange="updateGpaField('${item.id}', 'midtermScore', Number(this.value))" class="w-full px-3 py-2 rounded-xl bg-[#070709] border border-[#262626] focus:border-mu-gold text-sm font-semibold ${midPct === 0 ? 'text-gray-500 opacity-50 cursor-not-allowed' : 'text-white'} text-center focus:outline-none">
                             </div>
                             <div>
-                                <label class="block text-[10px] uppercase font-bold tracking-wider text-mu-gold mb-1">Cuối kỳ <span>50%</span></label>
+                                <label class="block text-[10px] uppercase font-bold tracking-wider text-mu-gold mb-1">Cuối kỳ <span>${finPct}%</span></label>
                                 <input type="number" step="0.1" min="0" max="10" value="${targetFinal}" onchange="updateGpaField('${item.id}', 'targetFinal', Number(this.value))" class="w-full px-3 py-2 rounded-xl bg-[#070709] border border-mu-gold/50 focus:border-mu-gold text-sm text-mu-gold font-bold text-center focus:outline-none">
                             </div>
                         </div>
@@ -13501,18 +13556,26 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                             </button>
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#070709]/90 border border-[#262626] rounded-xl p-2.5 text-xs">
-                        <div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-[#0E0E12]">
-                            <span class="text-mu-muted">Cần CK đạt <strong class="text-sky-400">B (7.0)</strong>:</span>
-                            <strong class="text-white">${calcNeededFinal(proc, mid, 7.0)}</strong>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#070709]/90 border border-[#262626] rounded-xl p-2.5 text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-grow">
+                            <div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-[#0E0E12]">
+                                <span class="text-mu-muted">Cần CK đạt <strong class="text-sky-400">B (7.0)</strong>:</span>
+                                <strong class="text-white">${calcNeededFinal(proc, mid, 7.0, w)}</strong>
+                            </div>
+                            <div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-[#0E0E12]">
+                                <span class="text-mu-muted">Cần CK đạt <strong class="text-emerald-400">B+ (8.0)</strong>:</span>
+                                <strong class="text-white">${calcNeededFinal(proc, mid, 8.0, w)}</strong>
+                            </div>
+                            <div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-[#0E0E12]">
+                                <span class="text-mu-muted">Cần CK đạt <strong class="text-mu-gold">A (8.5)</strong>:</span>
+                                <strong class="text-mu-gold">${calcNeededFinal(proc, mid, 8.5, w)}</strong>
+                            </div>
                         </div>
-                        <div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-[#0E0E12]">
-                            <span class="text-mu-muted">Cần CK đạt <strong class="text-emerald-400">B+ (8.0)</strong>:</span>
-                            <strong class="text-white">${calcNeededFinal(proc, mid, 8.0)}</strong>
-                        </div>
-                        <div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-[#0E0E12]">
-                            <span class="text-mu-muted">Cần CK đạt <strong class="text-mu-gold">A (8.5)</strong>:</span>
-                            <strong class="text-mu-gold">${calcNeededFinal(proc, mid, 8.5)}</strong>
+                        <div class="flex items-center gap-1.5 flex-shrink-0 pl-0 sm:pl-2 sm:border-l border-[#262626]">
+                            <span class="text-[10px] uppercase text-mu-muted font-bold whitespace-nowrap">Tỉ trọng:</span>
+                            <select aria-label="Tỉ trọng điểm ${escapeHtml(item.name)}" onchange="updateGpaField('${item.id}', 'weightPreset', this.value)" class="px-2 py-1 rounded-lg bg-[#141418] border border-[#333] focus:border-mu-gold text-[11px] font-bold text-gray-200 focus:outline-none">
+                                ${weightOptionsHtml}
+                            </select>
                         </div>
                     </div>
                 `;
@@ -13607,6 +13670,117 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (cumBarEl) cumBarEl.style.width = `${Math.min(100, Math.max(0, (cum4 / 4) * 100)).toFixed(1)}%`;
             const cumRankEl = document.getElementById('gpa-cum-rank');
             if (cumRankEl) cumRankEl.innerHTML = getGpaRankText(totalCumCredits, cum4);
+
+            renderGpaAnalyticsCharts(detailStats);
+        }
+
+        function renderGpaAnalyticsCharts(detailStats) {
+            const trendBox = document.getElementById('gpa-trend-chart');
+            const trendSummary = document.getElementById('gpa-trend-summary');
+            const distBox = document.getElementById('gpa-grade-dist-chart');
+            const distTotal = document.getElementById('gpa-grade-dist-total');
+
+            if (trendBox) {
+                const points = [];
+                (gpaQuickSemList || []).forEach(item => {
+                    const cr = Math.max(0, Number(item.credits) || 0);
+                    if (cr > 0) {
+                        points.push({
+                            label: item.name || 'Học kỳ',
+                            credits: cr,
+                            gpa4: Math.min(4, Math.max(0, Number(item.gpa4) || 0))
+                        });
+                    }
+                });
+                const semGroups = new Map();
+                (appState.gpaList || []).forEach(item => {
+                    const cr = Math.max(0, Number(item.credits) || 0);
+                    if (cr <= 0) return;
+                    const semName = item.semester || 'Chi tiết';
+                    const w = getGpaWeights(item);
+                    const proc = Math.min(10, Math.max(0, Number(item.processScore) || 0));
+                    const mid = Math.min(10, Math.max(0, item.midtermScore !== undefined ? Number(item.midtermScore) : 8.0));
+                    const fin = Math.min(10, Math.max(0, Number(item.targetFinal) || 0));
+                    const conv = convertScore10To4(roundScore1(proc * w.wProc + mid * w.wMid + fin * w.wFinal));
+                    if (!semGroups.has(semName)) semGroups.set(semName, { credits: 0, sum4: 0 });
+                    const g = semGroups.get(semName);
+                    g.credits += cr;
+                    g.sum4 += conv.gpa * cr;
+                });
+                semGroups.forEach((g, label) => {
+                    points.push({ label, credits: g.credits, gpa4: g.sum4 / g.credits });
+                });
+
+                if (trendSummary) {
+                    if (points.length >= 2) {
+                        const diff = points[points.length - 1].gpa4 - points[0].gpa4;
+                        trendSummary.innerHTML = diff >= 0
+                            ? `<span class="text-emerald-400">▲ +${diff.toFixed(2)} so với đầu kỳ</span>`
+                            : `<span class="text-rose-400">▼ ${diff.toFixed(2)} so với đầu kỳ</span>`;
+                    } else if (points.length === 1) {
+                        trendSummary.textContent = `${points.length} học kỳ`;
+                    } else {
+                        trendSummary.textContent = '--';
+                    }
+                }
+
+                if (!points.length) {
+                    trendBox.innerHTML = '<p class="text-xs text-mu-muted m-auto">Thêm học kỳ hoặc môn học để xem biểu đồ xu hướng.</p>';
+                } else {
+                    const guideLine = (val, label, cls) => `<div class="pointer-events-none absolute inset-x-0 border-t border-dashed ${cls}" style="bottom: ${(val / 4) * 100}%"><span class="absolute right-1 -top-3.5 text-[9px] font-bold opacity-70">${label}</span></div>`;
+                    const barsHtml = points.map(p => {
+                        const hPct = Math.max(6, Math.min(100, (p.gpa4 / 4) * 100));
+                        const barGrad = p.gpa4 >= 3.6
+                            ? 'from-mu-gold to-amber-300'
+                            : (p.gpa4 >= 3.2 ? 'from-emerald-500 to-emerald-300' : (p.gpa4 >= 2.5 ? 'from-sky-500 to-sky-300' : 'from-mu-red to-rose-400'));
+                        const shortLabel = p.label.replace(/^Học kỳ\s*/i, 'HK');
+                        return `
+                            <div class="relative z-10 flex flex-col items-center gap-1 min-w-[44px] flex-1 max-w-[84px]">
+                                <span class="font-sport text-xs sm:text-sm font-bold text-white leading-none">${p.gpa4.toFixed(2)}</span>
+                                <div class="w-full max-w-[44px] h-[112px] flex items-end justify-center">
+                                    <div class="w-full rounded-t-lg bg-gradient-to-t ${barGrad} shadow-md transition-all duration-500" style="height: ${hPct}%"></div>
+                                </div>
+                                <span class="text-[10px] font-bold text-gray-200 truncate max-w-[76px]" title="${escapeHtml(p.label)}">${escapeHtml(shortLabel)}</span>
+                                <span class="text-[9px] text-mu-muted">${p.credits} TC</span>
+                            </div>
+                        `;
+                    }).join('');
+                    trendBox.innerHTML = guideLine(3.6, '3.6', 'border-mu-gold/30 text-mu-gold') + guideLine(3.2, '3.2', 'border-emerald-400/25 text-emerald-300') + guideLine(2.5, '2.5', 'border-sky-400/20 text-sky-300') + barsHtml;
+                }
+            }
+
+            if (distBox && detailStats) {
+                const tc = detailStats.totalCredits || 0;
+                if (distTotal) distTotal.textContent = `${tc} TC`;
+                const tiers = [
+                    { key: 'A', cls: 'bg-mu-gold', text: 'text-mu-gold' },
+                    { key: 'B+', cls: 'bg-emerald-400', text: 'text-emerald-300' },
+                    { key: 'B', cls: 'bg-sky-400', text: 'text-sky-300' },
+                    { key: 'C+', cls: 'bg-indigo-400', text: 'text-indigo-300' },
+                    { key: 'C', cls: 'bg-slate-400', text: 'text-slate-300' },
+                    { key: 'D+', cls: 'bg-amber-500', text: 'text-amber-300' },
+                    { key: 'D', cls: 'bg-gray-500', text: 'text-gray-300' },
+                    { key: 'F', cls: 'bg-mu-red', text: 'text-rose-400' }
+                ];
+                if (tc === 0) {
+                    distBox.innerHTML = '<p class="text-xs text-mu-muted text-center py-6">Chưa có dữ liệu môn học chi tiết.</p>';
+                } else {
+                    const gc = detailStats.gradeCredits || {};
+                    distBox.innerHTML = tiers.map(t => {
+                        const cr = gc[t.key] || 0;
+                        const pct = Math.round((cr / tc) * 100);
+                        return `
+                            <div class="flex items-center gap-2 text-[11px]">
+                                <span class="w-6 font-extrabold ${t.text}">${t.key}</span>
+                                <div class="flex-1 h-2 bg-[#16161C] rounded-full overflow-hidden border border-[#24242C]">
+                                    <div class="h-full ${t.cls} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                                </div>
+                                <span class="w-16 text-right text-gray-300 font-semibold whitespace-nowrap">${cr} TC <span class="text-mu-muted">(${pct}%)</span></span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
         }
 
         function openBackupModal() {
