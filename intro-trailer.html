@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thi Cùng MU — Intro Trailer (Motion Graphics)</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #040406;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            user-select: none;
+        }
+        .stage-wrap {
+            position: relative;
+            width: min(100vw, calc((100vh - 76px) * 16 / 9));
+            aspect-ratio: 16 / 9;
+            background: #050508;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .controls {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            background: rgba(16, 16, 22, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            backdrop-filter: blur(10px);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #181820;
+            color: #f3f4f6;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .btn:hover { background: #262632; border-color: #fbe122; color: #fbe122; }
+        .btn-primary {
+            background: #da291c;
+            border-color: #ff4b3e;
+            color: #fff;
+        }
+        .btn-primary:hover { background: #b71f14; color: #fff; }
+        .btn:disabled { opacity: 0.55; cursor: wait; }
+        .progress-track {
+            width: 140px;
+            height: 5px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 999px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #da291c, #fbe122, #38bdf8);
+        }
+        .time-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #a3a3a3;
+            min-width: 78px;
+            text-align: center;
+        }
+        .rec-status {
+            font-size: 11px;
+            color: #fbe122;
+            font-weight: 600;
+            display: none;
+        }
+        .rec-status.show { display: inline-flex; align-items: center; gap: 5px; }
+        .rec-dot { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0.25; } }
+        @media (max-width: 640px) {
+            .stage-wrap { width: 100vw; border-radius: 0; }
+            .progress-track { width: 90px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stage-wrap" id="stage-wrap">
+        <canvas id="trailer" width="1280" height="720"></canvas>
+    </div>
+
+    <div class="controls" id="controls-bar">
+        <button class="btn" id="btn-play" type="button">⏸ Tạm dừng</button>
+        <button class="btn" id="btn-replay" type="button">↺ Phát lại</button>
+        <div class="progress-track" id="progress-track" title="Bấm để tua">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="time-label" id="time-label">00.0 / 20.0s</span>
+        <button class="btn btn-primary" id="btn-export" type="button">⬇ Tải Video (.webm)</button>
+        <button class="btn" id="btn-fs" type="button">⛶ Toàn màn hình</button>
+        <span class="rec-status" id="rec-status"><span class="rec-dot"></span>Đang xuất video...</span>
+    </div>
+
+    <script>
+        const W = 1280, H = 720, DURATION = 20.0;
+        const canvas = document.getElementById('trailer');
+        const ctx = canvas.getContext('2d');
+
+        // Load local MU crest (with clean fallback drawing if unavailable)
+        const muLogo = new Image();
+        let muLogoReady = false;
+        muLogo.onload = () => { muLogoReady = true; };
+        muLogo.src = 'assets/favicon.png?v=2';
+
+        // Deterministic starfield particles
+        const stars = Array.from({ length: 110 }, (_, i) => {
+            const s = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+            const r1 = s - Math.floor(s);
+            const s2 = Math.sin(i * 269.5 + 183.3) * 43758.5453;
+            const r2 = s2 - Math.floor(s2);
+            const s3 = Math.sin(i * 419.2 + 91.7) * 43758.5453;
+            const r3 = s3 - Math.floor(s3);
+            return { x: r1 * W, y: r2 * H, size: 0.7 + r3 * 2.1, phase: r1 * Math.PI * 2, speed: 0.8 + r2 * 2.2, tint: i % 5 === 0 ? '#fbe122' : (i % 7 === 0 ? '#7dd3fc' : '#ffffff') };
+        });
+
+        // Live telemetry logs for Act 2 (matching real site courses & features)
+        const LOGS = [
+            { tag: 'LOAD_COURSE', col: '#00ff85', text: 'Khí tượng Hàng Không (ICAO Annex 3)', status: '200 OK • READY' },
+            { tag: 'LOAD_COURSE', col: '#00ff85', text: 'Dịch vụ Không lưu (Annex 11 / Doc 4444)', status: '200 OK • READY' },
+            { tag: 'LOAD_HYBRID', col: '#38bdf8', text: 'Dịch vụ TBTTHK (AIS / Annex 15)', status: '100 TN • 18 TL' },
+            { tag: 'SYNC_BANK  ', col: '#fbe122', text: 'Dẫn đường Hàng Không (7 chương)', status: '100 MCQs • LIVE' },
+            { tag: 'LOAD_COURSE', col: '#00ff85', text: 'Tư tưởng Hồ Chí Minh (Cô Huyền VAA)', status: '114 MCQs • OK' },
+            { tag: 'NEW_MODULE ', col: '#ff2882', text: 'Thiết bị giám sát & TTB ĐHB (ADS-B)', status: 'HK4 • ACTIVE' },
+            { tag: 'AI_GRADER  ', col: '#38bdf8', text: 'Đối chiếu ngữ nghĩa tự luận chuyên sâu', status: 'STRICT MODE' },
+            { tag: 'ROLE_DRILL ', col: '#fbe122', text: 'Bài tập phân biệt NOTAM / AIS / AIC', status: '14 & 45 ITEMS' },
+            { tag: 'MATCHDAY_UI', col: '#ff2882', text: 'BXH & Lịch thi đấu EPL + Champions League', status: 'LIVE SYNC' },
+            { tag: 'GPA_ENGINE ', col: '#00ff85', text: '20% Tự học • 30% Giữa kỳ • 50% Cuối kỳ', status: 'TREND CHART' },
+            { tag: 'EYE_CARE   ', col: '#7dd3fc', text: 'Dark Mode + Warm Eye-Care & Fergie Time', status: '60 FPS SMOOTH' },
+            { tag: 'OFFLINE_SAV', col: '#fbe122', text: 'Lưu tiến độ làm bài thi giữa chừng', status: 'AUTO SAVE' },
+            { tag: 'DEPLOY_EDGE', col: '#00ff85', text: 'khangaoden.github.io/thi-cung-mu', status: 'ONLINE • 12ms' }
+        ];
+
+        // Easing helpers
+        const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+        const prog = (t, start, end) => clamp((t - start) / (end - start));
+        const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+        const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+        const easeOutBack = x => {
+            const c1 = 1.70158, c3 = c1 + 1;
+            return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+        };
+
+        function roundRect(x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function drawAmbientBackground(t) {
+            // Shift atmosphere slightly from deep crimson-obsidian (Act 1-2) -> radar navy/crimson (Act 3-4) -> royal crimson-gold (Act 5)
+            const uclMix = clamp(Math.sin(prog(t, 8.5, 16.5) * Math.PI));
+            const base = ctx.createLinearGradient(0, 0, W, H);
+            base.addColorStop(0, uclMix > 0.35 ? '#050819' : '#09060a');
+            base.addColorStop(0.5, uclMix > 0.35 ? '#0b0e24' : '#12060b');
+            base.addColorStop(1, '#050508');
+            ctx.fillStyle = base;
+            ctx.fillRect(0, 0, W, H);
+
+            // Soft radial spotlights
+            const g1 = ctx.createRadialGradient(W * 0.25, H * 0.25, 20, W * 0.25, H * 0.25, 560);
+            g1.addColorStop(0, `rgba(218, 41, 28, ${0.16 + 0.04 * Math.sin(t * 1.4)})`);
+            g1.addColorStop(1, 'rgba(218, 41, 28, 0)');
+            ctx.fillStyle = g1;
+            ctx.fillRect(0, 0, W, H);
+
+            const g2 = ctx.createRadialGradient(W * 0.78, H * 0.72, 20, W * 0.78, H * 0.72, 540);
+            g2.addColorStop(0, `rgba(56, 189, 248, ${0.06 + 0.10 * uclMix})`);
+            g2.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            ctx.fillStyle = g2;
+            ctx.fillRect(0, 0, W, H);
+
+            const g3 = ctx.createRadialGradient(W * 0.5, H * 0.5, 30, W * 0.5, H * 0.5, 420);
+            g3.addColorStop(0, `rgba(251, 225, 34, ${0.04 + 0.05 * prog(t, 16, 19)})`);
+            g3.addColorStop(1, 'rgba(251, 225, 34, 0)');
+            ctx.fillStyle = g3;
+            ctx.fillRect(0, 0, W, H);
+
+            // Subtle ATC radar grid
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < W; x += 64) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+            }
+            for (let y = 0; y < H; y += 64) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+            }
+            ctx.restore();
+
+            // Twinkling stars / embers
+            stars.forEach(st => {
+                const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
+                ctx.globalAlpha = tw * 0.6;
+                ctx.fillStyle = st.tint;
+                if (st.size > 2.2) {
+                    // tiny 4-point sparkle
+                    const s = st.size * 1.9;
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y - s);
+                    ctx.quadraticCurveTo(st.x, st.y, st.x + s, st.y);
+                    ctx.quadraticCurveTo(st.x, st.y, st.x, st.y + s);
+                    ctx.quadraticCurveTo(st.x, st.y, st.x - s, st.y);
+                    ctx.quadraticCurveTo(st.x, st.y, st.x, st.y - s);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, st.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+            ctx.globalAlpha = 1;
+        }
+
+        // ACT 1: Typewriter prompt box (0.0s - 4.4s)
+        function drawAct1(t) {
+            const fadeIn = easeOutCubic(prog(t, 0.0, 0.6));
+            const fadeOut = 1 - easeInOutCubic(prog(t, 3.85, 4.45));
+            const alpha = fadeIn * fadeOut;
+            if (alpha <= 0.005) return;
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            const scale = 0.94 + 0.06 * easeOutCubic(prog(t, 0.0, 0.7)) - 0.04 * prog(t, 3.85, 4.45);
+            ctx.translate(W / 2, H / 2);
+            ctx.scale(scale, scale);
+            ctx.translate(-W / 2, -H / 2);
+
+            // Heading above box
+            const titleText = 'Hôm nay bạn muốn ôn môn nào?';
+            const titleChars = Math.floor(titleText.length * easeOutCubic(prog(t, 0.15, 1.35)));
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = 'italic 600 44px "Playfair Display", Georgia, serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = 'rgba(251, 225, 34, 0.35)';
+            ctx.shadowBlur = 22;
+            ctx.fillText(titleText.slice(0, titleChars), W / 2, 238);
+            ctx.shadowBlur = 0;
+
+            // Small glowing star icon beside heading
+            const starPulse = 1 + 0.2 * Math.sin(t * 5);
+            drawFourPointStar(W / 2 - 362, 238, 13 * starPulse, '#fbe122', 0.9);
+
+            // Glowing prompt box
+            const bx = W / 2 - 410, by = 296, bw = 820, bh = 132;
+            ctx.shadowColor = 'rgba(218, 41, 28, 0.45)';
+            ctx.shadowBlur = 38;
+            roundRect(bx, by, bw, bh, 20);
+            ctx.fillStyle = 'rgba(18, 16, 24, 0.88)';
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            const borderGrad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+            borderGrad.addColorStop(0, 'rgba(218, 41, 28, 0.85)');
+            borderGrad.addColorStop(0.5, 'rgba(251, 225, 34, 0.55)');
+            borderGrad.addColorStop(1, 'rgba(56, 189, 248, 0.7)');
+            roundRect(bx, by, bw, bh, 20);
+            ctx.strokeStyle = borderGrad;
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            // Typed prompt inside
+            const promptStr = 'Ôn thi Quản lý hoạt động bay cùng MU Exam Edition...';
+            const typedLen = Math.floor(promptStr.length * prog(t, 0.65, 2.75));
+            ctx.textAlign = 'left';
+            ctx.font = '500 24px "Inter", sans-serif';
+            ctx.fillStyle = '#f8fafc';
+            const displayStr = promptStr.slice(0, typedLen);
+            ctx.fillText(displayStr, bx + 30, by + 48);
+
+            // Blinking cursor
+            if (Math.floor(t * 2.5) % 2 === 0 || t < 2.8) {
+                const tw = ctx.measureText(displayStr).width;
+                ctx.fillStyle = '#fbe122';
+                ctx.fillRect(bx + 34 + tw, by + 33, 2.5, 28);
+            }
+
+            // Bottom pill bar inside prompt box
+            ctx.font = '600 15px "Inter", sans-serif';
+            ctx.fillStyle = '#a3a3a3';
+            ctx.fillText('✦  VAA • Quản lý hoạt động bay', bx + 30, by + 98);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillText('MU Exam Edition  ▾', bx + bw - 82, by + 98);
+
+            // Send button + click pulse
+            const clickT = prog(t, 3.05, 3.45);
+            const btnScale = clickT > 0 && clickT < 1 ? 0.88 + 0.12 * easeOutBack(clickT) : 1;
+            const sbx = bx + bw - 48, sby = by + 96;
+            if (clickT > 0) {
+                ctx.beginPath();
+                ctx.arc(sbx, sby, 20 + clickT * 52, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(251, 225, 34, ${(1 - clickT) * 0.7})`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            ctx.save();
+            ctx.translate(sbx, sby);
+            ctx.scale(btnScale, btnScale);
+            roundRect(-20, -20, 40, 40, 12);
+            ctx.fillStyle = '#da291c';
+            ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.textAlign = 'center';
+            ctx.font = '700 20px "Inter", sans-serif';
+            ctx.fillText('↑', 0, 1);
+            ctx.restore();
+
+            // Subtle floating cursor gliding to send button
+            const curP = easeInOutCubic(prog(t, 1.8, 3.05));
+            if (curP > 0) {
+                const cx = (bx + 220) + (sbx - (bx + 220)) * curP;
+                const cy = (by + 45) + (sby - (by + 45)) * curP;
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.fillStyle = '#7dd3fc';
+                ctx.shadowColor = '#38bdf8';
+                ctx.shadowBlur = 12;
+                ctx.beginPath();
+                ctx.moveTo(0, 0); ctx.lineTo(0, 22); ctx.lineTo(6, 17); ctx.lineTo(13, 19); ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        // ACT 2: Split-screen live telemetry logs (4.15s - 9.45s)
+        function drawAct2(t) {
+            const fadeIn = easeOutCubic(prog(t, 4.15, 4.8));
+            const fadeOut = 1 - easeInOutCubic(prog(t, 8.85, 9.45));
+            const alpha = fadeIn * fadeOut;
+            if (alpha <= 0.005) return;
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+
+            // Center divider line
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(W * 0.45, 0);
+            ctx.lineTo(W * 0.45, H);
+            ctx.stroke();
+
+            // Left editorial serif title
+            const tx = W * 0.225;
+            const slideY = (1 - easeOutCubic(prog(t, 4.2, 5.1))) * 24;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = 'italic 700 58px "Playfair Display", Georgia, serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = 'rgba(218, 41, 28, 0.45)';
+            ctx.shadowBlur = 24;
+            ctx.fillText('Ôn tập & Thi thử', tx, H / 2 - 34 + slideY);
+            ctx.fillStyle = '#fbe122';
+            ctx.shadowColor = 'rgba(251, 225, 34, 0.35)';
+            ctx.fillText('đúng chất MU', tx, H / 2 + 34 + slideY);
+            ctx.shadowBlur = 0;
+
+            ctx.font = '600 16px "Inter", sans-serif';
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('Học viện Hàng không Việt Nam • VAA', tx, H / 2 + 104 + slideY);
+
+            // Right live terminal header
+            const rx = W * 0.485, rw = W * 0.48;
+            ctx.fillStyle = 'rgba(8, 10, 18, 0.72)';
+            roundRect(rx, 46, rw, H - 92, 16);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Top bar inside terminal
+            ctx.beginPath();
+            ctx.arc(rx + 22, 74, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#00ff85';
+            ctx.fill();
+            ctx.textAlign = 'left';
+            ctx.font = '600 13px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#cbd5e1';
+            const loadedCount = Math.min(LOGS.length, Math.floor(prog(t, 4.3, 8.2) * LOGS.length) + 1);
+            ctx.fillText(`thi_cung_mu.live_sync  •  ${loadedCount}/${LOGS.length} modules active`, rx + 36, 74);
+
+            ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+            ctx.beginPath(); ctx.moveTo(rx, 98); ctx.lineTo(rx + rw, 98); ctx.stroke();
+
+            // Scrolling log rows
+            const scrollStart = 4.35;
+            const rowH = 40;
+            const maxVisible = 12;
+            const curProgress = prog(t, scrollStart, 8.55);
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(rx + 8, 104, rw - 16, H - 160);
+            ctx.clip();
+
+            const scrollOffset = Math.max(0, (curProgress * LOGS.length - maxVisible + 1)) * rowH;
+            LOGS.forEach((lg, i) => {
+                const appear = prog(t, scrollStart + i * 0.28, scrollStart + i * 0.28 + 0.35);
+                if (appear <= 0) return;
+                const y = 132 + i * rowH - scrollOffset;
+                if (y < 90 || y > H - 40) return;
+
+                ctx.globalAlpha = alpha * appear;
+                if (i === loadedCount - 1) {
+                    ctx.fillStyle = 'rgba(218, 41, 28, 0.14)';
+                    roundRect(rx + 12, y - 16, rw - 24, 32, 6);
+                    ctx.fill();
+                }
+
+                ctx.font = '700 12px "JetBrains Mono", monospace';
+                ctx.fillStyle = lg.col;
+                ctx.textAlign = 'left';
+                ctx.fillText(`> ${lg.tag}`, rx + 20, y);
+
+                ctx.font = '400 12.5px "JetBrains Mono", monospace';
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillText(lg.text, rx + 126, y);
+
+                // Mini status pill bar
+                ctx.textAlign = 'right';
+                ctx.font = '600 11px "JetBrains Mono", monospace';
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(lg.status, rx + rw - 22, y);
+            });
+            ctx.restore();
+            ctx.restore();
+        }
+
+        function drawFourPointStar(cx, cy, r, color, glowAlpha = 0.7) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            const glow = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r * 2.4);
+            glow.addColorStop(0, `rgba(255, 255, 255, ${glowAlpha})`);
+            glow.addColorStop(0.45, color === '#fbe122' ? `rgba(251, 225, 34, ${glowAlpha * 0.45})` : `rgba(56, 189, 248, ${glowAlpha * 0.5})`);
+            glow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 2.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(0, -r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.quadraticCurveTo(0, 0, 0, r);
+            ctx.quadraticCurveTo(0, 0, -r, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -r);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // ACT 3: Concentric ATC radar + MU Crest core reveal (9.1s - 12.8s)
+        function drawAct3(t) {
+            const fadeIn = easeOutCubic(prog(t, 9.1, 9.8));
+            const fadeOut = 1 - easeInOutCubic(prog(t, 12.3, 12.85));
+            const alpha = fadeIn * fadeOut;
+            if (alpha <= 0.005) return;
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            const cx = W / 2, cy = H / 2;
+
+            // Radiating ATC radar rings
+            for (let k = 0; k < 4; k++) {
+                const rp = ((t * 0.55 + k * 0.25) % 1);
+                ctx.beginPath();
+                ctx.arc(cx, cy, 70 + rp * 340, 0, Math.PI * 2);
+                ctx.strokeStyle = k % 2 === 0
+                    ? `rgba(218, 41, 28, ${(1 - rp) * 0.5})`
+                    : `rgba(56, 189, 248, ${(1 - rp) * 0.35})`;
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+            }
+
+            // Rotating radar sweep wedge
+            const sweepAngle = (t - 9.1) * 1.9;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(sweepAngle);
+            const sw = ctx.createLinearGradient(0, 0, 290, 0);
+            sw.addColorStop(0, 'rgba(251, 225, 34, 0.38)');
+            sw.addColorStop(1, 'rgba(251, 225, 34, 0)');
+            ctx.strokeStyle = sw;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(290, 0); ctx.stroke();
+            ctx.restore();
+
+            // Glowing emblem core
+            const pop = easeOutBack(prog(t, 9.25, 10.2));
+            const crestGlow = ctx.createRadialGradient(cx, cy, 18, cx, cy, 175 * pop);
+            crestGlow.addColorStop(0, 'rgba(251, 225, 34, 0.45)');
+            crestGlow.addColorStop(0.5, 'rgba(218, 41, 28, 0.28)');
+            crestGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = crestGlow;
+            ctx.beginPath(); ctx.arc(cx, cy, 175 * pop, 0, Math.PI * 2); ctx.fill();
+
+            if (muLogoReady) {
+                const sz = 164 * pop;
+                ctx.drawImage(muLogo, cx - sz / 2, cy - sz / 2, sz, sz);
+            } else {
+                drawFourPointStar(cx, cy, 78 * pop, '#fbe122', 0.9);
+            }
+
+            // Subtitle under crest
+            const subP = easeOutCubic(prog(t, 10.2, 11.1));
+            ctx.globalAlpha = alpha * subP;
+            ctx.textAlign = 'center';
+            ctx.font = 'italic 600 32px "Playfair Display", Georgia, serif';
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillText('Quản lý hoạt động bay • Radar & Bản lĩnh', cx, cy + 148 + (1 - subP) * 16);
+
+            ctx.restore();
+        }
+
+        // ACT 4: Curved glowing Bézier trails connecting 4 core pillars (12.55s - 16.75s)
+        function drawAct4(t) {
+            const fadeIn = easeOutCubic(prog(t, 12.55, 13.1));
+            const fadeOut = 1 - easeInOutCubic(prog(t, 16.2, 16.75));
+            const alpha = fadeIn * fadeOut;
+            if (alpha <= 0.005) return;
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            const cx = W / 2, cy = H / 2;
+
+            const nodes = [
+                { label: 'Trắc nghiệm', sub: 'Học theo chương & Đề thi thử', x: 255, y: 185, cpx: 445, cpy: 195, col: '#ff4b3e' },
+                { label: 'Tự luận AI', sub: 'Chấm đối chiếu ngữ nghĩa', x: 1025, y: 185, cpx: 835, cpy: 195, col: '#38bdf8' },
+                { label: 'BXH & C1', sub: 'Premier League & Champions League', x: 255, y: 535, cpx: 445, cpy: 525, col: '#00ff85' },
+                { label: 'Tính GPA', sub: '20 / 30 / 50 & Biểu đồ xu hướng', x: 1025, y: 535, cpx: 835, cpy: 525, col: '#fbe122' }
+            ];
+
+            nodes.forEach((n, idx) => {
+                const p = easeOutCubic(prog(t, 12.75 + idx * 0.22, 13.95 + idx * 0.22));
+                if (p <= 0) return;
+
+                // Animated quadratic Bézier arc from center outward
+                ctx.save();
+                ctx.strokeStyle = n.col;
+                ctx.lineWidth = 2.6;
+                ctx.shadowColor = n.col;
+                ctx.shadowBlur = 16;
+                ctx.beginPath();
+                const steps = 40;
+                for (let s = 0; s <= Math.floor(steps * p); s++) {
+                    const u = s / steps;
+                    const px = (1 - u) * (1 - u) * cx + 2 * (1 - u) * u * n.cpx + u * u * n.x;
+                    const py = (1 - u) * (1 - u) * cy + 2 * (1 - u) * u * n.cpy + u * u * n.y;
+                    if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+
+                // Moving bright spark along arc
+                const u = p;
+                const sx = (1 - u) * (1 - u) * cx + 2 * (1 - u) * u * n.cpx + u * u * n.x;
+                const sy = (1 - u) * (1 - u) * cy + 2 * (1 - u) * u * n.cpy + u * u * n.y;
+                drawFourPointStar(sx, sy, 10, '#ffffff', 0.9);
+                ctx.restore();
+
+                // Pillar title card once arc lands
+                const tp = easeOutCubic(prog(t, 13.55 + idx * 0.22, 14.3 + idx * 0.22));
+                if (tp > 0) {
+                    ctx.save();
+                    ctx.globalAlpha = alpha * tp;
+                    ctx.textAlign = 'center';
+                    ctx.font = 'italic 700 44px "Playfair Display", Georgia, serif';
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowColor = n.col;
+                    ctx.shadowBlur = 18;
+                    ctx.fillText(n.label, n.x, n.y - 34 + (1 - tp) * 12);
+                    ctx.shadowBlur = 0;
+
+                    ctx.font = '600 15px "Inter", sans-serif';
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.fillText(n.sub, n.x, n.y + 40 + (1 - tp) * 12);
+                    ctx.restore();
+                }
+            });
+
+            // Central glowing crest node
+            const pulse = 1 + 0.04 * Math.sin(t * 4);
+            ctx.beginPath();
+            ctx.arc(cx, cy, 82 * pulse, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(251, 225, 34, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            if (muLogoReady) {
+                const sz = 112 * pulse;
+                ctx.drawImage(muLogo, cx - sz / 2, cy - sz / 2, sz, sz);
+            } else {
+                drawFourPointStar(cx, cy, 48 * pulse, '#fbe122', 0.9);
+            }
+
+            ctx.restore();
+        }
+
+        // ACT 5: Final Brand Lockup (16.45s - 20.0s)
+        function drawAct5(t) {
+            const p = easeOutCubic(prog(t, 16.45, 17.5));
+            if (p <= 0.005) return;
+
+            ctx.save();
+            ctx.globalAlpha = p;
+            const cx = W / 2, cy = H / 2;
+
+            // Golden/red aura behind logo lockup
+            const aura = ctx.createRadialGradient(cx, cy - 20, 20, cx, cy - 20, 360);
+            aura.addColorStop(0, 'rgba(218, 41, 28, 0.30)');
+            aura.addColorStop(0.55, 'rgba(251, 225, 34, 0.08)');
+            aura.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = aura;
+            ctx.fillRect(0, 0, W, H);
+
+            // Subtle ring framing
+            ctx.beginPath();
+            ctx.arc(cx, cy - 82, 74 * easeOutBack(prog(t, 16.5, 17.4)), 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(251, 225, 34, 0.38)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // Crest
+            const lp = easeOutBack(prog(t, 16.5, 17.45));
+            if (muLogoReady) {
+                const sz = 122 * lp;
+                ctx.drawImage(muLogo, cx - sz / 2, cy - 82 - sz / 2, sz, sz);
+            }
+
+            // Main Title
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const titleP = easeOutCubic(prog(t, 16.9, 17.7));
+            ctx.globalAlpha = p * titleP;
+            ctx.font = '800 84px "Barlow Condensed", "Inter", sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = 'rgba(218, 41, 28, 0.65)';
+            ctx.shadowBlur = 32;
+            ctx.fillText('THI CÙNG MU', cx, cy + 52 + (1 - titleP) * 18);
+            ctx.shadowBlur = 0;
+
+            // Subtitle
+            ctx.font = 'italic 600 28px "Playfair Display", Georgia, serif';
+            ctx.fillStyle = '#fbe122';
+            ctx.fillText('Hệ thống ôn thi Quản lý hoạt động bay • VAA', cx, cy + 114 + (1 - titleP) * 14);
+
+            // URL Pill
+            const urlP = easeOutCubic(prog(t, 17.45, 18.25));
+            ctx.globalAlpha = p * urlP;
+            const pw = 420, ph = 46;
+            roundRect(cx - pw / 2, cy + 158, pw, ph, 23);
+            ctx.fillStyle = 'rgba(218, 41, 28, 0.22)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 225, 34, 0.6)';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+
+            ctx.font = '700 18px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillText('khangaoden.github.io/thi-cung-mu', cx, cy + 182);
+
+            ctx.restore();
+        }
+
+        function renderFrame(t) {
+            drawAmbientBackground(t);
+            drawAct1(t);
+            drawAct2(t);
+            drawAct3(t);
+            drawAct4(t);
+            drawAct5(t);
+
+            // Subtle vignette
+            const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.38, W / 2, H / 2, W * 0.68);
+            vig.addColorStop(0, 'rgba(0,0,0,0)');
+            vig.addColorStop(1, 'rgba(0,0,0,0.48)');
+            ctx.fillStyle = vig;
+            ctx.fillRect(0, 0, W, H);
+        }
+
+        // Playback state
+        let currentTime = 0;
+        let playing = true;
+        let lastTs = null;
+        const progressFill = document.getElementById('progress-fill');
+        const timeLabel = document.getElementById('time-label');
+        const btnPlay = document.getElementById('btn-play');
+
+        function updateHud() {
+            progressFill.style.width = `${(currentTime / DURATION) * 100}%`;
+            timeLabel.textContent = `${currentTime.toFixed(1).padStart(4, '0')} / ${DURATION.toFixed(1)}s`;
+            btnPlay.textContent = playing ? '⏸ Tạm dừng' : '▶ Phát';
+        }
+
+        function tick(ts) {
+            if (lastTs === null) lastTs = ts;
+            const dt = Math.min(0.05, (ts - lastTs) / 1000);
+            lastTs = ts;
+            if (playing) {
+                currentTime += dt;
+                if (currentTime >= DURATION) {
+                    currentTime = DURATION;
+                    playing = false;
+                    if (activeRecorder && activeRecorder.state === 'recording') {
+                        activeRecorder.stop();
+                    }
+                }
+            }
+            renderFrame(currentTime);
+            updateHud();
+            requestAnimationFrame(tick);
+        }
+
+        // Expose seek helper for headless QA
+        window.__seekTrailer = (sec) => {
+            playing = false;
+            currentTime = clamp(sec, 0, DURATION);
+            renderFrame(currentTime);
+            updateHud();
+        };
+
+        btnPlay.onclick = () => {
+            if (currentTime >= DURATION) currentTime = 0;
+            playing = !playing;
+            lastTs = null;
+            updateHud();
+        };
+        document.getElementById('btn-replay').onclick = () => {
+            currentTime = 0;
+            playing = true;
+            lastTs = null;
+            updateHud();
+        };
+        document.getElementById('progress-track').onclick = (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = clamp((e.clientX - rect.left) / rect.width);
+            currentTime = ratio * DURATION;
+            renderFrame(currentTime);
+            updateHud();
+        };
+        document.getElementById('btn-fs').onclick = () => {
+            const el = document.getElementById('stage-wrap');
+            if (!document.fullscreenElement) el.requestFullscreen?.();
+            else document.exitFullscreen?.();
+        };
+
+        // 1-Click WebM Exporter using MediaRecorder (zero external tools needed!)
+        let activeRecorder = null;
+        const btnExport = document.getElementById('btn-export');
+        const recStatus = document.getElementById('rec-status');
+        btnExport.onclick = () => {
+            if (!canvas.captureStream || !window.MediaRecorder) {
+                alert('Trình duyệt của bạn không hỗ trợ quay video Canvas trực tiếp. Hãy dùng Chrome/Edge mới nhất.');
+                return;
+            }
+            const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+                ? 'video/webm;codecs=vp9'
+                : 'video/webm';
+            const stream = canvas.captureStream(60);
+            const chunks = [];
+            activeRecorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+            activeRecorder.ondataavailable = ev => { if (ev.data.size > 0) chunks.push(ev.data); };
+            activeRecorder.onstop = () => {
+                const blob = new Blob(chunks, { type: mime });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'thi-cung-mu-intro-trailer.webm';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+                btnExport.disabled = false;
+                recStatus.classList.remove('show');
+                activeRecorder = null;
+            };
+            btnExport.disabled = true;
+            recStatus.classList.add('show');
+            currentTime = 0;
+            playing = true;
+            lastTs = null;
+            activeRecorder.start();
+        };
+
+        requestAnimationFrame(tick);
+    </script>
+</body>
+</html>
