@@ -881,6 +881,105 @@
             background: #221F1A !important;
             border-color: rgba(245, 196, 81, 0.55) !important;
         }
+
+        /* =========================================================
+           9. EPL & UEFA CHAMPIONS LEAGUE (C1) BROADCAST ATMOSPHERE
+           ========================================================= */
+        .matchday-arena {
+            background:
+                radial-gradient(ellipse 85% 55% at 15% 0%, rgba(55, 0, 60, 0.42), transparent 62%),
+                radial-gradient(ellipse 70% 50% at 92% 8%, rgba(14, 165, 233, 0.16), transparent 60%),
+                linear-gradient(180deg, #100c14 0%, #090a0f 100%);
+        }
+        .matchday-top-ribbon {
+            background: linear-gradient(90deg, #37003c 0%, #da291c 35%, #fbe122 60%, #0ea5e9 100%);
+        }
+        /* Fixtures Spotlight Theme: EPL vs UCL */
+        .matchday-spotlight {
+            transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .matchday-spotlight.theme-epl {
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255, 40, 130, 0.18), transparent 42%),
+                radial-gradient(circle at 88% 12%, rgba(0, 255, 133, 0.10), transparent 38%),
+                linear-gradient(135deg, #210025 0%, #16091f 48%, #0c0d14 100%);
+            border-color: rgba(255, 40, 130, 0.42);
+            box-shadow: 0 18px 42px -20px rgba(55, 0, 60, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .matchday-spotlight.theme-ucl {
+            background:
+                radial-gradient(circle at 18% 16%, rgba(56, 189, 248, 0.22), transparent 42%),
+                radial-gradient(circle at 82% 10%, rgba(99, 102, 241, 0.20), transparent 40%),
+                linear-gradient(135deg, #040d2b 0%, #081847 50%, #040a1f 100%);
+            border-color: rgba(56, 189, 248, 0.48);
+            box-shadow: 0 18px 42px -20px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(125, 211, 252, 0.15);
+        }
+        .matchday-vs-stage {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.45) 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 30px -16px rgba(0,0,0,0.85);
+        }
+        .matchday-vs-stage::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                repeating-linear-gradient(
+                    90deg,
+                    transparent 0,
+                    transparent 44px,
+                    rgba(255,255,255,0.025) 44px,
+                    rgba(255,255,255,0.025) 45px
+                );
+            mask-image: linear-gradient(180deg, rgba(0,0,0,0.65), transparent 90%);
+        }
+        .matchday-led-box {
+            background: linear-gradient(180deg, rgba(16, 16, 22, 0.96) 0%, rgba(6, 6, 10, 0.98) 100%);
+            box-shadow: 0 0 24px rgba(251, 225, 34, 0.14), inset 0 1px 0 rgba(251, 225, 34, 0.28);
+        }
+        /* Subtle starlight dots for UCL surfaces */
+        .ucl-star-pattern {
+            background-image:
+                radial-gradient(rgba(186, 230, 253, 0.55) 1px, transparent 1px),
+                radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+            background-size: 38px 38px, 61px 61px;
+            background-position: 0 0, 19px 23px;
+        }
+        /* EPL diagonal broadcast pattern */
+        .epl-broadcast-pattern {
+            background-image: repeating-linear-gradient(
+                -52deg,
+                rgba(255, 40, 130, 0.06) 0,
+                rgba(255, 40, 130, 0.06) 2px,
+                transparent 2px,
+                transparent 18px
+            );
+        }
+        /* Standings Board Theme */
+        #mu-standings-board.board-theme-epl {
+            background: linear-gradient(180deg, #16041b 0%, #0d0c12 100%);
+            border-color: rgba(255, 40, 130, 0.35);
+            box-shadow: 0 14px 36px -22px rgba(255, 40, 130, 0.35);
+        }
+        #mu-standings-board.board-theme-ucl {
+            background: linear-gradient(180deg, #061233 0%, #070b1a 100%);
+            border-color: rgba(56, 189, 248, 0.38);
+            box-shadow: 0 14px 36px -22px rgba(56, 189, 248, 0.35);
+        }
+        .matchday-fixture-card {
+            transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+        }
+        .matchday-fixture-card:hover {
+            transform: translateX(3px);
+        }
+        @keyframes mdLivePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 133, 0.55); }
+            50% { box-shadow: 0 0 0 6px rgba(0, 255, 133, 0); }
+        }
+        .md-live-dot {
+            animation: mdLivePulse 1.8s infinite;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-mu-black text-white selection:bg-mu-red selection:text-white">
@@ -1706,91 +1805,104 @@
                 </button>
             </nav>
 
-            <div class="bg-[#141414]/95 border border-mu-border rounded-2xl p-4 sm:p-6 shadow-2xl relative overflow-hidden space-y-5">
-                <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-mu-red via-mu-gold to-sky-400"></div>
+            <div class="matchday-arena border border-white/10 rounded-2xl p-4 sm:p-6 shadow-2xl relative overflow-hidden space-y-5">
+                <div class="absolute top-0 inset-x-0 h-[3px] matchday-top-ribbon"></div>
 
                 <!-- Hàng trên (Nổi bật): Trận tiếp theo, Trận gần nhất & Lịch thi đấu EPL / UCL -->
-                <div id="matchday-fixtures-block" class="relative overflow-hidden rounded-2xl p-4 sm:p-5 border border-mu-red/45 bg-gradient-to-br from-[#19070a] via-[#101117] to-[#0b0c10] shadow-xl flex flex-col justify-between gap-4">
-                    <div class="pointer-events-none absolute -top-16 -right-10 w-64 h-44 bg-mu-red/15 blur-3xl rounded-full"></div>
-                    <div class="relative z-10 flex items-center justify-between flex-wrap gap-2 pb-2.5 border-b border-white/10">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <button type="button" id="match-tab-next" onclick="switchMatchWidgetTab('next')" class="px-3 py-1.5 rounded-lg bg-mu-red text-white text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
+                <div id="matchday-fixtures-block" class="matchday-spotlight theme-epl relative overflow-hidden rounded-2xl p-4 sm:p-5 border flex flex-col justify-between gap-4">
+                    <div id="matchday-spotlight-pattern" class="pointer-events-none absolute inset-0 epl-broadcast-pattern opacity-80"></div>
+                    <div class="pointer-events-none absolute -top-16 -right-12 w-72 h-48 bg-mu-red/15 blur-3xl rounded-full"></div>
+                    <div class="relative z-10 flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-white/10">
+                        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                            <button type="button" id="match-tab-next" onclick="switchMatchWidgetTab('next')" class="px-3 py-1.5 rounded-lg bg-[#37003c] border border-[#00ff85]/50 text-[#00ff85] text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all whitespace-nowrap">
                                 Trận tiếp theo
                             </button>
-                            <button type="button" id="match-tab-epl" onclick="switchMatchWidgetTab('epl')" class="px-3 py-1.5 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
+                            <button type="button" id="match-tab-epl" onclick="switchMatchWidgetTab('epl')" class="px-3 py-1.5 rounded-lg bg-black/45 hover:bg-[#37003c]/70 border border-white/10 text-gray-300 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
                                 Lịch EPL
                             </button>
-                            <button type="button" id="match-tab-ucl" onclick="switchMatchWidgetTab('ucl')" class="px-3 py-1.5 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
-                                Lịch UCL
+                            <button type="button" id="match-tab-ucl" onclick="switchMatchWidgetTab('ucl')" class="px-3 py-1.5 rounded-lg bg-black/45 hover:bg-sky-950/80 border border-white/10 text-gray-300 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
+                                <i class="fa-solid fa-star text-[9px] text-sky-400 mr-1"></i>Lịch C1
                             </button>
                         </div>
                         <div id="match-venue-filter-bar" class="hidden flex items-center gap-1.5 flex-wrap">
                             <button type="button" data-venue-filter="all" onclick="setMatchFixtureFilter('all')" class="px-2.5 py-1 rounded-lg bg-mu-red text-white text-[11px] font-bold uppercase tracking-wider transition-all">Tất cả</button>
-                            <button type="button" data-venue-filter="home" onclick="setMatchFixtureFilter('home')" class="px-2.5 py-1 rounded-lg bg-mu-card border border-mu-border text-gray-300 text-[11px] font-bold uppercase tracking-wider transition-all">Sân nhà (H)</button>
-                            <button type="button" data-venue-filter="away" onclick="setMatchFixtureFilter('away')" class="px-2.5 py-1 rounded-lg bg-mu-card border border-mu-border text-gray-300 text-[11px] font-bold uppercase tracking-wider transition-all">Sân khách (A)</button>
+                            <button type="button" data-venue-filter="home" onclick="setMatchFixtureFilter('home')" class="px-2.5 py-1 rounded-lg bg-black/50 border border-white/15 text-gray-300 text-[11px] font-bold uppercase tracking-wider transition-all">Sân nhà (H)</button>
+                            <button type="button" data-venue-filter="away" onclick="setMatchFixtureFilter('away')" class="px-2.5 py-1 rounded-lg bg-black/50 border border-white/15 text-gray-300 text-[11px] font-bold uppercase tracking-wider transition-all">Sân khách (A)</button>
                         </div>
-                        <span id="mu-next-match-comp" class="text-xs text-mu-gold font-semibold whitespace-nowrap">Premier League / UCL</span>
+                        <span id="mu-next-match-comp" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 border border-mu-gold/30 text-[11px] text-mu-gold font-extrabold uppercase tracking-wider whitespace-nowrap">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#00ff85] md-live-dot"></span>
+                            Premier League / UCL
+                        </span>
                     </div>
 
-                    <!-- Panel 1: Trận tiếp theo (Hero Spotlight) -->
+                    <!-- Panel 1: Trận tiếp theo (Hero Broadcast Stage) -->
                     <div id="match-panel-next" class="relative z-10 flex flex-col justify-between gap-3.5">
-                        <div class="rounded-xl bg-black/55 border border-white/10 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-inner">
-                            <div class="min-w-0 flex-1 space-y-2.5">
+                        <div class="matchday-vs-stage relative overflow-hidden rounded-xl border border-white/15 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="relative z-10 min-w-0 flex-1 space-y-3">
                                 <div class="flex items-center flex-wrap gap-2">
-                                    <span id="mu-next-match-badge" class="px-2.5 py-0.5 rounded bg-mu-red text-white text-[10px] font-extrabold uppercase tracking-wider shadow-mu-glow whitespace-nowrap">
+                                    <span id="mu-next-match-badge" class="px-2.5 py-0.5 rounded bg-[#ff2882] text-white text-[10px] font-extrabold uppercase tracking-widest shadow-sm whitespace-nowrap">
                                         NEXT MATCH
                                     </span>
-                                    <span id="mu-next-match-venue" class="px-2.5 py-0.5 rounded bg-mu-card border border-mu-gold/30 text-xs font-bold text-mu-gold whitespace-nowrap">
+                                    <span id="mu-next-match-venue" class="px-2.5 py-0.5 rounded bg-black/55 border border-mu-gold/35 text-[11px] font-bold text-mu-gold whitespace-nowrap">
                                         Sân khách (A)
                                     </span>
                                 </div>
-                                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-                                    <img id="mu-next-home-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/360.png" alt="Home" onerror="this.onerror=null;this.src='https://placehold.co/64x64/DA291C/FBE122?text=MU'" class="w-11 h-11 sm:w-14 sm:h-14 object-contain flex-shrink-0 drop-shadow-[0_4px_12px_rgba(218,41,28,0.45)]">
+                                <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+                                    <div class="relative flex-shrink-0">
+                                        <div class="absolute inset-0 bg-mu-red/25 blur-xl rounded-full scale-110"></div>
+                                        <img id="mu-next-home-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/360.png" alt="Home" onerror="this.onerror=null;this.src='https://placehold.co/64x64/DA291C/FBE122?text=MU'" class="relative w-12 h-12 sm:w-16 sm:h-16 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]">
+                                    </div>
                                     <div id="mu-next-match" class="font-sport text-xl sm:text-3xl font-bold uppercase text-white tracking-wide leading-tight min-w-0 break-words">
                                         Man Utd vs Đang tải...
                                     </div>
-                                    <img id="mu-next-away-logo" src="https://placehold.co/64x64/181818/A3A3A3?text=OPP" alt="Away" class="w-11 h-11 sm:w-14 sm:h-14 object-contain flex-shrink-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+                                    <div class="relative flex-shrink-0">
+                                        <div class="absolute inset-0 bg-white/10 blur-xl rounded-full scale-110"></div>
+                                        <img id="mu-next-away-logo" src="https://placehold.co/64x64/181818/A3A3A3?text=OPP" alt="Away" class="relative w-12 h-12 sm:w-16 sm:h-16 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]">
+                                    </div>
                                 </div>
-                                <p id="mu-next-match-time" class="text-xs sm:text-sm text-gray-200 font-medium flex items-center gap-1.5">
-                                    <i class="fa-regular fa-clock text-mu-gold"></i>
+                                <p id="mu-next-match-time" class="text-xs sm:text-sm text-gray-200 font-medium flex items-center gap-2">
+                                    <i class="fa-regular fa-clock text-[#00ff85]"></i>
                                     <span>Đang cập nhật giờ bóng lăn...</span>
                                 </p>
                             </div>
 
-                            <div class="flex-shrink-0 bg-gradient-to-b from-mu-red/20 to-mu-black/95 border-2 border-mu-gold/55 rounded-xl px-4 sm:px-5 py-3 flex lg:flex-col items-center lg:items-end justify-between lg:justify-center gap-1 shadow-mu-glow">
-                                <span class="text-[10px] uppercase tracking-widest text-gray-300 font-bold block whitespace-nowrap">Đếm ngược</span>
-                                <span id="mu-next-match-countdown" class="font-sport text-2xl sm:text-3xl font-bold text-mu-gold whitespace-nowrap leading-none">
+                            <div class="relative z-10 flex-shrink-0 matchday-led-box border border-mu-gold/50 rounded-xl px-4 sm:px-5 py-3 flex lg:flex-col items-center lg:items-end justify-between lg:justify-center gap-1">
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-gray-300 font-bold block whitespace-nowrap">Kick-off trong</span>
+                                <span id="mu-next-match-countdown" class="font-sport text-2xl sm:text-3xl font-bold text-mu-gold whitespace-nowrap leading-none tracking-wide">
                                     --
                                 </span>
                             </div>
                         </div>
 
-                        <div id="mu-next-ucl-strip" class="hidden relative overflow-hidden rounded-lg px-3.5 py-2 border border-sky-500/40 bg-[#060d22] flex items-center justify-between gap-2 text-xs">
+                        <div id="mu-next-ucl-strip" class="hidden relative overflow-hidden rounded-xl px-3.5 py-2.5 border border-sky-400/45 bg-gradient-to-r from-[#040d2b] via-[#0a2363] to-[#040d2b] flex items-center justify-between gap-2 text-xs shadow-lg">
                             <img src="https://wallpapers.com/images/hd/uefa-champions-league-star-football-logo-8dv90jbvwwhzp9c0.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none select-none">
+                            <div class="pointer-events-none absolute inset-0 ucl-star-pattern opacity-45"></div>
                             <div class="relative z-10 flex items-center gap-2 min-w-0">
-                                <span class="px-2 py-0.5 rounded bg-sky-500 text-black font-extrabold text-[10px] uppercase flex-shrink-0 whitespace-nowrap">UCL NEXT</span>
-                                <span id="mu-next-ucl-strip-text" class="text-sky-100 font-semibold truncate">Đang tải lịch UCL...</span>
+                                <span class="px-2 py-0.5 rounded bg-sky-400 text-[#040d2b] font-extrabold text-[10px] uppercase flex-shrink-0 whitespace-nowrap flex items-center gap-1">
+                                    <i class="fa-solid fa-star text-[8px]"></i> UCL NEXT
+                                </span>
+                                <span id="mu-next-ucl-strip-text" class="text-sky-50 font-bold truncate">Đang tải lịch UCL...</span>
                             </div>
-                            <span id="mu-next-ucl-strip-time" class="relative z-10 text-xs text-sky-300 font-bold whitespace-nowrap flex-shrink-0">--</span>
+                            <span id="mu-next-ucl-strip-time" class="relative z-10 text-xs text-sky-300 font-extrabold whitespace-nowrap flex-shrink-0">--</span>
                         </div>
 
                         <!-- Kết quả 1 trận đấu gần nhất (EPL hoặc C1) -->
-                        <div id="mu-last-match-strip" class="hidden pt-2.5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div id="mu-last-match-strip" class="hidden pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span id="mu-last-match-comp-badge" class="px-2.5 py-0.5 rounded bg-[#1A1B22] border border-mu-border text-[10px] font-extrabold uppercase tracking-wider text-gray-300 whitespace-nowrap flex-shrink-0">
+                                <span id="mu-last-match-comp-badge" class="px-2.5 py-0.5 rounded bg-black/50 border border-white/15 text-[10px] font-extrabold uppercase tracking-wider text-gray-300 whitespace-nowrap flex-shrink-0">
                                     TRẬN VỪA QUA
                                 </span>
                                 <span id="mu-last-match-outcome" class="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider whitespace-nowrap flex-shrink-0">
                                     --
                                 </span>
-                                <span id="mu-last-match-date" class="text-xs text-mu-muted font-medium whitespace-nowrap truncate">
+                                <span id="mu-last-match-date" class="text-xs text-gray-300 font-medium whitespace-nowrap truncate">
                                     --/--
                                 </span>
                             </div>
-                            <div class="flex items-center gap-2.5 bg-[#111116] border border-mu-border/90 rounded-lg px-3 py-2 flex-shrink-0">
+                            <div class="flex items-center gap-2.5 bg-black/60 border border-white/15 rounded-lg px-3 py-2 flex-shrink-0 shadow-inner">
                                 <img id="mu-last-home-logo" src="" alt="Home" class="w-5 h-5 object-contain flex-shrink-0">
                                 <span id="mu-last-home-name" class="text-xs sm:text-sm font-bold text-white whitespace-nowrap">Man Utd</span>
-                                <span id="mu-last-score" class="px-2.5 py-0.5 rounded bg-mu-black border border-mu-gold/40 font-sport text-base font-bold text-mu-gold whitespace-nowrap">0 - 0</span>
+                                <span id="mu-last-score" class="px-2.5 py-0.5 rounded bg-gradient-to-b from-[#23232c] to-[#0a0a0e] border border-mu-gold/50 font-sport text-base font-bold text-mu-gold whitespace-nowrap">0 - 0</span>
                                 <span id="mu-last-away-name" class="text-xs sm:text-sm font-bold text-white whitespace-nowrap">Đối thủ</span>
                                 <img id="mu-last-away-logo" src="" alt="Away" class="w-5 h-5 object-contain flex-shrink-0">
                             </div>
@@ -1798,92 +1910,106 @@
                     </div>
 
                     <!-- Panel 2: Danh sách lịch EPL -->
-                    <div id="match-panel-epl" class="hidden relative z-10 overflow-hidden rounded-xl border border-mu-red/35 bg-[#12081a] p-3 space-y-2.5">
-                        <img src="https://static.vecteezy.com/system/resources/previews/035/674/784/non_2x/zigzag-blue-background-epl-english-premier-league-thumbnail-video-print-web-background-free-vector.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none select-none">
-                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(16,6,24,0.80) 0%, rgba(16,6,24,0.90) 100%);"></div>
+                    <div id="match-panel-epl" class="hidden relative z-10 overflow-hidden rounded-xl border border-[#ff2882]/40 bg-[#19031d] p-3 sm:p-3.5 space-y-2.5">
+                        <img src="https://static.vecteezy.com/system/resources/previews/035/674/784/non_2x/zigzag-blue-background-epl-english-premier-league-thumbnail-video-print-web-background-free-vector.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-20 pointer-events-none select-none">
+                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(35,0,39,0.82) 0%, rgba(12,6,18,0.92) 100%);"></div>
+                        <div class="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.18em] font-extrabold text-[#00ff85] pb-1.5 border-b border-white/10">
+                            <span>Premier League • Lịch thi đấu 2026/27</span>
+                            <span class="text-gray-300 font-semibold">Giờ Việt Nam</span>
+                        </div>
                         <div id="match-panel-epl-items" class="relative z-10 space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
-                        <div class="relative z-10 flex justify-center">
-                            <button type="button" id="epl-fixtures-toggle-btn" onclick="toggleExpandEplFixtures()" class="px-3.5 py-1.5 rounded-lg bg-mu-black/90 hover:bg-mu-hover border border-mu-red/40 text-xs font-bold text-mu-gold uppercase tracking-wider transition-all">
+                        <div class="relative z-10 flex justify-center pt-1">
+                            <button type="button" id="epl-fixtures-toggle-btn" onclick="toggleExpandEplFixtures()" class="px-4 py-1.5 rounded-lg bg-[#37003c] hover:bg-[#4d0054] border border-[#00ff85]/40 text-xs font-extrabold text-[#00ff85] uppercase tracking-wider transition-all">
                                 Xem thêm trận đấu
                             </button>
                         </div>
                     </div>
 
                     <!-- Panel 3: Danh sách lịch UCL -->
-                    <div id="match-panel-ucl" class="hidden relative z-10 overflow-hidden rounded-xl border border-sky-500/35 bg-[#050b1e] p-3">
+                    <div id="match-panel-ucl" class="hidden relative z-10 overflow-hidden rounded-xl border border-sky-400/45 bg-[#040d2b] p-3 sm:p-3.5 space-y-2.5">
                         <img src="https://wallpapers.com/images/hd/uefa-champions-league-star-football-logo-8dv90jbvwwhzp9c0.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none select-none">
-                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(5,11,30,0.78) 0%, rgba(5,11,30,0.88) 100%);"></div>
+                        <div class="absolute inset-0 pointer-events-none ucl-star-pattern opacity-35"></div>
+                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(4,13,43,0.78) 0%, rgba(3,8,28,0.90) 100%);"></div>
+                        <div class="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.18em] font-extrabold text-sky-300 pb-1.5 border-b border-sky-400/20">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-star text-[9px] text-sky-400"></i>UEFA Champions League • Lịch C1</span>
+                            <span class="text-sky-200/75 font-semibold">Giờ Việt Nam</span>
+                        </div>
                         <div id="match-panel-ucl-items" class="relative z-10 space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
                     </div>
                 </div>
 
                 <!-- Hàng dưới: BXH EPL & UEFA Champions League -->
-                <div id="matchday-standings-block" class="bg-mu-black/80 border border-mu-border/80 rounded-xl p-4 space-y-3.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs sm:text-sm uppercase tracking-wider text-white font-sport font-bold flex items-center gap-2 whitespace-nowrap">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <div id="matchday-standings-block" class="bg-black/55 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-xs sm:text-sm uppercase tracking-[0.14em] text-white font-sport font-bold flex items-center gap-2 whitespace-nowrap">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#00ff85] md-live-dot"></span>
                             BẢNG XẾP HẠNG MAN UTD
                         </span>
-                        <span class="text-[11px] text-mu-muted hidden sm:inline">Premier League &amp; UEFA Champions League</span>
+                        <span class="text-[11px] text-gray-400 hidden sm:inline font-semibold tracking-wide">Premier League &amp; UEFA Champions League</span>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                        <!-- Premier League -->
-                        <div class="relative overflow-hidden rounded-xl px-4 py-3.5 border border-mu-red/45 border-l-4 border-l-mu-red bg-[#12081a]">
-                            <img src="https://static.vecteezy.com/system/resources/previews/035/674/784/non_2x/zigzag-blue-background-epl-english-premier-league-thumbnail-video-print-web-background-free-vector.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-30 pointer-events-none select-none">
-                            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(115deg, rgba(16,6,24,0.90) 0%, rgba(28,10,36,0.74) 55%, rgba(16,6,24,0.92) 100%);"></div>
+                        <!-- Premier League Summary Card -->
+                        <div class="relative overflow-hidden rounded-xl px-4 py-4 border border-[#ff2882]/45 border-l-4 border-l-[#00ff85] bg-[#1e0022] shadow-lg">
+                            <img src="https://static.vecteezy.com/system/resources/previews/035/674/784/non_2x/zigzag-blue-background-epl-english-premier-league-thumbnail-video-print-web-background-free-vector.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none select-none">
+                            <div class="absolute inset-0 pointer-events-none epl-broadcast-pattern opacity-70"></div>
+                            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(120deg, rgba(44,0,49,0.92) 0%, rgba(55,0,60,0.72) 55%, rgba(18,5,24,0.94) 100%);"></div>
                             <div class="relative z-10 space-y-2.5">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-extrabold uppercase tracking-widest text-mu-red whitespace-nowrap">PREMIER LEAGUE</span>
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-[#00ff85] whitespace-nowrap">
+                                        <span class="w-1.5 h-3.5 rounded-sm bg-[#ff2882]"></span>
+                                        PREMIER LEAGUE
+                                    </span>
                                     <div id="mu-epl-form" class="flex items-center gap-1" title="Phong độ 5 trận gần nhất"></div>
                                 </div>
-                                <div class="grid grid-cols-3 gap-2 text-center items-center">
+                                <div class="grid grid-cols-3 gap-2 text-center items-center py-0.5">
                                     <div>
-                                        <span class="text-[10px] uppercase text-gray-300/80 font-bold block whitespace-nowrap">Hạng</span>
-                                        <span id="mu-epl-rank" class="font-sport text-2xl sm:text-3xl font-bold text-mu-red leading-tight whitespace-nowrap">#--</span>
+                                        <span class="text-[10px] uppercase text-pink-200/80 font-bold block whitespace-nowrap">Hạng</span>
+                                        <span id="mu-epl-rank" class="font-sport text-2xl sm:text-3xl font-bold text-white leading-tight whitespace-nowrap drop-shadow">#--</span>
                                     </div>
                                     <div class="border-x border-white/15 px-1">
-                                        <span class="text-[10px] uppercase text-gray-300/80 font-bold block whitespace-nowrap">Đã đấu</span>
-                                        <span id="mu-epl-meta" class="font-sport text-lg sm:text-xl font-bold text-white leading-tight whitespace-nowrap">Vòng --</span>
+                                        <span class="text-[10px] uppercase text-pink-200/80 font-bold block whitespace-nowrap">Đã đấu</span>
+                                        <span id="mu-epl-meta" class="font-sport text-lg sm:text-xl font-bold text-[#00ff85] leading-tight whitespace-nowrap">Vòng --</span>
                                     </div>
                                     <div>
-                                        <span class="text-[10px] uppercase text-gray-300/80 font-bold block whitespace-nowrap">Điểm</span>
+                                        <span class="text-[10px] uppercase text-pink-200/80 font-bold block whitespace-nowrap">Điểm</span>
                                         <span id="mu-epl-points" class="font-sport text-2xl sm:text-3xl font-bold text-mu-gold leading-tight whitespace-nowrap">-- đ</span>
                                     </div>
                                 </div>
-                                <div id="mu-epl-record-line" class="pt-1.5 border-t border-white/10 flex items-center justify-between text-[11px] text-gray-300 font-medium">
+                                <div id="mu-epl-record-line" class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-gray-200 font-medium">
                                     <span>Thành tích: --</span>
                                     <span>HS: --</span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- UEFA Champions League -->
-                        <div class="relative overflow-hidden rounded-xl px-4 py-3.5 border border-sky-500/40 border-l-4 border-l-sky-400 bg-[#060d22]">
+                        <!-- UEFA Champions League Summary Card -->
+                        <div class="relative overflow-hidden rounded-xl px-4 py-4 border border-sky-400/50 border-l-4 border-l-sky-300 bg-[#040d2b] shadow-lg">
                             <img src="https://wallpapers.com/images/hd/uefa-champions-league-star-football-logo-8dv90jbvwwhzp9c0.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none select-none">
-                            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(115deg, rgba(5,10,28,0.90) 0%, rgba(10,24,62,0.72) 55%, rgba(5,10,28,0.90) 100%);"></div>
+                            <div class="absolute inset-0 pointer-events-none ucl-star-pattern opacity-45"></div>
+                            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(120deg, rgba(4,12,40,0.92) 0%, rgba(10,30,84,0.72) 55%, rgba(4,10,34,0.94) 100%);"></div>
                             <div class="relative z-10 space-y-2.5">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-extrabold uppercase tracking-widest text-sky-300 flex items-center gap-1.5 whitespace-nowrap">
-                                        <i class="fa-solid fa-star text-[10px] text-sky-400"></i> CHAMPIONS LEAGUE
+                                    <span class="text-xs font-extrabold uppercase tracking-[0.16em] text-sky-200 flex items-center gap-1.5 whitespace-nowrap">
+                                        <i class="fa-solid fa-star text-[10px] text-sky-300"></i> CHAMPIONS LEAGUE
                                     </span>
                                     <div id="mu-ucl-form" class="flex items-center gap-1" title="Phong độ 5 trận gần nhất"></div>
                                 </div>
-                                <div class="grid grid-cols-3 gap-2 text-center items-center">
+                                <div class="grid grid-cols-3 gap-2 text-center items-center py-0.5">
                                     <div>
-                                        <span class="text-[10px] uppercase text-sky-200/75 font-bold block whitespace-nowrap">Hạng</span>
-                                        <span id="mu-ucl-rank" class="font-sport text-2xl sm:text-3xl font-bold text-sky-300 leading-tight whitespace-nowrap">#--</span>
+                                        <span class="text-[10px] uppercase text-sky-200/80 font-bold block whitespace-nowrap">Hạng</span>
+                                        <span id="mu-ucl-rank" class="font-sport text-2xl sm:text-3xl font-bold text-white leading-tight whitespace-nowrap drop-shadow">#--</span>
                                     </div>
-                                    <div class="border-x border-sky-400/25 px-1">
-                                        <span class="text-[10px] uppercase text-sky-200/75 font-bold block whitespace-nowrap">Đã đấu</span>
-                                        <span id="mu-ucl-meta" class="font-sport text-lg sm:text-xl font-bold text-white leading-tight whitespace-nowrap">-- trận</span>
+                                    <div class="border-x border-sky-300/25 px-1">
+                                        <span class="text-[10px] uppercase text-sky-200/80 font-bold block whitespace-nowrap">Đã đấu</span>
+                                        <span id="mu-ucl-meta" class="font-sport text-lg sm:text-xl font-bold text-sky-300 leading-tight whitespace-nowrap">-- trận</span>
                                     </div>
                                     <div>
-                                        <span class="text-[10px] uppercase text-sky-200/75 font-bold block whitespace-nowrap">Điểm</span>
+                                        <span class="text-[10px] uppercase text-sky-200/80 font-bold block whitespace-nowrap">Điểm</span>
                                         <span id="mu-ucl-points" class="font-sport text-2xl sm:text-3xl font-bold text-mu-gold leading-tight whitespace-nowrap">-- đ</span>
                                     </div>
                                 </div>
-                                <div id="mu-ucl-record-line" class="pt-1.5 border-t border-sky-400/15 flex items-center justify-between text-[11px] text-sky-100/80 font-medium">
+                                <div id="mu-ucl-record-line" class="pt-2 border-t border-sky-400/20 flex items-center justify-between text-[11px] text-sky-100/90 font-medium">
                                     <span>Thành tích: --</span>
                                     <span>HS: --</span>
                                 </div>
@@ -1892,20 +2018,24 @@
                     </div>
 
                     <!-- Bảng xếp hạng chi tiết EPL / UCL -->
-                    <div id="mu-standings-board" class="bg-[#0E0F14] border border-mu-border/90 rounded-xl p-3 sm:p-4 space-y-3">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-mu-border/70">
+                    <div id="mu-standings-board" class="board-theme-epl border rounded-2xl p-3 sm:p-4 space-y-3 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-white/10">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <button type="button" id="standing-tab-epl" onclick="switchStandingsTab('epl')" class="px-3 py-1.5 rounded-lg bg-mu-red text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
+                                <button type="button" id="standing-tab-epl" onclick="switchStandingsTab('epl')" class="px-3 py-1.5 rounded-lg bg-[#37003c] border border-[#00ff85]/50 text-[#00ff85] text-[11px] sm:text-xs font-extrabold uppercase tracking-wider transition-all whitespace-nowrap">
                                     BXH Ngoại hạng Anh
                                 </button>
-                                <button type="button" id="standing-tab-ucl" onclick="switchStandingsTab('ucl')" class="px-3 py-1.5 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
-                                    BXH Champions League
+                                <button type="button" id="standing-tab-ucl" onclick="switchStandingsTab('ucl')" class="px-3 py-1.5 rounded-lg bg-black/45 hover:bg-sky-950/80 border border-white/10 text-gray-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap">
+                                    <i class="fa-solid fa-star text-[9px] text-sky-400 mr-1"></i>BXH Champions League
                                 </button>
                             </div>
-                            <button type="button" id="standing-expand-btn" onclick="toggleFullStandingsTable()" class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-mu-black hover:bg-mu-hover border border-mu-border text-[11px] font-bold text-mu-gold uppercase tracking-wider transition-all flex items-center gap-1.5">
+                            <button type="button" id="standing-expand-btn" onclick="toggleFullStandingsTable()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-black/50 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-mu-gold uppercase tracking-wider transition-all flex items-center gap-1.5 whitespace-nowrap">
                                 <i class="fa-solid fa-table-list text-[10px]"></i>
                                 <span>Xem đủ bảng</span>
                             </button>
+                        </div>
+                        <div id="mu-standings-banner" class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#37003c]/85 border border-[#ff2882]/35 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#00ff85]">
+                            <span>Premier League Table • 2026/27</span>
+                            <span class="text-white/75 hidden sm:inline">Top 4 dự C1</span>
                         </div>
                         <div id="mu-standings-table-wrap" class="overflow-x-auto">
                             <p class="text-xs text-mu-muted py-3 text-center">Đang đồng bộ bảng xếp hạng...</p>
@@ -13875,17 +14005,50 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             }
         }
 
+        function applyMatchdaySpotlightTheme(isUcl) {
+            const block = document.getElementById('matchday-fixtures-block');
+            const pattern = document.getElementById('matchday-spotlight-pattern');
+            if (block) {
+                block.classList.toggle('theme-ucl', !!isUcl);
+                block.classList.toggle('theme-epl', !isUcl);
+            }
+            if (pattern) {
+                pattern.classList.toggle('ucl-star-pattern', !!isUcl);
+                pattern.classList.toggle('epl-broadcast-pattern', !isUcl);
+                pattern.classList.toggle('opacity-45', !!isUcl);
+                pattern.classList.toggle('opacity-80', !isUcl);
+            }
+        }
+
         function switchStandingsTab(tab) {
             muStandingsTab = tab === 'ucl' ? 'ucl' : 'epl';
+            const board = document.getElementById('mu-standings-board');
+            const banner = document.getElementById('mu-standings-banner');
+            const isUcl = muStandingsTab === 'ucl';
+            if (board) {
+                board.classList.toggle('board-theme-ucl', isUcl);
+                board.classList.toggle('board-theme-epl', !isUcl);
+            }
+            if (banner) {
+                if (isUcl) {
+                    banner.className = 'flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#08205b]/85 border border-sky-400/40 text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-200';
+                    banner.innerHTML = '<span class="flex items-center gap-1.5"><i class="fa-solid fa-star text-[9px] text-sky-300"></i>UEFA Champions League • League Phase</span><span class="text-sky-100/75 hidden sm:inline">Top 8 vào thẳng 1/8</span>';
+                } else {
+                    banner.className = 'flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#37003c]/85 border border-[#ff2882]/35 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#00ff85]';
+                    banner.innerHTML = '<span>Premier League Table • 2026/27</span><span class="text-white/75 hidden sm:inline">Top 4 dự C1</span>';
+                }
+            }
             ['epl', 'ucl'].forEach(t => {
                 const btn = document.getElementById(`standing-tab-${t}`);
                 if (!btn) return;
                 if (t === muStandingsTab) {
                     btn.className = t === 'ucl'
-                        ? 'px-3 py-1.5 rounded-lg bg-sky-500 text-black text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap'
-                        : 'px-3 py-1.5 rounded-lg bg-mu-red text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap';
+                        ? 'px-3 py-1.5 rounded-lg bg-sky-500 text-[#040d2b] border border-sky-300 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all whitespace-nowrap'
+                        : 'px-3 py-1.5 rounded-lg bg-[#37003c] border border-[#00ff85]/50 text-[#00ff85] text-[11px] sm:text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all whitespace-nowrap';
                 } else {
-                    btn.className = 'px-3 py-1.5 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap';
+                    btn.className = t === 'ucl'
+                        ? 'px-3 py-1.5 rounded-lg bg-black/45 hover:bg-sky-950/80 border border-white/10 text-gray-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap'
+                        : 'px-3 py-1.5 rounded-lg bg-black/45 hover:bg-[#37003c]/70 border border-white/10 text-gray-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap';
                 }
             });
             renderMatchdayStandingsTable();
@@ -13959,56 +14122,73 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const totalTeams = rows.length;
             const bodyHtml = displayRows.map(row => {
                 if (row.isGap) {
-                    return `<tr><td colspan="6" class="py-1 text-center text-[10px] tracking-widest text-mu-muted border-b border-mu-border/40">•••</td></tr>`;
+                    return `<tr><td colspan="6" class="py-1 text-center text-[10px] tracking-[0.3em] text-gray-500 border-b border-white/5">•••</td></tr>`;
                 }
                 const gdFmt = row.gd > 0 ? `+${row.gd}` : String(row.gd);
-                let zoneCls = 'border-l-2 border-l-transparent';
+                let zoneCls = 'border-l-[3px] border-l-transparent';
+                let rankBadgeCls = 'text-gray-300';
                 if (!isUcl) {
-                    if (row.rank <= 4) zoneCls = 'border-l-2 border-l-sky-400';
-                    else if (row.rank === 5) zoneCls = 'border-l-2 border-l-amber-400';
-                    else if (totalTeams >= 18 && row.rank >= totalTeams - 2) zoneCls = 'border-l-2 border-l-rose-500';
+                    if (row.rank <= 4) {
+                        zoneCls = 'border-l-[3px] border-l-[#00ff85]';
+                        rankBadgeCls = 'text-[#00ff85]';
+                    } else if (row.rank === 5) {
+                        zoneCls = 'border-l-[3px] border-l-amber-400';
+                        rankBadgeCls = 'text-amber-300';
+                    } else if (totalTeams >= 18 && row.rank >= totalTeams - 2) {
+                        zoneCls = 'border-l-[3px] border-l-[#ff2882]';
+                        rankBadgeCls = 'text-rose-400';
+                    }
                 } else {
-                    if (row.rank <= 8) zoneCls = 'border-l-2 border-l-emerald-400';
-                    else if (row.rank <= 24) zoneCls = 'border-l-2 border-l-sky-400';
+                    if (row.rank <= 8) {
+                        zoneCls = 'border-l-[3px] border-l-emerald-400';
+                        rankBadgeCls = 'text-emerald-300';
+                    } else if (row.rank <= 24) {
+                        zoneCls = 'border-l-[3px] border-l-sky-400';
+                        rankBadgeCls = 'text-sky-300';
+                    }
                 }
-                const rowBg = row.isMu ? 'bg-mu-red/20 border-l-2 border-l-mu-red font-bold' : `hover:bg-white/[0.03] ${zoneCls}`;
+                const rowBg = row.isMu
+                    ? 'bg-gradient-to-r from-mu-red/35 via-mu-red/15 to-transparent border-l-[3px] border-l-mu-red font-bold shadow-[inset_0_0_16px_rgba(218,41,28,0.18)]'
+                    : `hover:bg-white/[0.04] ${zoneCls}`;
+                const muBadge = row.isMu ? '<span class="ml-1 hidden sm:inline-block px-1 py-0.2 rounded bg-mu-red/80 text-[8px] font-extrabold uppercase text-white tracking-wider">MU</span>' : '';
                 return `
-                    <tr class="${rowBg} border-b border-mu-border/40 text-xs transition-colors">
-                        <td class="py-2 pl-2 pr-1.5 font-sport text-sm ${row.isMu ? 'text-mu-gold' : 'text-gray-300'} whitespace-nowrap">${row.rank}</td>
-                        <td class="py-2 pr-2 min-w-0">
+                    <tr class="${rowBg} border-b border-white/[0.06] text-xs transition-colors">
+                        <td class="py-2.5 pl-2.5 pr-1.5 font-sport text-sm ${row.isMu ? 'text-mu-gold font-bold' : rankBadgeCls} whitespace-nowrap">${row.rank}</td>
+                        <td class="py-2.5 pr-2 min-w-0">
                             <div class="flex items-center gap-2 min-w-0">
                                 <img src="${row.logo}" alt="${escapeHtml(row.name)}" onerror="this.style.display='none'" class="w-4 h-4 sm:w-5 sm:h-5 object-contain flex-shrink-0">
-                                <span class="truncate max-w-[125px] sm:max-w-none ${row.isMu ? 'text-white font-bold' : 'text-gray-200 font-medium'}">${escapeHtml(row.name)}</span>
+                                <span class="truncate max-w-[125px] sm:max-w-none ${row.isMu ? 'text-white font-bold' : 'text-gray-100 font-medium'}">${escapeHtml(row.name)}</span>
+                                ${muBadge}
                             </div>
                         </td>
-                        <td class="py-2 px-1.5 text-center text-gray-300 whitespace-nowrap">${row.played}</td>
-                        <td class="py-2 px-1.5 text-center text-gray-400 hidden sm:table-cell whitespace-nowrap">${row.wins}-${row.draws}-${row.losses}</td>
-                        <td class="py-2 px-1.5 text-center ${row.gd >= 0 ? 'text-emerald-300' : 'text-rose-300'} whitespace-nowrap">${gdFmt}</td>
-                        <td class="py-2 pl-1.5 pr-2 text-right font-sport text-sm font-bold ${row.isMu ? 'text-mu-gold' : 'text-white'} whitespace-nowrap">${row.points}</td>
+                        <td class="py-2.5 px-1.5 text-center text-gray-300 whitespace-nowrap">${row.played}</td>
+                        <td class="py-2.5 px-1.5 text-center text-gray-400 hidden sm:table-cell whitespace-nowrap">${row.wins}-${row.draws}-${row.losses}</td>
+                        <td class="py-2.5 px-1.5 text-center font-medium ${row.gd >= 0 ? 'text-emerald-300' : 'text-rose-300'} whitespace-nowrap">${gdFmt}</td>
+                        <td class="py-2.5 pl-1.5 pr-2.5 text-right font-sport text-sm font-bold ${row.isMu ? 'text-mu-gold' : 'text-white'} whitespace-nowrap">${row.points}</td>
                     </tr>
                 `;
             }).join('');
 
             const legendText = !isUcl
-                ? '<span class="text-sky-400">■ Top 4 C1</span> <span class="text-amber-400 ml-2">■ C2</span> <span class="text-rose-400 ml-2">■ Xuống hạng</span>'
+                ? '<span class="text-[#00ff85]">■ Top 4 C1</span> <span class="text-amber-400 ml-2">■ C2</span> <span class="text-[#ff2882] ml-2">■ Xuống hạng</span>'
                 : '<span class="text-emerald-400">■ Top 8 Vòng 1/8</span> <span class="text-sky-400 ml-2">■ Hạng 9–24 Play-off</span>';
 
             wrap.innerHTML = `
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="text-[10px] uppercase tracking-wider text-mu-muted border-b border-mu-border">
-                            <th class="py-1.5 pl-2 pr-1.5 w-7">#</th>
-                            <th class="py-1.5 pr-2">CLB</th>
-                            <th class="py-1.5 px-1.5 text-center w-9">Tr</th>
-                            <th class="py-1.5 px-1.5 text-center hidden sm:table-cell w-16">T-H-B</th>
-                            <th class="py-1.5 px-1.5 text-center w-10">HS</th>
-                            <th class="py-1.5 pl-1.5 pr-2 text-right w-10">Đ</th>
+                        <tr class="text-[10px] uppercase tracking-wider ${isUcl ? 'text-sky-200/80 bg-sky-950/30 border-sky-400/25' : 'text-pink-200/80 bg-[#37003c]/40 border-[#ff2882]/25'} border-b">
+                            <th class="py-2 pl-2.5 pr-1.5 w-7">#</th>
+                            <th class="py-2 pr-2">CLB</th>
+                            <th class="py-2 px-1.5 text-center w-9">Tr</th>
+                            <th class="py-2 px-1.5 text-center hidden sm:table-cell w-16">T-H-B</th>
+                            <th class="py-2 px-1.5 text-center w-10">HS</th>
+                            <th class="py-2 pl-1.5 pr-2.5 text-right w-10">Đ</th>
                         </tr>
                     </thead>
                     <tbody>${bodyHtml}</tbody>
                 </table>
-                <div class="pt-2 flex items-center justify-between flex-wrap gap-2 text-[10px] text-mu-muted">
-                    <div>${legendText}</div>
+                <div class="pt-2.5 flex items-center justify-between flex-wrap gap-2 text-[10px] text-gray-400">
+                    <div class="font-semibold">${legendText}</div>
                     <span>${muStandingsExpanded ? `Hiển thị ${rows.length} đội` : `Thu gọn (Top 4 & quanh MU)`}</span>
                 </div>
             `;
@@ -14022,10 +14202,12 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 if (btn) {
                     if (t === tab) {
                         btn.className = t === 'ucl'
-                            ? 'px-3 py-1.5 rounded-lg bg-sky-500 text-black text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap'
-                            : 'px-3 py-1.5 rounded-lg bg-mu-red text-white text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap';
+                            ? 'px-3 py-1.5 rounded-lg bg-sky-500 border border-sky-300 text-[#040d2b] text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all whitespace-nowrap'
+                            : 'px-3 py-1.5 rounded-lg bg-[#37003c] border border-[#00ff85]/50 text-[#00ff85] text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all whitespace-nowrap';
                     } else {
-                        btn.className = 'px-3 py-1.5 rounded-lg bg-mu-card hover:bg-mu-hover border border-mu-border text-gray-300 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap';
+                        btn.className = t === 'ucl'
+                            ? 'px-3 py-1.5 rounded-lg bg-black/45 hover:bg-sky-950/80 border border-white/10 text-gray-300 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap'
+                            : 'px-3 py-1.5 rounded-lg bg-black/45 hover:bg-[#37003c]/70 border border-white/10 text-gray-300 text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap';
                     }
                 }
                 if (panel) {
@@ -14033,6 +14215,12 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     else panel.classList.add('hidden');
                 }
             });
+            if (tab === 'ucl') applyMatchdaySpotlightTheme(true);
+            else if (tab === 'epl') applyMatchdaySpotlightTheme(false);
+            else {
+                const compText = (document.getElementById('mu-next-match-comp')?.textContent || '').toLowerCase();
+                applyMatchdaySpotlightTheme(compText.includes('champions'));
+            }
             const filterBar = document.getElementById('match-venue-filter-bar');
             const compLabel = document.getElementById('mu-next-match-comp');
             const showVenueFilter = tab === 'epl' || tab === 'ucl';
@@ -14097,26 +14285,30 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     : `<span class="px-1.5 py-0.5 rounded ${isUcl ? 'bg-sky-500/15 border-sky-400/40 text-sky-300' : 'bg-mu-gold/15 border-mu-gold/40 text-mu-gold'} font-bold text-[10px]">A</span>`;
                 const isBig = isBigMatchOpponent(item.opponent);
                 const cardTone = isUcl
-                    ? (isBig ? 'bg-[#081538]/95 border-mu-gold/60' : 'bg-[#07112b]/85 border-sky-400/45')
-                    : (isBig ? 'bg-[#1c0924]/95 border-mu-gold/60' : 'bg-[#140920]/85 border-mu-red/35');
-                const tagText = isUcl ? 'C1' : `V${item.round}`;
+                    ? (isBig
+                        ? 'bg-gradient-to-r from-[#0c2158]/95 via-[#071438]/95 to-[#06102c]/95 border-mu-gold/65 border-l-[3px] border-l-mu-gold shadow-[0_6px_18px_-10px_rgba(251,225,34,0.45)]'
+                        : 'bg-gradient-to-r from-[#08173f]/90 to-[#050f29]/90 border-sky-400/35 border-l-[3px] border-l-sky-400')
+                    : (isBig
+                        ? 'bg-gradient-to-r from-[#3b0042]/95 via-[#1d0626]/95 to-[#120619]/95 border-mu-gold/65 border-l-[3px] border-l-mu-gold shadow-[0_6px_18px_-10px_rgba(251,225,34,0.4)]'
+                        : 'bg-gradient-to-r from-[#28002d]/85 to-[#12081b]/90 border-[#ff2882]/30 border-l-[3px] border-l-[#00ff85]/70');
+                const tagText = isUcl ? '<i class="fa-solid fa-star text-[8px] mr-0.5"></i>C1' : `V${item.round}`;
                 const tagCls = isUcl
-                    ? 'bg-sky-400 text-black font-extrabold'
-                    : 'bg-mu-red/25 border border-mu-red/50 text-mu-red font-bold';
+                    ? 'bg-sky-400 text-[#040d2b] font-extrabold'
+                    : 'bg-[#ff2882]/20 border border-[#ff2882]/50 text-pink-200 font-extrabold';
                 const liveBadge = item.state === 'in'
                     ? `<span class="px-1.5 py-0.5 rounded bg-mu-red text-white text-[9px] font-extrabold uppercase animate-pulse">LIVE ${escapeHtml(item.scoreText || '')}</span>`
                     : '';
                 return `
-                    <div class="flex items-center justify-between gap-2 ${cardTone} border rounded-lg px-3 py-2 text-xs backdrop-blur-sm">
+                    <div class="matchday-fixture-card flex items-center justify-between gap-2 ${cardTone} border rounded-lg px-3 py-2.5 text-xs backdrop-blur-sm">
                         <div class="flex items-center gap-2 min-w-0">
-                            <span class="px-1.5 py-0.5 rounded ${tagCls} text-[10px] flex-shrink-0">${tagText}</span>
+                            <span class="px-1.5 py-0.5 rounded ${tagCls} text-[10px] flex-shrink-0 whitespace-nowrap">${tagText}</span>
                             ${venueTag}
                             <img src="${oppLogo}" alt="${escapeHtml(item.opponent)}" onerror="this.style.display='none'" class="w-5 h-5 object-contain flex-shrink-0">
-                            <span class="font-semibold text-white truncate">${escapeHtml(item.opponent)}</span>
-                            ${isBig ? '<span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-mu-gold/20 border border-mu-gold/60 text-mu-gold text-[9px] font-extrabold uppercase flex-shrink-0">BIG</span>' : ''}
+                            <span class="font-bold text-white truncate">${escapeHtml(item.opponent)}</span>
+                            ${isBig ? '<span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-mu-gold/20 border border-mu-gold/60 text-mu-gold text-[9px] font-extrabold uppercase tracking-wider flex-shrink-0">SUPER</span>' : ''}
                             ${liveBadge}
                         </div>
-                        <span class="text-[11px] text-gray-200 font-medium whitespace-nowrap flex-shrink-0">${formatVnDateTimeShort(item.dateIso)}</span>
+                        <span class="text-[11px] ${isUcl ? 'text-sky-200' : 'text-[#00ff85]'} font-bold whitespace-nowrap flex-shrink-0">${formatVnDateTimeShort(item.dateIso)}</span>
                     </div>
                 `;
             }).join('');
@@ -14291,19 +14483,21 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             }
 
             if (compEl && matchData.competition) {
-                compEl.textContent = matchData.competition;
+                const isUclComp = String(matchData.competition || '').toLowerCase().includes('champions');
+                compEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isUclComp ? 'bg-sky-400' : 'bg-[#00ff85]'} md-live-dot"></span> ${escapeHtml(matchData.competition)}`;
             }
             const badgeEl = document.getElementById('mu-next-match-badge');
             if (badgeEl) {
                 const isUcl = String(matchData.competition || '').toLowerCase().includes('champions');
+                if (muActiveMatchTab === 'next') applyMatchdaySpotlightTheme(isUcl);
                 if (matchData.isLive) {
-                    badgeEl.className = 'px-2.5 py-0.5 rounded bg-emerald-500 text-black text-[10px] font-extrabold uppercase tracking-wider shadow-sm animate-pulse whitespace-nowrap';
+                    badgeEl.className = 'px-2.5 py-0.5 rounded bg-[#00ff85] text-[#140018] text-[10px] font-extrabold uppercase tracking-widest shadow-sm animate-pulse whitespace-nowrap';
                     badgeEl.textContent = matchData.scoreText ? `LIVE • ${matchData.scoreText}` : 'LIVE • ĐANG ĐÁ';
                 } else {
                     badgeEl.className = isUcl
-                        ? 'px-2.5 py-0.5 rounded bg-sky-500 text-black text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap'
-                        : 'px-2.5 py-0.5 rounded bg-mu-red text-white text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap';
-                    badgeEl.textContent = isUcl ? 'NEXT MATCH • UCL' : 'NEXT MATCH • EPL';
+                        ? 'px-2.5 py-0.5 rounded bg-sky-400 text-[#040d2b] text-[10px] font-extrabold uppercase tracking-widest shadow-sm whitespace-nowrap'
+                        : 'px-2.5 py-0.5 rounded bg-[#ff2882] text-white text-[10px] font-extrabold uppercase tracking-widest shadow-sm whitespace-nowrap';
+                    badgeEl.textContent = isUcl ? '★ NEXT MATCH • UCL' : 'NEXT MATCH • EPL';
                 }
             }
 
