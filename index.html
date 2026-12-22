@@ -13753,21 +13753,37 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         function getMockIntroMediaProfile() {
             const isPortrait = !!(window.matchMedia && window.matchMedia('(max-aspect-ratio: 1/1)').matches);
+            const isVau = document.documentElement.classList.contains('theme-vau');
+            if (isVau) {
+                return {
+                    mode: isPortrait ? 'vau-mobile' : 'vau-desktop',
+                    isVau: true,
+                    videoSrc: './assets/vau-mock-intro.mp4?v=1',
+                    useExternalAudio: false,
+                    endSec: 6.95,
+                    holdMs: 700,
+                    maxWaitMs: 9200
+                };
+            }
             if (isPortrait) {
                 return {
                     mode: 'mobile',
+                    isVau: false,
                     videoSrc: './assets/mu-mock-intro-mobile.mp4?v=black1#t=0,3.4',
                     useExternalAudio: false,
                     endSec: 3.30,
-                    holdMs: 1100
+                    holdMs: 1100,
+                    maxWaitMs: 4500
                 };
             }
             return {
                 mode: 'desktop',
+                isVau: false,
                 videoSrc: './assets/mu-mock-intro.mp4#t=0,3.4',
                 useExternalAudio: true,
                 endSec: 3.28,
-                holdMs: 1100
+                holdMs: 1100,
+                maxWaitMs: 4500
             };
         }
 
@@ -13795,7 +13811,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const canvas = document.getElementById('mock-intro-canvas');
             const overlay = document.getElementById('tunnel-transition-overlay');
             if (!video || !canvas || !overlay || overlay.classList.contains('hidden')) return;
-            if (video.dataset.introMode === 'mobile') return;
+            if (video.dataset.introMode === 'mobile' || video.dataset.introMode === 'vau-desktop' || video.dataset.introMode === 'vau-mobile') return;
 
             if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
                 const maxDim = video.videoWidth > video.videoHeight ? 720 : 420;
@@ -13897,6 +13913,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 }
                 overlay.classList.add('hidden');
                 overlay.classList.remove('tunnel-active', 'tunnel-leaving', 'intro-mobile-vignette');
+                overlay.style.backgroundColor = '';
                 return;
             }
 
@@ -13939,6 +13956,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                         }
                         overlay.classList.add('hidden');
                         overlay.classList.remove('tunnel-active', 'tunnel-leaving', 'intro-mobile-vignette');
+                        overlay.style.backgroundColor = '';
                     } finally {
                         ensureExamTimerStartedAfterIntro();
                     }
@@ -13996,14 +14014,22 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             if (video) {
                 ensureMockIntroVideoSource(video, profile);
-                const useNativeBlackMobileVideo = profile.mode === 'mobile';
-                if (useNativeBlackMobileVideo) {
+                const useNativeVideo = profile.mode === 'mobile' || profile.isVau;
+                if (useNativeVideo) {
                     if (canvas) canvas.classList.add('hidden');
                     video.className = 'opacity-100 pointer-events-none select-none';
-                    video.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#000000;';
+                    if (profile.isVau) {
+                        const fit = profile.mode === 'vau-mobile' ? 'contain' : 'cover';
+                        video.style.cssText = `position:fixed;inset:0;width:100%;height:100%;object-fit:${fit};object-position:center;background:#030F24;`;
+                        overlay.style.backgroundColor = '#030F24';
+                    } else {
+                        video.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#000000;';
+                        overlay.style.backgroundColor = '';
+                    }
                 } else {
                     video.className = 'fixed top-0 left-0 w-px h-px opacity-0 pointer-events-none select-none';
                     video.style.cssText = '';
+                    overlay.style.backgroundColor = '';
                 }
                 video.muted = profile.useExternalAudio;
                 if (!video.muted) video.volume = 0.95;
@@ -14036,7 +14062,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 try {
                     video.currentTime = 0;
                     const vp = video.play();
-                    if (!useNativeBlackMobileVideo) {
+                    if (!useNativeVideo) {
                         mockIntroTimers.rafId = requestAnimationFrame(renderBlackBgIntroFrame);
                     }
                     if (vp && typeof vp.catch === 'function') {
@@ -14045,7 +14071,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                                 video.muted = true;
                                 video.play()
                                     .then(() => {
-                                        if (!useNativeBlackMobileVideo) {
+                                        if (!useNativeVideo) {
                                             mockIntroTimers.rafId = requestAnimationFrame(renderBlackBgIntroFrame);
                                         }
                                     })
@@ -14060,7 +14086,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     return;
                 }
             }
-            mockIntroTimers.endTimer = setTimeout(() => finishMockIntroOverlay(false, profile.holdMs), 4500);
+            mockIntroTimers.endTimer = setTimeout(() => finishMockIntroOverlay(false, profile.holdMs), profile.maxWaitMs || 4500);
         }
 
         function enterMockFullscreen() {
@@ -14653,6 +14679,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 playerAvatar.style.objectPosition = (rosterMatch && rosterMatch.imagePosition) ? rosterMatch.imagePosition : '50% 20%';
             }
             syncMockResultThemeUI();
+            if (typeof prewarmMockIntroMedia === 'function') prewarmMockIntroMedia();
 
             document.getElementById('count-review-all').textContent = total;
             document.getElementById('count-review-wrong').textContent = wrongCount;
@@ -15342,6 +15369,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const mockNavHeading = document.querySelector('#mock-nav-heading span');
             if (mockNavHeading) mockNavHeading.textContent = isVau ? 'Checklist Câu Hỏi' : 'Bảng Câu Hỏi';
             syncMockResultThemeUI();
+            if (typeof prewarmMockIntroMedia === 'function') prewarmMockIntroMedia();
             const optMu = document.getElementById('theme-opt-mu');
             const optVau = document.getElementById('theme-opt-vau');
             if (optMu) optMu.classList.toggle('border-mu-gold', !isVau);
