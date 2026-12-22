@@ -1416,6 +1416,247 @@
         html.theme-vau #mock-legend-done { background: #0B7A53 !important; }
         html.theme-vau #mock-legend-flag { background: #D4A243 !important; }
         html.theme-vau #mock-legend-cur { background: #0A2E5C !important; border-color: #D4A243 !important; }
+        html.theme-vau #mock-sticky-topbar #btn-mock-fullscreen,
+        html.theme-vau #mock-sticky-topbar #btn-toggle-mock-drawer {
+            background: var(--vau-sky-soft) !important;
+            border-color: var(--vau-border) !important;
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #mock-sticky-topbar #btn-mock-fullscreen:hover {
+            background: var(--vau-sky) !important;
+            border-color: var(--vau-blue) !important;
+        }
+        html.theme-vau #mock-sticky-topbar #mock-fullscreen-icon,
+        html.theme-vau #mock-sticky-topbar #mock-mobile-timer-mini {
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #mock-timer-box.animate-pulse {
+            background: linear-gradient(125deg, #991B1B 0%, #DC2626 100%) !important;
+            border-color: #991B1B !important;
+            box-shadow: 0 0 22px rgba(185, 28, 28, 0.38) !important;
+        }
+        html.theme-vau #mock-timer-box.animate-pulse #mock-timer-label,
+        html.theme-vau #mock-timer-box.animate-pulse #mock-timer-display {
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #mock-mobile-drawer > div {
+            background: #FFFFFF !important;
+            border-color: var(--vau-border) !important;
+            color: var(--vau-text) !important;
+        }
+        html.theme-vau #mock-mobile-drawer .bg-black {
+            background: var(--vau-sky-soft) !important;
+            border-color: var(--vau-border) !important;
+        }
+        html.theme-vau #mock-mobile-drawer #mock-drawer-timer-display {
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #view-mock #mock-exam-body button#btn-mock-prev,
+        html.theme-vau #view-mock #mock-exam-body button[onclick="exitMockExamPrompt()"] {
+            background: #FFFFFF !important;
+            border-color: var(--vau-border) !important;
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #view-mock #mock-exam-body button#btn-mock-prev:hover,
+        html.theme-vau #view-mock #mock-exam-body button[onclick="exitMockExamPrompt()"]:hover {
+            background: var(--vau-sky) !important;
+            border-color: var(--vau-blue) !important;
+        }
+        html.theme-vau #mock-questions-page-container button[onclick^="toggleMockVarStar"],
+        html.theme-vau #mock-questions-page-container button[onclick^="toggleMockFlag"] {
+            background: #F4F8FD !important;
+            border-color: #C4D4EA !important;
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #mock-questions-page-container button[onclick^="toggleMockFlag"].bg-mu-gold {
+            background: #FDF6E3 !important;
+            border-color: #C9932B !important;
+            color: #8A5E08 !important;
+        }
+        html.theme-vau #mock-questions-page-container button[onclick^="toggleMockVarStar"].border-mu-gold {
+            background: #FDF6E3 !important;
+            border-color: #C9932B !important;
+            color: #8A5E08 !important;
+        }
+
+        /* VAU Light Mode — Mock Exam Results & Review List */
+        html.theme-vau #mock-result-container > div {
+            background: #FFFFFF !important;
+            border-color: var(--vau-border) !important;
+            box-shadow: 0 12px 32px -16px rgba(10, 46, 92, 0.16) !important;
+        }
+        html.theme-vau #mock-result-container > div:first-child > div.bg-gradient-to-r {
+            background: linear-gradient(90deg, #0A2E5C 0%, #1D63B8 55%, #D4A243 100%) !important;
+        }
+        html.theme-vau #mock-result-container > div:first-child > div.blur-3xl {
+            background: rgba(29, 99, 184, 0.08) !important;
+        }
+        html.theme-vau #mock-result-logo-strip {
+            display: inline-flex !important;
+            background: linear-gradient(120deg, #0A2E5C 0%, #154C8F 100%) !important;
+            padding: 10px 20px !important;
+            border-radius: 16px !important;
+            border: 1px solid rgba(212, 162, 67, 0.45) !important;
+            box-shadow: 0 8px 20px -10px rgba(10, 46, 92, 0.4) !important;
+        }
+        html.theme-vau #mock-result-logo-strip > span {
+            background: rgba(255, 255, 255, 0.28) !important;
+        }
+        html.theme-vau #mock-result-verdict {
+            color: var(--vau-blue) !important;
+        }
+        html.theme-vau #mock-result-score-panel {
+            background: #F4F8FD !important;
+            border-color: #D2DFEF !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+        }
+        html.theme-vau #mock-result-ring-track {
+            stroke: #D6E3F3 !important;
+        }
+        html.theme-vau #mock-result-score10 {
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #mock-result-score10[data-high="1"] {
+            color: #9A6B10 !important;
+        }
+        html.theme-vau .mock-result-stat-card {
+            background: #FFFFFF !important;
+            border-color: #D2DFEF !important;
+            box-shadow: 0 4px 12px -8px rgba(10, 46, 92, 0.14) !important;
+        }
+        html.theme-vau .mock-result-stat-card > span:first-child {
+            color: #4D6280 !important;
+        }
+        html.theme-vau #mock-result-percent {
+            color: #9A6B10 !important;
+        }
+        html.theme-vau #mock-result-correct-fraction {
+            color: #0B7A53 !important;
+        }
+        html.theme-vau #mock-result-time-taken {
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #mock-player-banner {
+            box-shadow: 0 8px 22px -12px rgba(10, 46, 92, 0.16) !important;
+        }
+        html.theme-vau #mock-player-banner[data-tier="excellent"],
+        html.theme-vau #mock-player-banner[data-tier="good"] {
+            background: #E6F6F0 !important;
+            border-color: #0B7A53 !important;
+        }
+        html.theme-vau #mock-player-banner[data-tier="fair"] {
+            background: #EAF3FC !important;
+            border-color: #1D63B8 !important;
+        }
+        html.theme-vau #mock-player-banner[data-tier="average"] {
+            background: #FDF6E3 !important;
+            border-color: #C9932B !important;
+        }
+        html.theme-vau #mock-player-banner[data-tier="low"] {
+            background: #FEECEF !important;
+            border-color: #D92D20 !important;
+        }
+        html.theme-vau #mock-player-banner #mock-player-rating-label {
+            color: #4D6280 !important;
+        }
+        html.theme-vau #mock-player-banner #mock-player-banner-text {
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #mock-player-banner #mock-player-subtitle {
+            display: block !important;
+            color: #365070 !important;
+        }
+        html.theme-vau #mock-player-banner #mock-player-avatar,
+        html.theme-vau #mock-player-banner #mock-player-icon-badge {
+            display: none !important;
+        }
+        html.theme-vau #mock-player-banner #mock-result-vau-icon {
+            display: flex !important;
+        }
+        html.theme-vau #mock-player-banner #mock-player-tier-badge {
+            background: var(--vau-navy) !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #mock-player-banner[data-tier="excellent"] #mock-player-tier-badge,
+        html.theme-vau #mock-player-banner[data-tier="good"] #mock-player-tier-badge {
+            background: #0B7A53 !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #mock-player-banner[data-tier="fair"] #mock-player-tier-badge {
+            background: #1D63B8 !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #mock-player-banner[data-tier="average"] #mock-player-tier-badge {
+            background: #C9932B !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #mock-player-banner[data-tier="low"] #mock-player-tier-badge {
+            background: #B42318 !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #mock-result-container button[onclick="exitMockToCourse()"] {
+            background: #F4F8FD !important;
+            border-color: #C4D4EA !important;
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #mock-result-container button[onclick="exitMockToCourse()"]:hover {
+            background: var(--vau-sky) !important;
+            border-color: var(--vau-blue) !important;
+        }
+        html.theme-vau #filter-mock-all:not(.bg-mu-red),
+        html.theme-vau #filter-mock-wrong:not(.bg-mu-red),
+        html.theme-vau #filter-mock-unanswered:not(.bg-mu-red) {
+            background: #F4F8FD !important;
+            border-color: #D2DFEF !important;
+            color: #365070 !important;
+        }
+        html.theme-vau #mock-review-list > div {
+            background: #F8FBFF !important;
+            border-color: #D2DFEF !important;
+        }
+        html.theme-vau #mock-review-list .mock-review-opt-neutral {
+            background: #FFFFFF !important;
+            border-color: #DCE6F3 !important;
+            color: #365070 !important;
+        }
+        html.theme-vau #mock-review-list .mock-review-opt-correct {
+            background: #E6F6F0 !important;
+            border-color: #0B7A53 !important;
+            color: #085A3D !important;
+        }
+        html.theme-vau #view-mock #mock-result-container #mock-review-list .mock-review-opt-wrong {
+            background: #FEECEF !important;
+            border-color: #D92D20 !important;
+            color: #912018 !important;
+        }
+        html.theme-vau #view-mock #mock-result-container #mock-review-list .mock-review-opt-wrong span.text-mu-red {
+            color: #B42318 !important;
+        }
+        html.theme-vau #view-mock #mock-result-container #mock-review-list .mock-review-badge-correct {
+            background: #E6F6F0 !important;
+            border-color: #0B7A53 !important;
+            color: #0B7A53 !important;
+        }
+        html.theme-vau #view-mock #mock-result-container #mock-review-list .mock-review-badge-wrong {
+            background: #FEECEF !important;
+            border-color: #D92D20 !important;
+            color: #B42318 !important;
+        }
+        html.theme-vau #mock-review-list .mock-review-badge-blank {
+            background: #FDF6E3 !important;
+            border-color: #C9932B !important;
+            color: #8A5E08 !important;
+        }
+        html.theme-vau #mock-review-list button[onclick^="toggleMockVarStar"] {
+            background: #FFFFFF !important;
+            border-color: #C4D4EA !important;
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #mock-review-list button[onclick^="toggleMockVarStar"].border-mu-gold {
+            background: #FDF6E3 !important;
+            border-color: #C9932B !important;
+            color: #8A5E08 !important;
+        }
         html.theme-vau .mu-ticket-card h3,
         html.theme-vau .mu-ticket-card h4 {
             color: var(--vau-navy) !important;
@@ -2384,18 +2625,20 @@
                     <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-mu-red/20 blur-3xl rounded-full"></div>
 
                     <div class="relative flex flex-wrap items-center justify-center gap-2.5 mb-4">
-                        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-mu-red text-white text-xs font-bold uppercase tracking-widest shadow-mu-glow">
-                            <i class="fa-solid fa-whistle"></i> FULL TIME — POST-MATCH REPORT
+                        <div id="mock-result-report-badge" class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-mu-red text-white text-xs font-bold uppercase tracking-widest shadow-mu-glow">
+                            <i id="mock-result-report-icon" class="fa-solid fa-whistle"></i> <span id="mock-result-report-text">FULL TIME — POST-MATCH REPORT</span>
                         </div>
                         <div id="mock-result-new-record" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-mu-gold text-black text-xs font-extrabold uppercase tracking-wider shadow-[0_0_20px_rgba(251,225,34,0.45)] animate-pulse">
                             <i class="fa-solid fa-crown"></i> KỶ LỤC MỚI!
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-center gap-3.5 sm:gap-4 mb-3">
-                        <img id="mock-result-logo" src="" alt="Manchester United" class="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-[0_4px_16px_rgba(218,41,28,0.4)]">
-                        <span class="w-px h-9 sm:h-10 bg-white/15"></span>
-                        <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.onerror=null;this.src='https://placehold.co/112x112/0D0D0D/FBE122?text=VAA'" class="h-10 w-auto sm:h-12 object-contain drop-shadow-[0_4px_16px_rgba(251,225,34,0.28)]">
+                    <div class="mb-3 flex justify-center">
+                        <div id="mock-result-logo-strip" class="flex items-center justify-center gap-3.5 sm:gap-4">
+                            <img id="mock-result-logo" src="" alt="Manchester United" class="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-[0_4px_16px_rgba(218,41,28,0.4)]">
+                            <span class="w-px h-9 sm:h-10 bg-white/15"></span>
+                            <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.onerror=null;this.src='https://placehold.co/112x112/0D0D0D/FBE122?text=VAA'" class="h-10 w-auto sm:h-12 object-contain drop-shadow-[0_4px_16px_rgba(251,225,34,0.28)]">
+                        </div>
                     </div>
 
                     <h2 id="mock-result-course-title" class="font-sport text-2xl sm:text-4xl font-bold uppercase text-white tracking-wide">
@@ -2406,11 +2649,11 @@
                     </p>
 
                     <!-- Post-Match Score Ring + 3-Stat Grid -->
-                    <div class="mt-6 max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-mu-black/90 border border-mu-border rounded-2xl p-5 sm:p-6 shadow-inner">
+                    <div id="mock-result-score-panel" class="mt-6 max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-mu-black/90 border border-mu-border rounded-2xl p-5 sm:p-6 shadow-inner">
                         <div class="md:col-span-5 flex flex-col items-center justify-center">
                             <div class="relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center">
                                 <svg class="w-full h-full -rotate-90 drop-shadow-[0_0_14px_rgba(251,225,34,0.3)]" viewBox="0 0 128 128">
-                                    <circle cx="64" cy="64" r="54" stroke="rgba(255,255,255,0.09)" stroke-width="10" fill="none"></circle>
+                                    <circle id="mock-result-ring-track" cx="64" cy="64" r="54" stroke="rgba(255,255,255,0.09)" stroke-width="10" fill="none"></circle>
                                     <circle id="mock-result-ring-circle" cx="64" cy="64" r="54" stroke="#FBE122" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="339.292" stroke-dashoffset="339.292" style="transition: stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s ease;"></circle>
                                 </svg>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center">
@@ -2422,27 +2665,30 @@
                         </div>
 
                         <div class="md:col-span-7 grid grid-cols-3 gap-3 sm:gap-4 text-center">
-                            <div class="bg-mu-card/70 border border-mu-border/80 rounded-xl p-3 sm:p-4">
+                            <div class="mock-result-stat-card bg-mu-card/70 border border-mu-border/80 rounded-xl p-3 sm:p-4">
                                 <span class="text-[11px] uppercase font-bold text-mu-muted block">Tỷ Lệ Đúng</span>
                                 <span id="mock-result-percent" class="font-sport text-2xl sm:text-3xl font-bold text-mu-gold mt-1 block">0%</span>
                             </div>
-                            <div class="bg-mu-card/70 border border-mu-border/80 rounded-xl p-3 sm:p-4">
+                            <div class="mock-result-stat-card bg-mu-card/70 border border-mu-border/80 rounded-xl p-3 sm:p-4">
                                 <span class="text-[11px] uppercase font-bold text-mu-muted block">Số Câu Đúng</span>
                                 <span id="mock-result-correct-fraction" class="font-sport text-2xl sm:text-3xl font-bold text-emerald-400 mt-1 block">0 / 50</span>
                             </div>
-                            <div class="bg-mu-card/70 border border-mu-border/80 rounded-xl p-3 sm:p-4">
+                            <div class="mock-result-stat-card bg-mu-card/70 border border-mu-border/80 rounded-xl p-3 sm:p-4">
                                 <span class="text-[11px] uppercase font-bold text-mu-muted block">Thời Gian</span>
                                 <span id="mock-result-time-taken" class="font-sport text-2xl sm:text-3xl font-bold text-white mt-1 block">00:00</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Player Portrait Comparison Card -->
-                    <div id="mock-player-banner" class="mt-5 max-w-3xl mx-auto rounded-2xl p-4 sm:p-5 bg-emerald-950/50 border-2 border-emerald-500 shadow-lg relative overflow-hidden text-left">
+                    <!-- Player Portrait Comparison Card (MU) / Aviation Competency Card (VAU) -->
+                    <div id="mock-player-banner" data-tier="excellent" class="mt-5 max-w-3xl mx-auto rounded-2xl p-4 sm:p-5 bg-emerald-950/50 border-2 border-emerald-500 shadow-lg relative overflow-hidden text-left">
                         <div class="flex flex-col sm:flex-row items-center gap-4">
                             <div class="relative flex-shrink-0">
                                 <img id="mock-player-avatar" src="" alt="Cầu thủ MU" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-white/25 shadow-xl bg-mu-black" style="object-position: 50% 20%;">
-                                <span class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-lg bg-mu-red border border-white/30 flex items-center justify-center text-white text-xs shadow">
+                                <div id="mock-result-vau-icon" class="hidden w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#0A2E5C] text-white items-center justify-center shadow-lg border-2 border-[#D4A243]/60">
+                                    <i id="mock-result-vau-icon-glyph" class="fa-solid fa-plane-up text-2xl sm:text-3xl text-[#FBE122]"></i>
+                                </div>
+                                <span id="mock-player-icon-badge" class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-lg bg-mu-red border border-white/30 flex items-center justify-center text-white text-xs shadow">
                                     <i class="fa-solid fa-futbol"></i>
                                 </span>
                             </div>
@@ -2451,11 +2697,12 @@
                                     <span id="mock-player-tier-badge" class="px-3 py-1 rounded-full bg-emerald-500 text-black font-sport text-[11px] sm:text-xs font-bold uppercase tracking-wider flex-shrink-0 whitespace-nowrap">
                                         MỨC XUẤT SẮC
                                     </span>
-                                    <span class="text-[11px] uppercase tracking-wider font-bold text-white/70">Đánh giá phong độ</span>
+                                    <span id="mock-player-rating-label" class="text-[11px] uppercase tracking-wider font-bold text-white/70">Đánh giá phong độ</span>
                                 </div>
                                 <p id="mock-player-banner-text" class="font-sport text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-wide text-white leading-tight">
                                     Bạn ngang trình độ của Bruno Fernandes
                                 </p>
+                                <p id="mock-player-subtitle" class="hidden mt-1 text-xs sm:text-sm font-medium"></p>
                             </div>
                         </div>
                     </div>
@@ -13908,7 +14155,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     boxEl.className = 'px-4 py-3 bg-[#1A0505] border-2 border-[#DA291C] shadow-[0_0_24px_rgba(218,41,28,0.65)] animate-pulse';
                     displayEl.className = 'font-sport text-3xl sm:text-4xl font-bold tracking-widest text-[#FF3B2D] leading-none';
                     if (labelEl) {
-                        labelEl.textContent = 'FERGIE TIME';
+                        labelEl.textContent = document.documentElement.classList.contains('theme-vau') ? 'SẮP HẾT GIỜ' : 'FERGIE TIME';
                         labelEl.className = 'text-[11px] uppercase tracking-widest text-[#FF3B2D] font-extrabold';
                     }
                     if (fergieEl) fergieEl.classList.remove('hidden');
@@ -14293,12 +14540,15 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const score10El = document.getElementById('mock-result-score10');
             animateNumberValue(score10El, 0, score10, 1800, v => v.toFixed(2));
             // 5.3 Heritage Gold (#FBE122) reserved for 9.0-10.0 milestone or new personal record
-            if (score10 >= 9.0 || isNewRecord) {
+            const isHighScore = score10 >= 9.0 || isNewRecord;
+            if (isHighScore) {
                 score10El.classList.remove('text-white');
                 score10El.classList.add('text-[#FBE122]');
+                score10El.dataset.high = '1';
             } else {
                 score10El.classList.remove('text-[#FBE122]');
                 score10El.classList.add('text-white');
+                score10El.dataset.high = '0';
             }
 
             const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
@@ -14311,7 +14561,10 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 ringEl.style.strokeDashoffset = circumference;
                 void ringEl.getBoundingClientRect();
                 ringEl.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s ease';
-                const ringColor = (score10 >= 9.0 || isNewRecord) ? '#FBE122' : (score10 >= 7.0 ? '#10B981' : (score10 >= 5.0 ? '#F59E0B' : '#EF4444'));
+                const isVauTheme = document.documentElement.classList.contains('theme-vau');
+                const ringColor = isVauTheme
+                    ? (isHighScore ? '#C9932B' : (score10 >= 7.0 ? '#0B7A53' : (score10 >= 5.0 ? '#1D63B8' : '#D92D20')))
+                    : (isHighScore ? '#FBE122' : (score10 >= 7.0 ? '#10B981' : (score10 >= 5.0 ? '#F59E0B' : '#EF4444')));
                 ringEl.setAttribute('stroke', ringColor);
                 requestAnimationFrame(() => {
                     ringEl.style.strokeDashoffset = (circumference * (1 - percent / 100)).toFixed(2);
@@ -14328,41 +14581,58 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const playerAvatar = document.getElementById('mock-player-avatar');
             const pickRandomPlayer = (players) => players[Math.floor(Math.random() * players.length)];
 
+            let tierKey = 'low';
             let tierLabel = '';
             let selectedPlayer = '';
             let badgeClass = '';
             let bannerClass = '';
 
             if (score10 >= 8.5) {
+                tierKey = 'excellent';
                 tierLabel = 'MỨC XUẤT SẮC';
                 selectedPlayer = 'Bruno Fernandes';
                 badgeClass = 'px-3 py-1 rounded-full bg-emerald-500 text-black font-sport text-[11px] sm:text-xs font-bold uppercase tracking-wider flex-shrink-0 whitespace-nowrap';
                 bannerClass = 'mt-5 max-w-3xl mx-auto rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 bg-emerald-950/50 border-2 border-emerald-500 shadow-lg relative overflow-hidden';
             } else if (score10 >= 8.0) {
+                tierKey = 'good';
                 tierLabel = 'MỨC GIỎI';
                 selectedPlayer = pickRandomPlayer(['Matheus Cunha', 'Bryan Mbeumo', 'Benjamin Sesko', 'Senne Lammens', 'Kobbie Mainoo', 'Matthijs de Ligt']);
                 badgeClass = 'px-3 py-1 rounded-full bg-emerald-500 text-black font-sport text-[11px] sm:text-xs font-bold uppercase tracking-wider flex-shrink-0 whitespace-nowrap';
                 bannerClass = 'mt-5 max-w-3xl mx-auto rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 bg-emerald-950/50 border-2 border-emerald-500 shadow-lg relative overflow-hidden';
             } else if (score10 >= 7.0) {
+                tierKey = 'fair';
                 tierLabel = 'MỨC KHÁ';
                 selectedPlayer = pickRandomPlayer(['Amad', 'Lisandro Martinez', 'Harry Maguire', 'Luke Shaw', 'Noussair Mazraoui', 'Carlos Baleba']);
                 badgeClass = 'px-3 py-1 rounded-full bg-sky-500 text-black font-sport text-[11px] sm:text-xs font-bold uppercase tracking-wider flex-shrink-0 whitespace-nowrap';
                 bannerClass = 'mt-5 max-w-3xl mx-auto rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 bg-sky-950/50 border-2 border-sky-500 shadow-lg relative overflow-hidden';
             } else if (score10 >= 5.0) {
+                tierKey = 'average';
                 tierLabel = 'MỨC TRUNG BÌNH';
                 selectedPlayer = pickRandomPlayer(['Mason Mount', 'Youri Tielemans', 'Leny Yoro', 'Manuel Ugarte', 'Marcus Rashford', 'Andrey Santos', 'Ayden Heaven']);
                 badgeClass = 'px-3 py-1 rounded-full bg-mu-gold text-black font-sport text-[11px] sm:text-xs font-bold uppercase tracking-wider flex-shrink-0 whitespace-nowrap';
                 bannerClass = 'mt-5 max-w-3xl mx-auto rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 bg-yellow-950/40 border-2 border-mu-gold shadow-gold-glow relative overflow-hidden';
             } else {
+                tierKey = 'low';
                 tierLabel = 'MỨC YẾU';
                 selectedPlayer = pickRandomPlayer(['Diogo Dalot', 'Patrick Dorgu', 'Joshua Zirkzee', 'Andre Onana', 'Altay Bayindir', 'Tom Heaton', 'Karl Darlow', 'Dermot Mee', 'Shea Lacey', 'Jack Fletcher', 'Tyler Fletcher', 'Harry Amass']);
                 badgeClass = 'px-3 py-1 rounded-full bg-mu-red text-white font-sport text-[11px] sm:text-xs font-bold uppercase tracking-wider flex-shrink-0 whitespace-nowrap';
                 bannerClass = 'mt-5 max-w-3xl mx-auto rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 bg-red-950/50 border-2 border-mu-red shadow-mu-glow relative overflow-hidden';
             }
 
+            window._lastMockResult = {
+                tierKey,
+                tierLabel,
+                selectedPlayer,
+                badgeClass,
+                bannerClass,
+                score10,
+                isNewRecord
+            };
+
             if (playerBanner) {
                 if (window._mockBannerRevealTimer) clearTimeout(window._mockBannerRevealTimer);
                 playerBanner.className = bannerClass.replace('px-4 py-3.5 sm:px-6 sm:py-4', 'p-4 sm:p-5 text-left');
+                playerBanner.dataset.tier = tierKey;
                 playerBanner.style.transition = 'none';
                 playerBanner.style.opacity = '0';
                 playerBanner.style.transform = 'translateY(12px) scale(0.97)';
@@ -14373,8 +14643,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 }, 1820);
             }
             tierBadge.className = badgeClass;
-            tierBadge.textContent = tierLabel;
-            bannerText.textContent = `Bạn ngang trình độ của ${selectedPlayer}`;
             if (playerAvatar) {
                 const rosterMatch = (typeof CLASS_ROSTER_DATA !== 'undefined' ? CLASS_ROSTER_DATA : []).find(
                     p => p.name && p.name.toLowerCase() === selectedPlayer.toLowerCase()
@@ -14384,6 +14652,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 playerAvatar.alt = selectedPlayer;
                 playerAvatar.style.objectPosition = (rosterMatch && rosterMatch.imagePosition) ? rosterMatch.imagePosition : '50% 20%';
             }
+            syncMockResultThemeUI();
 
             document.getElementById('count-review-all').textContent = total;
             document.getElementById('count-review-wrong').textContent = wrongCount;
@@ -14423,20 +14692,20 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 if (m.reviewFilter === 'wrong' && (isCorrect || isUnanswered)) return;
                 if (m.reviewFilter === 'unanswered' && !isUnanswered) return;
 
-                let statusBadge = '<span class="px-2.5 py-0.5 rounded bg-emerald-950 border border-emerald-500 text-emerald-400 text-xs font-bold">Đúng</span>';
-                if (isUnanswered) statusBadge = '<span class="px-2.5 py-0.5 rounded bg-mu-gold/20 border border-mu-gold text-mu-gold text-xs font-bold">Bỏ trống</span>';
-                else if (!isCorrect) statusBadge = '<span class="px-2.5 py-0.5 rounded bg-red-950 border border-mu-red text-mu-red text-xs font-bold">Sai</span>';
+                let statusBadge = '<span class="mock-review-badge-correct px-2.5 py-0.5 rounded bg-emerald-950 border border-emerald-500 text-emerald-400 text-xs font-bold">Đúng</span>';
+                if (isUnanswered) statusBadge = '<span class="mock-review-badge-blank px-2.5 py-0.5 rounded bg-mu-gold/20 border border-mu-gold text-mu-gold text-xs font-bold">Bỏ trống</span>';
+                else if (!isCorrect) statusBadge = '<span class="mock-review-badge-wrong px-2.5 py-0.5 rounded bg-red-950 border border-mu-red text-mu-red text-xs font-bold">Sai</span>';
 
                 const optsHtml = q.options.map((opt, oIdx) => {
                     const isRight = oIdx === q.correctIndex;
                     const isPicked = oIdx === chosen;
-                    let cls = 'bg-mu-card/60 border-mu-border/60 text-mu-muted';
+                    let cls = 'mock-review-opt-neutral bg-mu-card/60 border-mu-border/60 text-mu-muted';
                     let tag = '';
                     if (isRight) {
-                        cls = 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-semibold';
+                        cls = 'mock-review-opt-correct bg-emerald-950/60 border-emerald-500 text-emerald-200 font-semibold';
                         tag = '<span class="text-[11px] font-bold text-emerald-400 uppercase"><i class="fa-solid fa-check mr-1"></i>Đáp án đúng</span>';
                     } else if (isPicked) {
-                        cls = 'bg-red-950/60 border-mu-red text-red-200 font-semibold';
+                        cls = 'mock-review-opt-wrong bg-red-950/60 border-mu-red text-red-200 font-semibold';
                         tag = '<span class="text-[11px] font-bold text-mu-red uppercase"><i class="fa-solid fa-xmark mr-1"></i>Bạn chọn</span>';
                     }
                     return `<div class="p-3 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ${cls}"><span><strong>${letters[oIdx]}.</strong> ${escapeHtml(opt)}</span>${tag}</div>`;
@@ -14963,6 +15232,87 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         const WEB_THEME_KEY = 'mu_exam_arena_theme_v1';
 
+        const VAU_RESULT_TIERS = {
+            excellent: {
+                badge: 'XUẤT SẮC',
+                title: 'Đạt chuẩn Cơ trưởng • Xuất sắc',
+                subtitle: 'Làm chủ kiến thức vững vàng, sẵn sàng bước vào kỳ thi chính thức.',
+                icon: 'fa-solid fa-plane-up'
+            },
+            good: {
+                badge: 'GIỎI',
+                title: 'Đạt chuẩn Cơ phó • Giỏi',
+                subtitle: 'Phong độ rất ổn định, chỉ cần rà lại vài câu sai là tối đa điểm.',
+                icon: 'fa-solid fa-plane-departure'
+            },
+            fair: {
+                badge: 'KHÁ',
+                title: 'Đạt chuẩn Kiểm soát viên • Khá',
+                subtitle: 'Nền tảng tốt, nên xem kỹ lại các câu bị sai hoặc bỏ trống bên dưới.',
+                icon: 'fa-solid fa-tower-control'
+            },
+            average: {
+                badge: 'TRUNG BÌNH',
+                title: 'Đạt yêu cầu • Trung bình',
+                subtitle: 'Cần củng cố thêm kiến thức trọng tâm trước ngày thi chính thức.',
+                icon: 'fa-solid fa-compass'
+            },
+            low: {
+                badge: 'CẦN ÔN LẠI',
+                title: 'Chưa đạt chuẩn • Cần ôn luyện thêm',
+                subtitle: 'Xem lại toàn bộ đáp án sai bên dưới và thi lại đề mới để cải thiện.',
+                icon: 'fa-solid fa-triangle-exclamation'
+            }
+        };
+
+        function syncMockResultThemeUI() {
+            const isVau = document.documentElement.classList.contains('theme-vau');
+            const reportIcon = document.getElementById('mock-result-report-icon');
+            const reportText = document.getElementById('mock-result-report-text');
+            const verdictEl = document.getElementById('mock-result-verdict');
+            const ratingLabel = document.getElementById('mock-player-rating-label');
+            const tierBadge = document.getElementById('mock-player-tier-badge');
+            const bannerText = document.getElementById('mock-player-banner-text');
+            const subtitleEl = document.getElementById('mock-player-subtitle');
+            const iconGlyph = document.getElementById('mock-result-vau-icon-glyph');
+            const playerBanner = document.getElementById('mock-player-banner');
+            const ringEl = document.getElementById('mock-result-ring-circle');
+
+            if (reportIcon) reportIcon.className = isVau ? 'fa-solid fa-clipboard-check' : 'fa-solid fa-whistle';
+            if (reportText) reportText.textContent = isVau ? 'KẾT THÚC BÀI THI — BÁO CÁO KẾT QUẢ' : 'FULL TIME — POST-MATCH REPORT';
+            if (verdictEl) verdictEl.textContent = isVau ? 'VAU • Khoa Quản lý hoạt động bay' : 'Glory Glory Man United!';
+            if (ratingLabel) ratingLabel.textContent = isVau ? 'Đánh giá năng lực' : 'Đánh giá phong độ';
+
+            const res = window._lastMockResult;
+            if (res) {
+                if (playerBanner) playerBanner.dataset.tier = res.tierKey || 'low';
+                const vauInfo = VAU_RESULT_TIERS[res.tierKey] || VAU_RESULT_TIERS.low;
+                if (isVau) {
+                    if (tierBadge) tierBadge.textContent = vauInfo.badge;
+                    if (bannerText) bannerText.textContent = vauInfo.title;
+                    if (subtitleEl) subtitleEl.textContent = vauInfo.subtitle;
+                    if (iconGlyph) iconGlyph.className = `${vauInfo.icon} text-2xl sm:text-3xl text-[#FBE122]`;
+                } else {
+                    if (tierBadge) tierBadge.textContent = res.tierLabel;
+                    if (bannerText) bannerText.textContent = `Bạn ngang trình độ của ${res.selectedPlayer}`;
+                    if (subtitleEl) subtitleEl.textContent = '';
+                }
+                if (ringEl) {
+                    const isHigh = res.score10 >= 9.0 || res.isNewRecord;
+                    const ringColor = isVau
+                        ? (isHigh ? '#C9932B' : (res.score10 >= 7.0 ? '#0B7A53' : (res.score10 >= 5.0 ? '#1D63B8' : '#D92D20')))
+                        : (isHigh ? '#FBE122' : (res.score10 >= 7.0 ? '#10B981' : (res.score10 >= 5.0 ? '#F59E0B' : '#EF4444')));
+                    ringEl.setAttribute('stroke', ringColor);
+                }
+            } else if (isVau && bannerText) {
+                const vauInfo = VAU_RESULT_TIERS.excellent;
+                if (tierBadge) tierBadge.textContent = vauInfo.badge;
+                bannerText.textContent = vauInfo.title;
+                if (subtitleEl) subtitleEl.textContent = vauInfo.subtitle;
+                if (iconGlyph) iconGlyph.className = `${vauInfo.icon} text-2xl sm:text-3xl text-[#FBE122]`;
+            }
+        }
+
         function applyWebTheme(theme) {
             const isVau = theme === 'vau-light';
             document.documentElement.classList.toggle('theme-vau', isVau);
@@ -14984,9 +15334,14 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const mockBadge = document.getElementById('mock-exam-badge');
             if (mockBadge) mockBadge.textContent = isVau ? 'VAU • FLIGHT EXAM' : 'MATCHDAY MOCK';
             const mockTimerLabel = document.getElementById('mock-timer-label');
-            if (mockTimerLabel) mockTimerLabel.textContent = isVau ? 'UTC / EXAM CLOCK' : 'STADIUM CLOCK';
+            if (mockTimerLabel) {
+                const secs = (appState && appState.mockTest) ? appState.mockTest.secondsLeft : 9999;
+                if (secs > 0 && secs <= 300) mockTimerLabel.textContent = isVau ? 'SẮP HẾT GIỜ' : 'FERGIE TIME';
+                else mockTimerLabel.textContent = isVau ? 'UTC / EXAM CLOCK' : 'STADIUM CLOCK';
+            }
             const mockNavHeading = document.querySelector('#mock-nav-heading span');
             if (mockNavHeading) mockNavHeading.textContent = isVau ? 'Checklist Câu Hỏi' : 'Bảng Câu Hỏi';
+            syncMockResultThemeUI();
             const optMu = document.getElementById('theme-opt-mu');
             const optVau = document.getElementById('theme-opt-vau');
             if (optMu) optMu.classList.toggle('border-mu-gold', !isVau);
