@@ -13758,10 +13758,10 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 return {
                     mode: isPortrait ? 'vau-mobile' : 'vau-desktop',
                     isVau: true,
-                    videoSrc: './assets/vau-mock-intro.mp4?v=1',
+                    videoSrc: './assets/vau-mock-intro.mp4?v=2',
                     useExternalAudio: false,
-                    endSec: 6.95,
-                    holdMs: 700,
+                    endSec: 6.38,
+                    holdMs: 0,
                     maxWaitMs: 9200
                 };
             }
@@ -13919,10 +13919,14 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             if (mockIntroTimers.holdTimer || overlay.classList.contains('tunnel-leaving')) return;
 
-            // Vẽ nốt khung hình logo hoàn chỉnh rồi giữ ~1.1s trước khi chuyển cảnh mượt vào đề thi
-            renderBlackBgIntroFrame();
-            if (video) {
-                try { video.pause(); } catch (e) {}
+            // MU intro: vẽ nốt khung hình logo hoàn chỉnh rồi giữ trước khi chuyển cảnh.
+            // VAU intro: KHÔNG pause giữa chừng để giữ nguyên độ nét & chuyển cảnh mượt ngay khi video đang chạy.
+            const isVauPlaying = !!(video && (video.dataset.introMode === 'vau-desktop' || video.dataset.introMode === 'vau-mobile'));
+            if (!isVauPlaying) {
+                renderBlackBgIntroFrame();
+                if (video) {
+                    try { video.pause(); } catch (e) {}
+                }
             }
 
             const startDissolveOut = () => {
@@ -14020,7 +14024,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     video.className = 'opacity-100 pointer-events-none select-none';
                     if (profile.isVau) {
                         const fit = profile.mode === 'vau-mobile' ? 'contain' : 'cover';
-                        video.style.cssText = `position:fixed;inset:0;width:100%;height:100%;object-fit:${fit};object-position:center;background:#030F24;`;
+                        video.style.cssText = `position:fixed;inset:0;width:100%;height:100%;object-fit:${fit};object-position:center;background:#030F24;transform:translateZ(0);backface-visibility:hidden;`;
                         overlay.style.backgroundColor = '#030F24';
                     } else {
                         video.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#000000;';
