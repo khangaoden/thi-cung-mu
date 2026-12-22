@@ -100,6 +100,12 @@
         ::-webkit-scrollbar-track { background: #050505; }
         ::-webkit-scrollbar-thumb { background: #DA291C; border-radius: 0px; }
         ::-webkit-scrollbar-thumb:hover { background: #FF3B2D; }
+        html.theme-vau::-webkit-scrollbar-track,
+        html.theme-vau ::-webkit-scrollbar-track { background: #E8EFF8 !important; }
+        html.theme-vau::-webkit-scrollbar-thumb,
+        html.theme-vau ::-webkit-scrollbar-thumb { background: #1D63B8 !important; border-radius: 999px; }
+        html.theme-vau::-webkit-scrollbar-thumb:hover,
+        html.theme-vau ::-webkit-scrollbar-thumb:hover { background: #0A2E5C !important; }
 
         .font-sport, h1, h2, h3 {
             font-family: 'Barlow Condensed', 'Oswald', 'Inter', sans-serif !important;
@@ -1891,6 +1897,101 @@
             background-color: var(--vau-sky) !important;
         }
 
+        /* Roster photo cards: keep names/roles crisp white over dark photo gradient */
+        html.theme-vau #view-roster :is(#roster-grid-goat, #roster-grid-giang-vien, #roster-grid-ban-can-su, #roster-grid-thanh-vien) .text-white,
+        html.theme-vau #view-roster :is(#roster-grid-goat, #roster-grid-giang-vien, #roster-grid-ban-can-su, #roster-grid-thanh-vien) h3,
+        html.theme-vau #view-roster :is(#roster-grid-goat, #roster-grid-giang-vien, #roster-grid-ban-can-su, #roster-grid-thanh-vien) h4 {
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #view-roster :is(#roster-grid-goat, #roster-grid-giang-vien, #roster-grid-ban-can-su, #roster-grid-thanh-vien) .text-mu-gold,
+        html.theme-vau #view-roster :is(#roster-grid-goat, #roster-grid-giang-vien, #roster-grid-ban-can-su, #roster-grid-thanh-vien) .text-mu-muted,
+        html.theme-vau #view-roster :is(#roster-grid-goat, #roster-grid-giang-vien, #roster-grid-ban-can-su, #roster-grid-thanh-vien) .text-gray-300 {
+            color: #FBE122 !important;
+        }
+        html.theme-vau #view-roster :is(#roster-grid-goat, #roster-grid-giang-vien, #roster-grid-ban-can-su, #roster-grid-thanh-vien) button.bg-white\/90,
+        html.theme-vau #view-roster :is(#roster-grid-goat, #roster-grid-giang-vien, #roster-grid-ban-can-su, #roster-grid-thanh-vien) span.bg-white\/90 {
+            color: var(--vau-navy) !important;
+        }
+
+        /* Course cover "Đang cập nhật" pill: crisp VAU navy + white text */
+        html.theme-vau .mu-ticket-card .aspect-\[16\/9\] span.bg-\[\#050505\]\/90 {
+            background: rgba(10, 46, 92, 0.92) !important;
+            border-color: rgba(212, 162, 67, 0.55) !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau .mu-ticket-card .aspect-\[16\/9\] span.bg-\[\#050505\]\/90 i {
+            color: #FBE122 !important;
+        }
+
+        /* GPA grade letter badges (A / B+ / B / C / F) high-contrast light mode */
+        html.theme-vau #view-gpa #gpa-courses-list span.bg-emerald-950\/70 {
+            background: #E6F6F0 !important;
+            border-color: #0B7A53 !important;
+            color: #0B7A53 !important;
+        }
+        html.theme-vau #view-gpa #gpa-courses-list span.bg-sky-950\/60 {
+            background: #EAF3FC !important;
+            border-color: #1D63B8 !important;
+            color: #0A2E5C !important;
+        }
+        html.theme-vau #view-gpa #gpa-courses-list span.bg-red-950\/70 {
+            background: #FEECEF !important;
+            border-color: #D92D20 !important;
+            color: #B42318 !important;
+        }
+        html.theme-vau #view-gpa #gpa-courses-list span.bg-mu-gold\/15 {
+            background: #FDF6E3 !important;
+            border-color: #C9932B !important;
+            color: #8A5E08 !important;
+        }
+
+        /* Confirm & draft modals in VAU light mode */
+        html.theme-vau :is(#mock-exit-modal, #mock-submit-modal, #chapter-draft-modal, #goat-bio-modal) {
+            background-color: rgba(10, 46, 92, 0.45) !important;
+        }
+        html.theme-vau :is(#mock-exit-modal, #mock-submit-modal, #chapter-draft-modal, #goat-bio-modal) > div {
+            background: #FFFFFF !important;
+            border-color: var(--vau-border) !important;
+            color: var(--vau-text) !important;
+            box-shadow: 0 24px 60px -20px rgba(10, 46, 92, 0.35) !important;
+        }
+        html.theme-vau :is(#mock-exit-modal, #mock-submit-modal, #chapter-draft-modal, #goat-bio-modal) :is(h2, h3, h4, .text-white) {
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau :is(#mock-exit-modal, #mock-submit-modal, #chapter-draft-modal, #goat-bio-modal) :is(p, .text-gray-300, .text-mu-muted) {
+            color: var(--vau-muted) !important;
+        }
+        html.theme-vau :is(#mock-exit-modal, #mock-submit-modal, #chapter-draft-modal) button.bg-mu-black {
+            background: #F4F8FD !important;
+            border-color: #C4D4EA !important;
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau :is(#mock-exit-modal, #mock-submit-modal, #chapter-draft-modal) button.bg-mu-red {
+            background: var(--vau-navy) !important;
+            border-color: var(--vau-navy) !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau :is(#mock-exit-modal, #mock-submit-modal, #chapter-draft-modal) button.bg-mu-red:hover {
+            background: var(--vau-blue) !important;
+        }
+
+        /* Matchday breadcrumb readable on white card */
+        html.theme-vau #view-matchday nav[aria-label="Breadcrumb"] {
+            background: #FFFFFF !important;
+            border-color: var(--vau-border) !important;
+        }
+        html.theme-vau #view-matchday nav[aria-label="Breadcrumb"] button {
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #view-matchday nav[aria-label="Breadcrumb"] span.text-mu-gold {
+            color: var(--vau-gold-text) !important;
+        }
+        html.theme-vau #view-matchday nav[aria-label="Breadcrumb"] button[onclick="refreshManUtdLiveData()"] {
+            background: var(--vau-sky-soft) !important;
+            border-color: var(--vau-border) !important;
+            color: var(--vau-navy) !important;
+        }
+
         /* Modals Backdrop Softened */
         html.theme-vau :is(#backup-modal, #mock-config-modal, #mock-draft-modal, #reset-modal, #exam-date-modal) {
             background-color: rgba(10, 46, 92, 0.45) !important;
@@ -3028,7 +3129,7 @@
 
                 <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
                     <div class="max-w-xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mu-red/20 border border-mu-red/60 text-mu-gold text-[11px] font-bold uppercase tracking-widest mb-2">
+                        <div id="gpa-hero-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mu-red/20 border border-mu-red/60 text-mu-gold text-[11px] font-bold uppercase tracking-widest mb-2">
                             <i class="fa-solid fa-shield-halved text-mu-red"></i> MAN UTD // TACTICAL GRADE PLANNER
                         </div>
                         <h1 class="font-sport text-3xl sm:text-4xl font-bold uppercase text-white tracking-wide">
@@ -15368,6 +15469,10 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 if (secs > 0 && secs <= 300) mockTimerLabel.textContent = isVau ? 'SẮP HẾT GIỜ' : 'FERGIE TIME';
                 else mockTimerLabel.textContent = isVau ? 'UTC / EXAM CLOCK' : 'STADIUM CLOCK';
             }
+            const gpaHeroPill = document.getElementById('gpa-hero-pill');
+            if (gpaHeroPill) gpaHeroPill.innerHTML = isVau
+                ? '<i class="fa-solid fa-graduation-cap"></i> VAU // QUẢN LÝ ĐIỂM HỌC KỲ'
+                : '<i class="fa-solid fa-shield-halved text-mu-red"></i> MAN UTD // TACTICAL GRADE PLANNER';
             const mockNavHeading = document.querySelector('#mock-nav-heading span');
             if (mockNavHeading) mockNavHeading.textContent = isVau ? 'Checklist Câu Hỏi' : 'Bảng Câu Hỏi';
             syncMockResultThemeUI();
