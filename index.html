@@ -1238,7 +1238,7 @@
                         <h1 id="course-detail-title" class="font-sport text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white">
                             Tên Môn Học
                         </h1>
-                        <p id="course-detail-desc" class="mt-2 text-sm sm:text-base text-mu-muted leading-relaxed"></p>
+                        <p id="course-detail-desc" class="hidden mt-2 text-sm sm:text-base text-mu-muted leading-relaxed"></p>
                     </div>
 
                     <div class="bg-mu-black/80 border border-mu-border rounded-2xl p-4 sm:p-5 min-w-[250px] sm:min-w-[290px]">
@@ -10866,10 +10866,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     : `${stats.totalChapters} Chương • ${stats.totalQuestions} Câu hỏi`);
             document.getElementById('course-detail-title').textContent = course.title;
             const descEl = document.getElementById('course-detail-desc');
-            if (course.description) {
-                descEl.textContent = course.description;
-                descEl.classList.remove('hidden');
-            } else {
+            if (descEl) {
                 descEl.textContent = '';
                 descEl.classList.add('hidden');
             }
