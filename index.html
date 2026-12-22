@@ -1051,40 +1051,67 @@
         html.theme-vau #navbar-streak-badge #nav-streak-count { color: #FBE122 !important; }
         html.theme-vau #navbar-streak-badge span.text-mu-muted { color: rgba(255,255,255,0.85) !important; }
 
-        /* Hero Banner — Airy VAU Aviation Navy-to-Sky (hides dark MU photo tint) */
+        /* #1 Bright Aviation Hero Banner — inspired directly by portal.vau.edu.vn */
         html.theme-vau #app-main #view-home > div:first-of-type {
-            background: linear-gradient(115deg, #0A2E5C 0%, #144B8E 55%, #236EC4 100%) !important;
-            border-color: var(--vau-border) !important;
-            box-shadow: 0 10px 30px -16px rgba(10, 46, 92, 0.45) !important;
+            background:
+                radial-gradient(ellipse 65% 85% at 88% 45%, rgba(29, 99, 184, 0.18), transparent 68%),
+                linear-gradient(112deg, #F5F9FF 0%, #E7F1FC 52%, #CFE3F9 100%) !important;
+            border-color: #C7DBF2 !important;
+            box-shadow: 0 12px 32px -18px rgba(10, 46, 92, 0.28) !important;
         }
         html.theme-vau #app-main #view-home > div:first-of-type > img#hero-banner-img {
-            opacity: 0.08 !important;
-            filter: saturate(0.25) brightness(1.15) !important;
+            content: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80');
+            opacity: 0.42 !important;
+            object-position: 82% 48% !important;
+            filter: saturate(0.95) brightness(1.06) !important;
+            mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.18) 38%, rgba(0,0,0,0.92) 80%, rgba(0,0,0,1) 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.18) 38%, rgba(0,0,0,0.92) 80%, rgba(0,0,0,1) 100%);
         }
         html.theme-vau #app-main #view-home > div:first-of-type > div[style*="linear-gradient"] {
-            background: linear-gradient(110deg, rgba(10, 46, 92, 0.90) 0%, rgba(20, 75, 142, 0.78) 58%, rgba(35, 110, 196, 0.86) 100%) !important;
+            background: linear-gradient(95deg, rgba(245, 249, 255, 0.96) 0%, rgba(235, 244, 253, 0.84) 44%, rgba(207, 227, 249, 0.35) 100%) !important;
+        }
+        html.theme-vau #app-main #view-home > div:first-of-type > div.bg-gradient-to-r {
+            background: linear-gradient(90deg, rgba(245, 249, 255, 0.92) 0%, rgba(235, 244, 253, 0.45) 55%, rgba(207, 227, 249, 0.10) 100%) !important;
         }
         html.theme-vau #app-main #view-home > div:first-of-type h1,
-        html.theme-vau #app-main #view-home > div:first-of-type h1 span,
-        html.theme-vau #app-main #view-home > div:first-of-type #hero-mini-next,
-        html.theme-vau #app-main #view-home > div:first-of-type .mt-3.inline-flex,
-        html.theme-vau #app-main #view-home > div:first-of-type .mt-3.inline-flex *,
-        html.theme-vau #app-main #view-home > div:first-of-type button[onclick="navigateToMatchday()"] .text-white,
-        html.theme-vau #app-main #view-home > div:first-of-type button[onclick="navigateToMatchday()"] .text-gray-200,
-        html.theme-vau #app-main #view-home > div:first-of-type button[onclick="navigateToMatchday()"] .text-gray-300 {
-            color: #FFFFFF !important;
+        html.theme-vau #app-main #view-home > div:first-of-type h1 span {
+            color: var(--vau-navy) !important;
             text-shadow: none !important;
         }
+        html.theme-vau #app-main #view-home > div:first-of-type h1 span:last-child {
+            color: var(--vau-blue) !important;
+        }
+        html.theme-vau #app-main #view-home > div:first-of-type #hero-theme-pill {
+            background: var(--vau-navy) !important;
+            border-color: var(--vau-navy) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 16px -6px rgba(10, 46, 92, 0.35) !important;
+        }
+        html.theme-vau #app-main #view-home > div:first-of-type #hero-theme-pill-text {
+            color: #FFFFFF !important;
+        }
         html.theme-vau #app-main #view-home > div:first-of-type .mt-3.inline-flex {
-            background: rgba(255, 255, 255, 0.14) !important;
-            border-color: rgba(255, 255, 255, 0.30) !important;
+            background: rgba(10, 46, 92, 0.94) !important;
+            border-color: rgba(10, 46, 92, 0.25) !important;
+            box-shadow: 0 8px 18px -10px rgba(10, 46, 92, 0.45) !important;
+        }
+        html.theme-vau #app-main #view-home > div:first-of-type .mt-3.inline-flex,
+        html.theme-vau #app-main #view-home > div:first-of-type .mt-3.inline-flex * {
+            color: #FFFFFF !important;
         }
         html.theme-vau #app-main #view-home > div:first-of-type .mt-3.inline-flex .text-mu-gold {
             color: #FBE122 !important;
         }
         html.theme-vau #app-main #view-home > div:first-of-type button[onclick="navigateToMatchday()"] {
-            background: rgba(7, 34, 71, 0.72) !important;
-            border-color: rgba(255, 255, 255, 0.28) !important;
+            background: rgba(10, 46, 92, 0.92) !important;
+            border-color: rgba(255, 255, 255, 0.35) !important;
+            box-shadow: 0 8px 20px -10px rgba(10, 46, 92, 0.42) !important;
+        }
+        html.theme-vau #app-main #view-home > div:first-of-type button[onclick="navigateToMatchday()"] #hero-mini-next,
+        html.theme-vau #app-main #view-home > div:first-of-type button[onclick="navigateToMatchday()"] .text-white,
+        html.theme-vau #app-main #view-home > div:first-of-type button[onclick="navigateToMatchday()"] .text-gray-200,
+        html.theme-vau #app-main #view-home > div:first-of-type button[onclick="navigateToMatchday()"] .text-gray-300 {
+            color: #FFFFFF !important;
         }
         html.theme-vau #app-main #view-home > div:first-of-type button[onclick="navigateToMatchday()"] .text-mu-gold {
             color: #FBE122 !important;
@@ -1214,16 +1241,62 @@
             color: var(--vau-text) !important;
         }
 
-        /* Sync Course Cards (Home) to VAU Smart University Tiles */
+        /* #3 Flight Strip / Boarding Pass Course Card Style + #4 Light Radar Grid + #5 Aviation Effects */
         html.theme-vau .mu-ticket-card {
             background: #FFFFFF !important;
             border: 1px solid var(--vau-border) !important;
+            border-top: 3px solid var(--vau-navy) !important;
             border-radius: 16px !important;
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
         }
         html.theme-vau .mu-ticket-card:hover {
             border-color: var(--vau-blue) !important;
-            box-shadow: 0 12px 28px -12px rgba(10, 46, 92, 0.24) !important;
+            border-top-color: var(--vau-gold) !important;
+            box-shadow: 0 14px 28px -12px rgba(10, 46, 92, 0.24) !important;
+        }
+        html.theme-vau .mu-ticket-card .mu-ticket-perf::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            bottom: -4px;
+            width: 118px;
+            height: 76px;
+            pointer-events: none;
+            opacity: 0.11;
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 76' fill='none'%3E%3Cpath d='M4 68 C 34 62, 68 38, 102 14' stroke='%231D63B8' stroke-width='2' stroke-dasharray='5 5'/%3E%3Ccircle cx='12' cy='66' r='3' fill='%230A2E5C'/%3E%3Cpath d='M104 12 L114 9 L109 19 L106 15 Z' fill='%231D63B8'/%3E%3Ccircle cx='66' cy='40' r='16' stroke='%231D63B8' stroke-width='1' stroke-dasharray='3 4' opacity='0.5'/%3E%3C/svg%3E");
+        }
+        /* #4 Subtle Aviation Chart Grid & Blue Radar Rings behind Courses */
+        html.theme-vau #view-home > div:nth-of-type(2) {
+            background-image:
+                linear-gradient(to right, rgba(29, 99, 184, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(29, 99, 184, 0.045) 1px, transparent 1px);
+            background-size: 56px 56px;
+        }
+        html.theme-vau #view-home .atc-radar-sweep {
+            background: conic-gradient(from 0deg, rgba(29, 99, 184, 0.08), rgba(29, 99, 184, 0.01) 28deg, transparent 58deg) !important;
+            opacity: 0.65 !important;
+        }
+        /* #5 Sync secondary effects (option sweep, streak LED, progress bars) to Aviation Blue/Gold */
+        html.theme-vau .mu-opt-sweep::before {
+            background: linear-gradient(90deg, transparent, rgba(29, 99, 184, 0.35), rgba(212, 162, 67, 0.25), transparent) !important;
+        }
+        html.theme-vau #hot-streak-led {
+            background: linear-gradient(90deg, #0A2E5C, #1D63B8, #38BDF8, #D4A243) !important;
+        }
+        html.theme-vau #fergie-time-vignette {
+            background:
+                radial-gradient(circle at 0% 0%, rgba(212, 162, 67, 0.28), transparent 36%),
+                radial-gradient(circle at 100% 0%, rgba(29, 99, 184, 0.24), transparent 36%),
+                radial-gradient(circle at 0% 100%, rgba(29, 99, 184, 0.24), transparent 36%),
+                radial-gradient(circle at 100% 100%, rgba(212, 162, 67, 0.28), transparent 36%) !important;
+        }
+        html.theme-vau #quiz-progress-bar,
+        html.theme-vau #mock-progress-bar,
+        html.theme-vau #essay-progress-bar,
+        html.theme-vau #course-detail-progress-bar {
+            background: linear-gradient(90deg, #0A2E5C 0%, #1D63B8 60%, #D4A243 100%) !important;
         }
         html.theme-vau .mu-ticket-card h3,
         html.theme-vau .mu-ticket-card h4 {
