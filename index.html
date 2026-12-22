@@ -1165,10 +1165,6 @@
         html.theme-vau :is(#view-home, #view-course, #view-quiz, #view-mock, #view-gpa, #view-essay, #view-roster, #backup-modal) :is(.text-mu-gold\/80, .text-mu-gold\/90, .text-mu-gold\/70, .text-amber-300, .text-amber-400) {
             color: var(--vau-blue) !important;
         }
-        html.theme-vau .mu-ticket-card .mu-course-kicker {
-            color: var(--vau-blue) !important;
-            opacity: 0.9;
-        }
         html.theme-vau .mu-ticket-card svg[viewBox="0 0 48 118"] {
             display: none !important;
         }
@@ -11298,7 +11294,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                         <path d="M5.8 28V17L3 14.2L9 4.5L15 14.2L12.2 17V28H20.8V17L18 14.2L24 4.5L30 14.2L27.2 17V28H35.8V17L33 14.2L39 4.5L45 14.2L42.2 17V37H27.6V110A3.6 3.6 0 0 1 20.4 110V37H5.8Z"/>
                     </svg>
                     <div onclick="navigateToCourse('${course.id}')" class="relative z-10 cursor-pointer min-h-[3.5rem] flex flex-col justify-center">
-                        <span class="mu-course-kicker text-[9px] font-bold uppercase tracking-[0.22em] text-mu-gold/80 mb-0.5">${document.documentElement.classList.contains('theme-vau') ? 'VAU • HÀNG KHÔNG • QLHĐB' : 'OLD TRAFFORD • MATCHDAY'}</span>
                         <h3 class="font-sport text-xl sm:text-2xl font-bold uppercase text-white group-hover:text-mu-red transition-colors leading-snug tracking-wide line-clamp-2">
                             ${escapeHtml(course.title)}
                         </h3>
@@ -14857,9 +14852,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (kicker) kicker.innerHTML = isVau
                 ? '<i class="fa-solid fa-plane-departure"></i> VAU • SMART AVIATION LEARNING'
                 : '<i class="fa-solid fa-fire"></i> KICK-OFF YOUR REVISION';
-            document.querySelectorAll('.mu-course-kicker').forEach(el => {
-                el.textContent = isVau ? 'VAU • HÀNG KHÔNG • QLHĐB' : 'OLD TRAFFORD • MATCHDAY';
-            });
             const optMu = document.getElementById('theme-opt-mu');
             const optVau = document.getElementById('theme-opt-vau');
             if (optMu) optMu.classList.toggle('border-mu-gold', !isVau);
