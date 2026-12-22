@@ -1302,10 +1302,8 @@
             box-shadow: 0 8px 24px -14px rgba(10, 46, 92, 0.25) !important;
         }
         html.theme-vau #mock-sticky-topbar #mock-course-title { color: var(--vau-navy) !important; }
-        html.theme-vau #mock-sticky-topbar #mock-exam-badge {
-            background: var(--vau-navy) !important;
-            color: #FFFFFF !important;
-        }
+        html.theme-vau #mock-sticky-topbar #mock-scoreboard-logo { display: none !important; }
+        html.theme-vau #mock-sticky-topbar #mock-scoreboard-vaa-wrap { display: inline-flex !important; }
         html.theme-vau #mock-watermark-logo { display: none !important; }
         html.theme-vau #mock-questions-page-container > div[id^="mock-q-card-"] {
             background: #FFFFFF !important;
@@ -2489,8 +2487,10 @@
                 <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                         <img id="mock-scoreboard-logo" src="" alt="MU" class="w-8 h-8 sm:w-9 sm:h-9 object-contain flex-shrink-0">
+                        <span id="mock-scoreboard-vaa-wrap" class="hidden items-center px-2 py-1 rounded-lg bg-[#0A2E5C] flex-shrink-0 shadow-sm">
+                            <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA" onerror="this.onerror=null;this.src='https://placehold.co/96x40/0A2E5C/FBE122?text=VAA'" class="h-6 sm:h-7 w-auto object-contain">
+                        </span>
                         <div class="min-w-0 flex items-center flex-wrap gap-2">
-                            <span id="mock-exam-badge" class="px-2 py-0.5 rounded bg-mu-red text-[10px] font-bold uppercase tracking-widest text-white flex-shrink-0">MATCHDAY MOCK</span>
                             <h2 id="mock-course-title" class="font-sport text-base sm:text-xl font-bold uppercase text-white truncate">
                                 Tên Môn Học
                             </h2>
@@ -15362,8 +15362,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (kicker) kicker.innerHTML = isVau
                 ? '<i class="fa-solid fa-plane-departure"></i> VAU • SMART AVIATION LEARNING'
                 : '<i class="fa-solid fa-fire"></i> KICK-OFF YOUR REVISION';
-            const mockBadge = document.getElementById('mock-exam-badge');
-            if (mockBadge) mockBadge.textContent = isVau ? 'VAU • FLIGHT EXAM' : 'MATCHDAY MOCK';
             const mockTimerLabel = document.getElementById('mock-timer-label');
             if (mockTimerLabel) {
                 const secs = (appState && appState.mockTest) ? appState.mockTest.secondsLeft : 9999;
