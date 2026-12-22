@@ -1129,10 +1129,80 @@
             border-color: var(--vau-border) !important;
             box-shadow: 0 6px 20px -10px rgba(10, 46, 92, 0.12) !important;
         }
-        html.theme-vau :is(#view-home, #view-course, #view-quiz, #view-mock, #view-gpa, #view-essay, #view-roster, #view-tactics, #view-var, #backup-modal, #mock-config-modal, #mock-draft-modal, #reset-modal, #exam-date-modal) :is(.bg-mu-black, .bg-mu-black\/80, .bg-mu-black\/90, .bg-\[\#070709\], .bg-\[\#070709\]\/90, .bg-\[\#070709\]\/95, .bg-\[\#141418\], .bg-\[\#16161A\], .bg-\[\#16161C\], .bg-\[\#0D0D10\]) {
+        html.theme-vau :is(#view-home, #view-course, #view-quiz, #view-mock, #view-gpa, #view-essay, #view-roster, #view-tactics, #view-var, #backup-modal, #mock-config-modal, #mock-draft-modal, #reset-modal, #exam-date-modal) :is(.bg-mu-black, .bg-mu-black\/80, .bg-mu-black\/85, .bg-mu-black\/90, .bg-\[\#070709\], .bg-\[\#070709\]\/90, .bg-\[\#070709\]\/95, .bg-\[\#141418\], .bg-\[\#16161A\], .bg-\[\#16161C\], .bg-\[\#0D0D10\]) {
             background-color: var(--vau-sky-soft) !important;
             border-color: var(--vau-border) !important;
             color: var(--vau-text) !important;
+        }
+        /* Fix glaring pale yellow/amber text on white cards -> crisp VAU Navy / Blue */
+        html.theme-vau :is(#view-home, #view-course, #view-quiz, #view-mock, #view-gpa, #view-essay, #view-roster, #backup-modal) :is(.text-mu-gold\/80, .text-mu-gold\/90, .text-mu-gold\/70, .text-amber-300, .text-amber-400) {
+            color: var(--vau-blue) !important;
+        }
+        html.theme-vau .mu-ticket-card .mu-course-kicker {
+            color: var(--vau-blue) !important;
+            opacity: 0.9;
+        }
+        html.theme-vau .mu-ticket-card svg[viewBox="0 0 48 118"] {
+            display: none !important;
+        }
+        /* Cover image "Đang cập nhật" pill in VAU mode -> Crisp Gold & Deep Navy */
+        html.theme-vau .mu-ticket-card .aspect-video span.bg-\[\#050505\]\/90,
+        html.theme-vau .mu-ticket-card .aspect-video span[class*="bg-[#050505]"] {
+            background: #D4A243 !important;
+            border-color: #B88728 !important;
+            color: #072247 !important;
+        }
+        html.theme-vau .mu-ticket-card .aspect-video span[class*="bg-[#050505]"] i {
+            color: #072247 !important;
+        }
+        /* Inner exam-date bar inside course card -> clean airy sky-white */
+        html.theme-vau .mu-ticket-card div.bg-mu-black\/85,
+        html.theme-vau .mu-ticket-card div:has(> [id^="countdown-badge-"]) {
+            background: #F1F6FC !important;
+            border-color: #D2DFEF !important;
+        }
+        html.theme-vau .mu-ticket-card [id^="countdown-badge-"],
+        html.theme-vau .mu-ticket-card [id^="countdown-badge-"] i {
+            color: #3D5675 !important;
+        }
+        html.theme-vau .mu-ticket-card [id^="countdown-badge-"] .text-emerald-400,
+        html.theme-vau .mu-ticket-card [id^="countdown-badge-"] .text-emerald-300 {
+            color: #0B7A53 !important;
+        }
+        /* "ĐANG CẬP NHẬT" button on white card -> calm sky-navy (zero yellow glare) */
+        html.theme-vau .mu-ticket-card button.border-amber-400\/50 {
+            background: #EAF2FD !important;
+            border-color: #9EC0EB !important;
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau .mu-ticket-card button.border-amber-400\/50:hover {
+            background: #DCE9FA !important;
+            border-color: var(--vau-blue) !important;
+        }
+        html.theme-vau .mu-ticket-card button.border-amber-400\/50 i {
+            color: var(--vau-blue) !important;
+        }
+        /* Switch decorative ATC radar lines to Aviation Blue in VAU mode */
+        html.theme-vau #view-home svg[viewBox="0 0 1000 1000"] * {
+            stroke: #1D63B8 !important;
+        }
+        html.theme-vau #view-home svg[viewBox="0 0 1000 1000"] circle[fill="#DA291C"] {
+            fill: #1D63B8 !important;
+        }
+        html.theme-vau #home-courses-section .atc-compass-tape {
+            color: var(--vau-blue) !important;
+        }
+        html.theme-vau #home-courses-section .atc-compass-tape .text-white\/40 {
+            color: #B4CDEE !important;
+        }
+        html.theme-vau #home-courses-section .atc-compass-tape .text-mu-gold {
+            color: var(--vau-navy) !important;
+        }
+        /* "X môn học" badge next to Học kỳ heading -> soft sky-navy */
+        html.theme-vau #courses-grid span.rounded-full {
+            background: #EAF2FD !important;
+            border-color: #B4CDEE !important;
+            color: var(--vau-navy) !important;
         }
         /* Mock exam arena becomes calm bright LMS portal surface */
         html.theme-vau #view-mock,
@@ -1551,13 +1621,13 @@
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
                         <!-- Cột Trái (7/12) -->
                         <div class="lg:col-span-7">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mu-red text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-widest mb-2.5 shadow-[0_4px_20px_rgba(218,41,28,0.6)] border border-white/15">
+                            <div id="hero-theme-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mu-red text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-widest mb-2.5 shadow-[0_4px_20px_rgba(218,41,28,0.6)] border border-white/15">
                                 <span class="w-2 h-2 rounded-full bg-mu-gold animate-pulse"></span>
-                                MAN UTD • HỆ THỐNG ÔN THI
+                                <span id="hero-theme-pill-text">MAN UTD • HỆ THỐNG ÔN THI</span>
                             </div>
                             <h1 class="font-sport text-[22px] sm:text-3xl xl:text-[34px] font-bold uppercase tracking-wide leading-[1.15] text-white drop-shadow-[0_4px_14px_rgba(0,0,0,0.95)]">
-                                <span class="block whitespace-nowrap">GLORY GLORY MAN UNITED</span>
-                                <span class="block whitespace-nowrap text-gray-100">— CHINH PHỤC MỌI KỲ THI</span>
+                                <span id="hero-theme-h1-line1" class="block whitespace-nowrap">GLORY GLORY MAN UNITED</span>
+                                <span id="hero-theme-h1-line2" class="block whitespace-nowrap text-gray-100">— CHINH PHỤC MỌI KỲ THI</span>
                             </h1>
                             <div class="mt-3 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-mu-black/80 backdrop-blur-md border border-white/15 shadow-lg">
                                 <span class="w-1.5 h-5 rounded-full bg-mu-red flex-shrink-0"></span>
@@ -1634,7 +1704,7 @@
                 <div id="home-courses-section" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 sm:mb-9 pb-4 border-b border-mu-border/60">
                     <div>
-                        <div class="flex items-center gap-2 text-mu-red font-bold text-sm uppercase tracking-widest mb-1.5">
+                        <div id="home-courses-kicker" class="flex items-center gap-2 text-mu-red font-bold text-sm uppercase tracking-widest mb-1.5">
                             <i class="fa-solid fa-fire"></i> KICK-OFF YOUR REVISION
                         </div>
                         <h2 class="font-sport text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-wide text-white">
@@ -11155,7 +11225,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                         <path d="M5.8 28V17L3 14.2L9 4.5L15 14.2L12.2 17V28H20.8V17L18 14.2L24 4.5L30 14.2L27.2 17V28H35.8V17L33 14.2L39 4.5L45 14.2L42.2 17V37H27.6V110A3.6 3.6 0 0 1 20.4 110V37H5.8Z"/>
                     </svg>
                     <div onclick="navigateToCourse('${course.id}')" class="relative z-10 cursor-pointer min-h-[3.5rem] flex flex-col justify-center">
-                        <span class="text-[9px] font-bold uppercase tracking-[0.22em] text-mu-gold/80 mb-0.5">OLD TRAFFORD • MATCHDAY</span>
+                        <span class="mu-course-kicker text-[9px] font-bold uppercase tracking-[0.22em] text-mu-gold/80 mb-0.5">${document.documentElement.classList.contains('theme-vau') ? 'VAU • HÀNG KHÔNG • QLHĐB' : 'OLD TRAFFORD • MATCHDAY'}</span>
                         <h3 class="font-sport text-xl sm:text-2xl font-bold uppercase text-white group-hover:text-mu-red transition-colors leading-snug tracking-wide line-clamp-2">
                             ${escapeHtml(course.title)}
                         </h3>
@@ -14702,8 +14772,21 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             try { localStorage.setItem(WEB_THEME_KEY, isVau ? 'vau-light' : 'mu-dark'); } catch (e) {}
             const icon = document.getElementById('theme-toggle-icon');
             if (icon) {
-                icon.className = isVau ? 'fa-solid fa-moon text-base text-amber-300' : 'fa-solid fa-sun text-base';
+                icon.className = isVau ? 'fa-solid fa-plane text-base text-amber-300' : 'fa-solid fa-sun text-base';
             }
+            const pillText = document.getElementById('hero-theme-pill-text');
+            if (pillText) pillText.textContent = isVau ? 'VAU • HỆ THỐNG ĐÀO TẠO HÀNG KHÔNG' : 'MAN UTD • HỆ THỐNG ÔN THI';
+            const h1a = document.getElementById('hero-theme-h1-line1');
+            const h1b = document.getElementById('hero-theme-h1-line2');
+            if (h1a) h1a.textContent = isVau ? 'HỌC VIỆN HÀNG KHÔNG VIỆT NAM' : 'GLORY GLORY MAN UNITED';
+            if (h1b) h1b.textContent = isVau ? '— QUẢN LÝ HOẠT ĐỘNG BAY' : '— CHINH PHỤC MỌI KỲ THI';
+            const kicker = document.getElementById('home-courses-kicker');
+            if (kicker) kicker.innerHTML = isVau
+                ? '<i class="fa-solid fa-plane-departure"></i> VAU • SMART AVIATION LEARNING'
+                : '<i class="fa-solid fa-fire"></i> KICK-OFF YOUR REVISION';
+            document.querySelectorAll('.mu-course-kicker').forEach(el => {
+                el.textContent = isVau ? 'VAU • HÀNG KHÔNG • QLHĐB' : 'OLD TRAFFORD • MATCHDAY';
+            });
             const optMu = document.getElementById('theme-opt-mu');
             const optVau = document.getElementById('theme-opt-vau');
             if (optMu) optMu.classList.toggle('border-mu-gold', !isVau);
