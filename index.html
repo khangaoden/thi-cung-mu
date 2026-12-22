@@ -1149,7 +1149,7 @@
         }
 
         /* Base White Cards & Soft Sky Secondary Surfaces across ALL Study/Admin Views */
-        html.theme-vau :is(#view-home, #view-course, #view-quiz, #view-mock, #view-gpa, #view-essay, #view-roster, #view-tactics, #view-var, #backup-modal, #mock-config-modal, #mock-draft-modal, #reset-modal, #exam-date-modal) :is(.bg-mu-card, .bg-mu-card\/60, .bg-mu-card\/80, .bg-\[\#0B0B0D\], .bg-\[\#141414\], .bg-\[\#141414\]\/95, .bg-\[\#181818\], .bg-\[\#0E0E12\], .bg-\[\#111116\], .bg-\[\#1A1B22\], .mu-kit-texture),
+        html.theme-vau :is(#view-home, #view-course, #view-quiz, #view-mock, #view-gpa, #view-essay, #view-roster, #view-tactics, #view-var, #backup-modal, #mock-config-modal, #mock-draft-modal, #reset-modal, #exam-date-modal) :is(.bg-mu-card, .bg-mu-card\/60, .bg-mu-card\/80, .bg-mu-card\/95, .bg-\[\#0B0B0D\], .bg-\[\#141414\], .bg-\[\#141414\]\/95, .bg-\[\#181818\], .bg-\[\#0E0E12\], .bg-\[\#111116\], .bg-\[\#1A1B22\], .mu-kit-texture),
         html.theme-vau .mu-quiz-soft-card,
         html.theme-vau .mu-ticket-card {
             background: var(--vau-card) !important;
@@ -1294,6 +1294,128 @@
         html.theme-vau #course-detail-progress-bar {
             background: linear-gradient(90deg, #0A2E5C 0%, #1D63B8 60%, #D4A243 100%) !important;
         }
+
+        /* Option 3: VAU Aviation Mock Exam (Flight Strip + Checklist) */
+        html.theme-vau #mock-sticky-topbar {
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-bottom: 2px solid var(--vau-navy) !important;
+            box-shadow: 0 8px 24px -14px rgba(10, 46, 92, 0.25) !important;
+        }
+        html.theme-vau #mock-sticky-topbar #mock-course-title { color: var(--vau-navy) !important; }
+        html.theme-vau #mock-sticky-topbar #mock-exam-badge {
+            background: var(--vau-navy) !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #mock-watermark-logo { display: none !important; }
+        html.theme-vau #mock-questions-page-container > div[id^="mock-q-card-"] {
+            background: #FFFFFF !important;
+            border-color: var(--vau-border) !important;
+            box-shadow: 0 8px 22px -12px rgba(10, 46, 92, 0.14) !important;
+        }
+        html.theme-vau #mock-questions-page-container > div[id^="mock-q-card-"] > div:first-child {
+            background: linear-gradient(90deg, #0A2E5C 0%, #1D63B8 65%, #D4A243 100%) !important;
+        }
+        html.theme-vau .vau-flight-strip-bar {
+            display: flex !important;
+        }
+        html.theme-vau #mock-questions-page-container .mock-opt-btn {
+            background: #FFFFFF !important;
+            border-color: var(--vau-border) !important;
+            color: var(--vau-text) !important;
+        }
+        html.theme-vau #mock-questions-page-container .mock-opt-btn:hover {
+            background: var(--vau-sky-soft) !important;
+            border-color: var(--vau-blue) !important;
+        }
+        html.theme-vau #mock-questions-page-container .mock-opt-btn[data-selected="1"] {
+            background: var(--vau-sky) !important;
+            border: 2px solid var(--vau-navy) !important;
+            box-shadow: 0 6px 16px -8px rgba(10, 46, 92, 0.28) !important;
+        }
+        html.theme-vau #mock-questions-page-container .mock-opt-btn .mock-opt-letter {
+            background: var(--vau-sky) !important;
+            border-color: #B4CDEE !important;
+            color: var(--vau-navy) !important;
+        }
+        html.theme-vau #mock-questions-page-container .mock-opt-btn[data-selected="1"] .mock-opt-letter {
+            background: var(--vau-navy) !important;
+            border-color: var(--vau-navy) !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #mock-questions-page-container .mock-opt-btn .mock-opt-text {
+            color: var(--vau-text) !important;
+        }
+        html.theme-vau #mock-questions-page-container .mock-opt-btn[data-selected="1"] .mock-opt-text {
+            color: var(--vau-navy) !important;
+            font-weight: 700 !important;
+        }
+        html.theme-vau #mock-questions-page-container .mock-status-answered {
+            background: #E6F6F0 !important;
+            border: 1px solid #0B7A53 !important;
+            color: #0B7A53 !important;
+        }
+        html.theme-vau #mock-questions-page-container .mock-status-flagged {
+            background: #FDF6E3 !important;
+            border: 1px solid #C9932B !important;
+            color: #8A5E08 !important;
+        }
+        html.theme-vau #mock-questions-page-container .mock-status-idle {
+            background: #F1F5FB !important;
+            border: 1px solid #D6E1F0 !important;
+            color: #4D6280 !important;
+        }
+        html.theme-vau #mock-navigator-panel {
+            background: #FFFFFF !important;
+            border-color: var(--vau-border) !important;
+            box-shadow: 0 10px 26px -14px rgba(10, 46, 92, 0.18) !important;
+        }
+        html.theme-vau #mock-timer-box {
+            background: linear-gradient(125deg, #0A2E5C 0%, #154C8F 100%) !important;
+            border: 1px solid var(--vau-navy) !important;
+            border-radius: 12px !important;
+        }
+        html.theme-vau #mock-timer-box #mock-timer-label { color: #CBE0FA !important; }
+        html.theme-vau #mock-timer-box #mock-timer-display { color: #FFFFFF !important; }
+        html.theme-vau #mock-timer-box .h-1 {
+            background: rgba(255, 255, 255, 0.22) !important;
+            border-color: transparent !important;
+            border-radius: 999px !important;
+        }
+        html.theme-vau #mock-timer-box #mock-timer-progress {
+            background: linear-gradient(90deg, #38BDF8 0%, #D4A243 100%) !important;
+        }
+        html.theme-vau #mock-navigator-panel .mock-nav-cell[data-state="idle"],
+        html.theme-vau #mock-mobile-navigator-grid .mock-nav-cell[data-state="idle"] {
+            background: #FFFFFF !important;
+            border-color: #D2DFEF !important;
+            color: #0F1F38 !important;
+            font-weight: 700 !important;
+        }
+        html.theme-vau #mock-navigator-panel .mock-nav-cell[data-state="done"],
+        html.theme-vau #mock-mobile-navigator-grid .mock-nav-cell[data-state="done"] {
+            background: #E6F6F0 !important;
+            border-color: #0B7A53 !important;
+            color: #0B7A53 !important;
+            font-weight: 800 !important;
+        }
+        html.theme-vau #mock-navigator-panel .mock-nav-cell[data-state="flag"],
+        html.theme-vau #mock-mobile-navigator-grid .mock-nav-cell[data-state="flag"] {
+            background: #FDF6E3 !important;
+            border-color: #C9932B !important;
+            color: #8A5E08 !important;
+            font-weight: 800 !important;
+        }
+        html.theme-vau #mock-navigator-panel .mock-nav-cell[data-current="1"],
+        html.theme-vau #mock-mobile-navigator-grid .mock-nav-cell[data-current="1"] {
+            background: var(--vau-navy) !important;
+            border-color: var(--vau-navy) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 0 0 2px #D4A243 !important;
+        }
+        html.theme-vau #mock-legend-idle { background: #FFFFFF !important; border-color: #B4CDEE !important; }
+        html.theme-vau #mock-legend-done { background: #0B7A53 !important; }
+        html.theme-vau #mock-legend-flag { background: #D4A243 !important; }
+        html.theme-vau #mock-legend-cur { background: #0A2E5C !important; border-color: #D4A243 !important; }
         html.theme-vau .mu-ticket-card h3,
         html.theme-vau .mu-ticket-card h4 {
             color: var(--vau-navy) !important;
@@ -2127,7 +2249,7 @@
                     <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                         <img id="mock-scoreboard-logo" src="" alt="MU" class="w-8 h-8 sm:w-9 sm:h-9 object-contain flex-shrink-0">
                         <div class="min-w-0 flex items-center flex-wrap gap-2">
-                            <span class="px-2 py-0.5 rounded bg-mu-red text-[10px] font-bold uppercase tracking-widest text-white flex-shrink-0">MATCHDAY MOCK</span>
+                            <span id="mock-exam-badge" class="px-2 py-0.5 rounded bg-mu-red text-[10px] font-bold uppercase tracking-widest text-white flex-shrink-0">MATCHDAY MOCK</span>
                             <h2 id="mock-course-title" class="font-sport text-base sm:text-xl font-bold uppercase text-white truncate">
                                 Tên Môn Học
                             </h2>
@@ -2208,17 +2330,17 @@
                     </div>
 
                     <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-mu-border/80">
-                        <h3 class="font-sport text-sm sm:text-base font-bold uppercase text-white flex items-center gap-1.5">
-                            <i class="fa-solid fa-table-cells text-mu-gold"></i> Bảng Câu Hỏi
+                        <h3 id="mock-nav-heading" class="font-sport text-sm sm:text-base font-bold uppercase text-white flex items-center gap-1.5">
+                            <i class="fa-solid fa-table-cells text-mu-gold"></i> <span>Bảng Câu Hỏi</span>
                         </h3>
                         <span id="mock-nav-progress-text" class="px-2 py-0.5 rounded bg-mu-black border border-mu-border text-[11px] font-bold text-mu-gold">0 / 50 câu</span>
                     </div>
 
                     <div class="flex items-center justify-between flex-wrap gap-1.5 text-[10px] text-gray-300">
-                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-[#262626] border border-gray-600 inline-block"></span>Chưa</span>
-                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-emerald-600 inline-block"></span>Đã làm</span>
-                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-[#DA291C] inline-block"></span>Cờ</span>
-                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-[#262626] ring-1 ring-white inline-block"></span>Đang xem</span>
+                        <span class="flex items-center gap-1"><span id="mock-legend-idle" class="w-2.5 h-2.5 rounded bg-[#262626] border border-gray-600 inline-block"></span>Chưa</span>
+                        <span class="flex items-center gap-1"><span id="mock-legend-done" class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></span>Đã làm</span>
+                        <span class="flex items-center gap-1"><span id="mock-legend-flag" class="w-2.5 h-2.5 rounded bg-[#DA291C] inline-block"></span>Cờ</span>
+                        <span class="flex items-center gap-1"><span id="mock-legend-cur" class="w-2.5 h-2.5 rounded bg-[#262626] ring-1 ring-white inline-block"></span>Đang xem</span>
                     </div>
 
                     <div id="mock-navigator-grid" class="grid grid-cols-10 gap-1"></div>
@@ -13794,7 +13916,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     boxEl.className = 'px-4 py-3 bg-[#050505] border border-[#262626] shadow-inner';
                     displayEl.className = 'font-sport text-3xl sm:text-4xl font-bold tracking-widest text-white leading-none';
                     if (labelEl) {
-                        labelEl.textContent = 'STADIUM CLOCK';
+                        labelEl.textContent = document.documentElement.classList.contains('theme-vau') ? 'UTC / EXAM CLOCK' : 'STADIUM CLOCK';
                         labelEl.className = 'text-[11px] uppercase tracking-widest text-gray-300 font-bold';
                     }
                     if (fergieEl) fergieEl.classList.add('hidden');
@@ -13870,15 +13992,15 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 const optionsHtml = q.options.map((optText, optIdx) => {
                     const isSelected = chosen === optIdx;
                     const optClass = isSelected
-                        ? 'w-full text-left p-3 sm:p-3.5 rounded-xl bg-mu-red/20 border-2 border-mu-red shadow-mu-glow transition-all flex items-center gap-3'
-                        : 'w-full text-left p-3 sm:p-3.5 rounded-xl bg-mu-black/75 hover:bg-mu-hover border border-mu-border hover:border-gray-500 transition-all flex items-center gap-3 group';
+                        ? 'mock-opt-btn w-full text-left p-3 sm:p-3.5 rounded-xl bg-mu-red/20 border-2 border-mu-red shadow-mu-glow transition-all flex items-center gap-3'
+                        : 'mock-opt-btn w-full text-left p-3 sm:p-3.5 rounded-xl bg-mu-black/75 hover:bg-mu-hover border border-mu-border hover:border-gray-500 transition-all flex items-center gap-3 group';
                     const letterClass = isSelected
-                        ? 'w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-mu-red text-white font-sport text-sm sm:text-base font-bold flex items-center justify-center flex-shrink-0'
-                        : 'w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-mu-card border border-mu-border text-white group-hover:border-mu-gold font-sport text-sm sm:text-base font-bold flex items-center justify-center flex-shrink-0 transition-colors';
-                    const textClass = isSelected ? 'text-white font-semibold' : 'text-gray-200';
+                        ? 'mock-opt-letter w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-mu-red text-white font-sport text-sm sm:text-base font-bold flex items-center justify-center flex-shrink-0'
+                        : 'mock-opt-letter w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-mu-card border border-mu-border text-white group-hover:border-mu-gold font-sport text-sm sm:text-base font-bold flex items-center justify-center flex-shrink-0 transition-colors';
+                    const textClass = isSelected ? 'mock-opt-text text-white font-semibold' : 'mock-opt-text text-gray-200';
 
                     return `
-                        <button type="button" onclick="selectMockOption(${idx}, ${optIdx})" class="${optClass}">
+                        <button type="button" data-selected="${isSelected ? '1' : '0'}" onclick="selectMockOption(${idx}, ${optIdx})" class="${optClass}">
                             <span class="${letterClass}">${letters[optIdx] || optIdx + 1}</span>
                             <span class="text-sm sm:text-[15px] font-medium ${textClass} leading-snug">${escapeHtml(optText)}</span>
                         </button>
@@ -13890,16 +14012,22 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     : (isFocused ? 'border-mu-red/80 ring-1 ring-mu-red/40' : (isAnswered ? 'border-emerald-700/60' : 'border-mu-border'));
 
                 const statusTag = isFlagged
-                    ? '<span class="px-2 py-0.5 rounded bg-mu-gold/20 text-mu-gold text-[11px] font-bold">Đang gắn cờ</span>'
+                    ? '<span class="mock-status-flagged px-2 py-0.5 rounded bg-mu-gold/20 text-mu-gold text-[11px] font-bold">Đang gắn cờ</span>'
                     : (isAnswered
-                        ? '<span class="px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-600/50 text-emerald-400 text-[11px] font-bold">Đã chọn</span>'
-                        : '<span class="px-2 py-0.5 rounded bg-mu-black text-mu-muted text-[11px] font-semibold">Chưa chọn</span>');
+                        ? '<span class="mock-status-answered px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-600/50 text-emerald-400 text-[11px] font-bold">Đã chọn</span>'
+                        : '<span class="mock-status-idle px-2 py-0.5 rounded bg-mu-black text-mu-muted text-[11px] font-semibold">Chưa chọn</span>');
+                const courseObj = COURSES_DATA.find(c => c.id === m.courseId);
+                const courseCode = (courseObj && (courseObj.code || courseObj.badgeText)) || 'VAU';
 
                 const card = document.createElement('div');
                 card.id = `mock-q-card-${idx}`;
                 card.className = `bg-mu-card/95 backdrop-blur-sm border ${cardBorderClass} rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden scroll-mt-40 transition-colors`;
                 card.innerHTML = `
                     <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-mu-red via-mu-gold to-mu-red"></div>
+                    <div class="vau-flight-strip-bar hidden items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-[#1D63B8] pb-2 mb-2.5 border-b border-[#E5ECF6]">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-plane-up text-[9px]"></i>VAU • QLHĐB • ${escapeHtml(courseCode)}</span>
+                        <span class="text-[#4D6280]">FLIGHT STRIP #${String(idx + 1).padStart(2, '0')}</span>
+                    </div>
                     <div class="flex items-center justify-between gap-3 mb-3">
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-lg bg-mu-red text-white font-sport text-sm sm:text-base font-bold uppercase tracking-wider">
@@ -13960,14 +14088,15 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     const isCurrent = m.currentIndex === i;
 
                     let cls = 'bg-[#262626] border border-gray-600 text-gray-200 hover:border-mu-gold';
-                    if (isFlagged) cls = 'bg-[#DA291C] border border-mu-gold text-white font-bold';
-                    else if (isAnswered) cls = 'bg-emerald-600 border border-emerald-400 text-white font-bold';
+                    let cellState = 'idle';
+                    if (isFlagged) { cls = 'bg-[#DA291C] border border-mu-gold text-white font-bold'; cellState = 'flag'; }
+                    else if (isAnswered) { cls = 'bg-emerald-600 border border-emerald-400 text-white font-bold'; cellState = 'done'; }
                     if (isCurrent) cls += ' ring-2 ring-white';
 
                     const clickHandler = isMobile
                         ? `toggleMockNavigatorDrawer(); jumpToMockQuestion(${i});`
                         : `jumpToMockQuestion(${i});`;
-                    html += `<button type="button" onclick="${clickHandler}" class="h-7 rounded-md text-[11px] font-sport transition-all flex items-center justify-center ${cls}">${i + 1}</button>`;
+                    html += `<button type="button" data-state="${cellState}" data-current="${isCurrent ? '1' : '0'}" onclick="${clickHandler}" class="mock-nav-cell h-7 rounded-md text-[11px] font-sport transition-all flex items-center justify-center ${cls}">${i + 1}</button>`;
                 }
                 return html;
             };
@@ -14852,6 +14981,12 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (kicker) kicker.innerHTML = isVau
                 ? '<i class="fa-solid fa-plane-departure"></i> VAU • SMART AVIATION LEARNING'
                 : '<i class="fa-solid fa-fire"></i> KICK-OFF YOUR REVISION';
+            const mockBadge = document.getElementById('mock-exam-badge');
+            if (mockBadge) mockBadge.textContent = isVau ? 'VAU • FLIGHT EXAM' : 'MATCHDAY MOCK';
+            const mockTimerLabel = document.getElementById('mock-timer-label');
+            if (mockTimerLabel) mockTimerLabel.textContent = isVau ? 'UTC / EXAM CLOCK' : 'STADIUM CLOCK';
+            const mockNavHeading = document.querySelector('#mock-nav-heading span');
+            if (mockNavHeading) mockNavHeading.textContent = isVau ? 'Checklist Câu Hỏi' : 'Bảng Câu Hỏi';
             const optMu = document.getElementById('theme-opt-mu');
             const optVau = document.getElementById('theme-opt-vau');
             if (optMu) optMu.classList.toggle('border-mu-gold', !isVau);
