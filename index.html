@@ -1319,9 +1319,6 @@
         html.theme-vau #mock-questions-page-container > div[id^="mock-q-card-"] > div:first-child {
             background: linear-gradient(90deg, #0A2E5C 0%, #1D63B8 65%, #D4A243 100%) !important;
         }
-        html.theme-vau .vau-flight-strip-bar {
-            display: flex !important;
-        }
         html.theme-vau #mock-questions-page-container .mock-opt-btn {
             background: #FFFFFF !important;
             border-color: var(--vau-border) !important;
@@ -14394,18 +14391,11 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     : (isAnswered
                         ? '<span class="mock-status-answered px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-600/50 text-emerald-400 text-[11px] font-bold">Đã chọn</span>'
                         : '<span class="mock-status-idle px-2 py-0.5 rounded bg-mu-black text-mu-muted text-[11px] font-semibold">Chưa chọn</span>');
-                const courseObj = COURSES_DATA.find(c => c.id === m.courseId);
-                const courseCode = (courseObj && (courseObj.code || courseObj.badgeText)) || 'VAU';
-
                 const card = document.createElement('div');
                 card.id = `mock-q-card-${idx}`;
                 card.className = `bg-mu-card/95 backdrop-blur-sm border ${cardBorderClass} rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden scroll-mt-40 transition-colors`;
                 card.innerHTML = `
                     <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-mu-red via-mu-gold to-mu-red"></div>
-                    <div class="vau-flight-strip-bar hidden items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-[#1D63B8] pb-2 mb-2.5 border-b border-[#E5ECF6]">
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-plane-up text-[9px]"></i>VAU • QLHĐB • ${escapeHtml(courseCode)}</span>
-                        <span class="text-[#4D6280]">FLIGHT STRIP #${String(idx + 1).padStart(2, '0')}</span>
-                    </div>
                     <div class="flex items-center justify-between gap-3 mb-3">
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-lg bg-mu-red text-white font-sport text-sm sm:text-base font-bold uppercase tracking-wider">
