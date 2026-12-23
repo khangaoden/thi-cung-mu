@@ -1917,6 +1917,60 @@
             background: #FEECEF !important;
             border-color: #D92D20 !important;
         }
+        /* Mục 3: VAU Runway Centerline Lights + Takeoff Animation on Results Banner (>= 8.0) */
+        @keyframes vauRunwayChase {
+            0% { background-position: 0 0; }
+            100% { background-position: 64px 0; }
+        }
+        @keyframes vauTakeoffGlide {
+            0% { transform: translate(-18px, 6px) rotate(-8deg); opacity: 0; }
+            18% { opacity: 1; }
+            72% { transform: translate(18px, -7px) rotate(-14deg); opacity: 1; }
+            100% { transform: translate(34px, -14px) rotate(-16deg); opacity: 0; }
+        }
+        html.theme-vau #mock-player-banner .vau-runway-strip {
+            display: none;
+        }
+        html.theme-vau #mock-player-banner[data-tier="excellent"] .vau-runway-strip,
+        html.theme-vau #mock-player-banner[data-tier="good"] .vau-runway-strip {
+            display: flex !important;
+        }
+        .vau-runway-strip {
+            margin-top: 12px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #071E3E 0%, #0F3A6E 55%, #071E3E 100%);
+            border: 1px solid rgba(229, 185, 92, 0.45);
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .vau-runway-lights {
+            flex: 1;
+            height: 4px;
+            border-radius: 999px;
+            background-image: repeating-linear-gradient(90deg, #F4CB68 0 12px, rgba(56, 189, 248, 0.25) 12px 24px, #38BDF8 24px 32px, transparent 32px 64px);
+            background-size: 64px 4px;
+            animation: vauRunwayChase 0.9s linear infinite;
+            box-shadow: 0 0 10px rgba(244, 203, 104, 0.5);
+        }
+        .vau-runway-plane {
+            color: #F4CB68;
+            font-size: 14px;
+            filter: drop-shadow(0 0 8px rgba(244, 203, 104, 0.85));
+            animation: vauTakeoffGlide 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        .vau-runway-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            color: #E0F2FE;
+            white-space: nowrap;
+        }
+
         html.theme-vau #mock-player-banner #mock-player-rating-label {
             color: #4D6280 !important;
         }
@@ -3187,6 +3241,12 @@
                                     Bạn ngang trình độ của Bruno Fernandes
                                 </p>
                                 <p id="mock-player-subtitle" class="hidden mt-1 text-xs sm:text-sm font-medium"></p>
+                                <div class="vau-runway-strip hidden" aria-hidden="true">
+                                    <span class="vau-runway-label">RWY 25L</span>
+                                    <div class="vau-runway-lights"></div>
+                                    <i class="fa-solid fa-plane-departure vau-runway-plane"></i>
+                                    <span class="vau-runway-label text-[#F4CB68]">CLEARED FOR TAKEOFF</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -13879,23 +13939,17 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             canvas.height = H * dpr;
             ctx.scale(dpr, dpr);
 
-            const streaks = Array.from({ length: 28 }, () => ({
-                x: Math.random() * W,
-                y: Math.random() * H,
-                len: 32 + Math.random() * 90,
-                speed: 7 + Math.random() * 14,
-                w: 1 + Math.random() * 2.2,
-                gold: Math.random() < 0.36
-            }));
-            const sparks = Array.from({ length: 24 }, () => ({
-                x: W * (0.25 + Math.random() * 0.5),
-                y: H * (0.2 + Math.random() * 0.6),
-                vx: (Math.random() - 0.5) * 9,
-                vy: (Math.random() - 0.5) * 4,
-                r: 1.2 + Math.random() * 2.4,
-                gold: Math.random() < 0.5,
-                life: Math.random()
-            }));
+            const cx = W * 0.56;
+            const cy = H * 0.5;
+            const maxR = Math.max(W * 0.52, H * 1.6);
+
+            // ATC Radar aircraft target blips locked around scope
+            const blips = [
+                { x: W * 0.24, y: H * 0.28, label: 'VAU01', angle: -2.4 },
+                { x: W * 0.84, y: H * 0.30, label: 'FL280', angle: -0.4 },
+                { x: W * 0.78, y: H * 0.76, label: '10NM', angle: 0.65 },
+                { x: W * 0.32, y: H * 0.78, label: 'LOCK', angle: 2.35 }
+            ];
 
             const start = performance.now();
             let rafId = null;
@@ -13905,60 +13959,84 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 const p = elapsed / durationMs;
                 ctx.clearRect(0, 0, W, H);
 
-                // Expanding supersonic Mach shockwave rings from center
-                const cx = W * 0.52, cy = H * 0.5;
-                [0, 0.22, 0.48].forEach((offset, idx) => {
-                    const rp = (p * 1.65 - offset);
-                    if (rp > 0 && rp < 1) {
-                        const rad = rp * W * 0.55;
-                        ctx.save();
-                        ctx.beginPath();
-                        ctx.ellipse(cx, cy, rad, rad * 0.42, 0, 0, Math.PI * 2);
-                        ctx.strokeStyle = idx === 1
-                            ? `rgba(251, 225, 34, ${(1 - rp) * 0.65})`
-                            : `rgba(56, 189, 248, ${(1 - rp) * 0.72})`;
-                        ctx.lineWidth = 2.5 * (1 - rp) + 0.6;
-                        ctx.stroke();
-                        ctx.restore();
-                    }
-                });
-
-                // High-speed supersonic jet plasma streaks
-                streaks.forEach(s => {
-                    s.x += s.speed;
-                    if (s.x - s.len > W) {
-                        s.x = -Math.random() * 40;
-                        s.y = Math.random() * H;
-                    }
-                    const g = ctx.createLinearGradient(s.x - s.len, s.y, s.x, s.y);
-                    g.addColorStop(0, 'rgba(56,189,248,0)');
-                    g.addColorStop(0.65, s.gold ? 'rgba(251,225,34,0.55)' : 'rgba(56,189,248,0.65)');
-                    g.addColorStop(1, s.gold ? 'rgba(255,255,255,0.95)' : 'rgba(224,242,254,0.95)');
-                    ctx.strokeStyle = g;
-                    ctx.lineWidth = s.w;
+                // 1. Subtle ATC Radar Grid & Range Rings (10 NM / 20 NM / 30 NM)
+                ctx.save();
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+                ctx.lineWidth = 1;
+                [0.24, 0.48, 0.74, 1.0].forEach((f, idx) => {
                     ctx.beginPath();
-                    ctx.moveTo(s.x - s.len, s.y);
-                    ctx.lineTo(s.x, s.y);
+                    ctx.setLineDash(idx % 2 === 1 ? [4, 4] : []);
+                    ctx.arc(cx, cy, maxR * f * 0.55, 0, Math.PI * 2);
                     ctx.stroke();
                 });
+                ctx.setLineDash([]);
+                // Crosshair axes
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+                ctx.beginPath();
+                ctx.moveTo(0, cy); ctx.lineTo(W, cy);
+                ctx.moveTo(cx, 0); ctx.lineTo(cx, H);
+                ctx.stroke();
 
-                // Afterburner plasma sparks
-                sparks.forEach(sp => {
-                    sp.x += sp.vx;
-                    sp.y += sp.vy;
-                    sp.life += 0.035;
-                    if (sp.life >= 1) {
-                        sp.x = cx + (Math.random() - 0.5) * W * 0.35;
-                        sp.y = cy + (Math.random() - 0.5) * H * 0.4;
-                        sp.life = 0;
-                    }
-                    const alpha = Math.sin(sp.life * Math.PI);
-                    ctx.fillStyle = sp.gold ? `rgba(251,225,34,${alpha})` : `rgba(125,211,252,${alpha})`;
+                // 2. Rotating 360° ATC Radar Sweep Beam + Luminous Phosphor Cone
+                const sweepAngle = -Math.PI * 0.85 + p * Math.PI * 4.2;
+                const coneSpan = 0.72;
+                const steps = 16;
+                for (let i = 0; i < steps; i++) {
+                    const a0 = sweepAngle - (coneSpan * (i + 1)) / steps;
+                    const a1 = sweepAngle - (coneSpan * i) / steps;
+                    const alpha = (1 - i / steps) * 0.28;
                     ctx.beginPath();
-                    ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+                    ctx.moveTo(cx, cy);
+                    ctx.arc(cx, cy, maxR, a0, a1);
+                    ctx.closePath();
+                    ctx.fillStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
                     ctx.fill();
+                }
+                // Leading bright radar sweep needle
+                ctx.strokeStyle = 'rgba(186, 230, 253, 0.92)';
+                ctx.lineWidth = 2;
+                ctx.shadowColor = '#38BDF8';
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx + Math.cos(sweepAngle) * maxR, cy + Math.sin(sweepAngle) * maxR);
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                // 3. Expanding Target Lock-On Shockwave Ring
+                [0, 0.35].forEach((off, idx) => {
+                    const rp = p * 1.5 - off;
+                    if (rp > 0 && rp < 1) {
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, rp * maxR * 0.52, 0, Math.PI * 2);
+                        ctx.strokeStyle = idx === 0
+                            ? `rgba(251, 225, 34, ${(1 - rp) * 0.65})`
+                            : `rgba(56, 189, 248, ${(1 - rp) * 0.75})`;
+                        ctx.lineWidth = 2 * (1 - rp) + 0.5;
+                        ctx.stroke();
+                    }
                 });
 
+                // 4. Blinking Aircraft Target Blips + Diamond Lock Brackets
+                ctx.font = '700 8px "JetBrains Mono", monospace';
+                blips.forEach((b, i) => {
+                    const pulse = 0.5 + 0.5 * Math.sin(elapsed * 0.015 + i * 1.7);
+                    const sz = 4 + pulse * 1.8;
+                    ctx.strokeStyle = `rgba(251, 225, 34, ${(0.45 + pulse * 0.55).toFixed(2)})`;
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(b.x, b.y - sz);
+                    ctx.lineTo(b.x + sz, b.y);
+                    ctx.lineTo(b.x, b.y + sz);
+                    ctx.lineTo(b.x - sz, b.y);
+                    ctx.closePath();
+                    ctx.stroke();
+                    ctx.fillStyle = `rgba(125, 211, 252, ${(0.55 + pulse * 0.4).toFixed(2)})`;
+                    ctx.fillRect(b.x - 1.2, b.y - 1.2, 2.4, 2.4);
+                    ctx.fillText(b.label, b.x + 7, b.y + 3);
+                });
+
+                ctx.restore();
                 rafId = requestAnimationFrame(renderFrame);
             };
             rafId = requestAnimationFrame(renderFrame);
@@ -15979,35 +16057,36 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         const WEB_THEME_KEY = 'mu_exam_arena_theme_v1';
 
+        // Bộ A: 4 mức đánh giá theo ICAO Annex 12 & ATC Clearance (0-4.99, 5-6.99, 7-7.99, 8.0+)
         const VAU_RESULT_TIERS = {
             excellent: {
-                badge: 'XUẤT SẮC',
-                title: 'Đạt chuẩn Cơ trưởng • Xuất sắc',
-                subtitle: 'Làm chủ kiến thức vững vàng, sẵn sàng bước vào kỳ thi chính thức.',
-                icon: 'fa-solid fa-plane-up'
+                badge: 'CLEARED FOR TAKEOFF • 8.5+',
+                title: 'CLEARED FOR TAKEOFF',
+                subtitle: 'Đủ tiêu chuẩn cất cánh xuất sắc — làm chủ hoàn toàn kiến thức học phần.',
+                icon: 'fa-solid fa-plane-departure'
             },
             good: {
-                badge: 'GIỎI',
-                title: 'Đạt chuẩn Cơ phó • Giỏi',
-                subtitle: 'Phong độ rất ổn định, chỉ cần rà lại vài câu sai là tối đa điểm.',
+                badge: 'CLEARED FOR TAKEOFF • 8.0+',
+                title: 'CLEARED FOR TAKEOFF',
+                subtitle: 'Phong độ ổn định mức Giỏi — rà lại vài câu sai là đạt điểm tối đa.',
                 icon: 'fa-solid fa-plane-departure'
             },
             fair: {
-                badge: 'KHÁ',
-                title: 'Đạt chuẩn Kiểm soát viên • Khá',
-                subtitle: 'Nền tảng tốt, nên xem kỹ lại các câu bị sai hoặc bỏ trống bên dưới.',
-                icon: 'fa-solid fa-tower-control'
+                badge: 'CLEARED FOR APPROACH • 7.0–7.99',
+                title: 'CLEARED FOR APPROACH',
+                subtitle: 'Nền tảng vững, sẵn sàng tiếp cận đường băng — ôn kỹ thêm các câu sai bên dưới.',
+                icon: 'fa-solid fa-plane-arrival'
             },
             average: {
-                badge: 'TRUNG BÌNH',
-                title: 'Đạt yêu cầu • Trung bình',
-                subtitle: 'Cần củng cố thêm kiến thức trọng tâm trước ngày thi chính thức.',
-                icon: 'fa-solid fa-compass'
+                badge: 'ALERT PHASE • 5.0–6.99',
+                title: 'ALERT PHASE (ALERFA)',
+                subtitle: 'Giai đoạn báo động — cần củng cố thêm kiến thức trọng tâm trước ngày thi.',
+                icon: 'fa-solid fa-satellite-dish'
             },
             low: {
-                badge: 'CẦN ÔN LẠI',
-                title: 'Chưa đạt chuẩn • Cần ôn luyện thêm',
-                subtitle: 'Xem lại toàn bộ đáp án sai bên dưới và thi lại đề mới để cải thiện.',
+                badge: 'DISTRESS PHASE • 0–4.99',
+                title: 'DISTRESS PHASE (DETRESFA)',
+                subtitle: 'Giai đoạn khẩn nguy — xem lại toàn bộ đáp án sai bên dưới và thi lại đề mới ngay.',
                 icon: 'fa-solid fa-triangle-exclamation'
             }
         };
