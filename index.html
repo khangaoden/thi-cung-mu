@@ -16143,7 +16143,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         function applyWebTheme(theme) {
             const isVau = theme === 'vau-light';
             document.documentElement.classList.toggle('theme-vau', isVau);
-            try { localStorage.setItem(WEB_THEME_KEY, isVau ? 'vau-light' : 'mu-dark'); } catch (e) {}
             const icon = document.getElementById('theme-toggle-icon');
             if (icon) {
                 icon.className = isVau ? 'fa-solid fa-plane text-base text-amber-300' : 'fa-solid fa-sun text-base';
@@ -16188,11 +16187,9 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             applyWebTheme(isVau ? 'mu-dark' : 'vau-light');
         }
 
-        try {
-            if (localStorage.getItem(WEB_THEME_KEY) === 'vau-light') {
-                document.documentElement.classList.add('theme-vau');
-            }
-        } catch (e) {}
+        // Mặc định luôn mở ở giao diện MU Đỏ Đen cho mọi lượt truy cập / link chia sẻ
+        document.documentElement.classList.remove('theme-vau');
+        try { localStorage.removeItem(WEB_THEME_KEY); } catch (e) {}
 
         function openBackupModal() {
             applyWebTheme(document.documentElement.classList.contains('theme-vau') ? 'vau-light' : 'mu-dark');
