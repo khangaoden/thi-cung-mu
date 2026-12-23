@@ -13943,13 +13943,13 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const cy = H * 0.5;
             const maxR = Math.max(W * 0.52, H * 1.6);
 
-            // ATC Radar aircraft target blips locked around scope
+            // 4 clean aircraft radar blips that light up with phosphor afterglow when the sweep passes over them
             const blips = [
-                { x: W * 0.24, y: H * 0.28, label: 'VAU01', angle: -2.4 },
-                { x: W * 0.84, y: H * 0.30, label: 'FL280', angle: -0.4 },
-                { x: W * 0.78, y: H * 0.76, label: '10NM', angle: 0.65 },
-                { x: W * 0.32, y: H * 0.78, label: 'LOCK', angle: 2.35 }
-            ];
+                { x: W * 0.23, y: H * 0.27 },
+                { x: W * 0.85, y: H * 0.29 },
+                { x: W * 0.77, y: H * 0.75 },
+                { x: W * 0.30, y: H * 0.76 }
+            ].map(b => ({ ...b, angle: Math.atan2(b.y - cy, b.x - cx) }));
 
             const start = performance.now();
             let rafId = null;
@@ -14017,23 +14017,24 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     }
                 });
 
-                // 4. Blinking Aircraft Target Blips + Diamond Lock Brackets
-                ctx.font = '700 8px "JetBrains Mono", monospace';
-                blips.forEach((b, i) => {
-                    const pulse = 0.5 + 0.5 * Math.sin(elapsed * 0.015 + i * 1.7);
-                    const sz = 4 + pulse * 1.8;
-                    ctx.strokeStyle = `rgba(251, 225, 34, ${(0.45 + pulse * 0.55).toFixed(2)})`;
-                    ctx.lineWidth = 1.2;
+                // 4. Clean Glowing Aircraft Radar Blips (flash when sweep passes, realistic phosphor decay)
+                const twoPi = Math.PI * 2;
+                const normSweep = ((sweepAngle % twoPi) + twoPi) % twoPi;
+                blips.forEach((b) => {
+                    const bAng = ((b.angle % twoPi) + twoPi) % twoPi;
+                    const delta = ((normSweep - bAng) + twoPi) % twoPi;
+                    const glow = delta < 2.2 ? Math.pow(1 - delta / 2.2, 1.8) : 0.14;
+                    const dotR = 2.4 + glow * 2.2;
+                    // Outer radar phosphor halo
                     ctx.beginPath();
-                    ctx.moveTo(b.x, b.y - sz);
-                    ctx.lineTo(b.x + sz, b.y);
-                    ctx.lineTo(b.x, b.y + sz);
-                    ctx.lineTo(b.x - sz, b.y);
-                    ctx.closePath();
-                    ctx.stroke();
-                    ctx.fillStyle = `rgba(125, 211, 252, ${(0.55 + pulse * 0.4).toFixed(2)})`;
-                    ctx.fillRect(b.x - 1.2, b.y - 1.2, 2.4, 2.4);
-                    ctx.fillText(b.label, b.x + 7, b.y + 3);
+                    ctx.arc(b.x, b.y, dotR + 3.5 * glow, 0, twoPi);
+                    ctx.fillStyle = `rgba(56, 189, 248, ${(glow * 0.38).toFixed(2)})`;
+                    ctx.fill();
+                    // Core bright aircraft blip dot
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, dotR, 0, twoPi);
+                    ctx.fillStyle = `rgba(251, 225, 34, ${(0.25 + glow * 0.75).toFixed(2)})`;
+                    ctx.fill();
                 });
 
                 ctx.restore();
