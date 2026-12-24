@@ -995,58 +995,131 @@
         body {
             transition: background-color 0.25s ease, color 0.25s ease;
         }
-        /* 60fps GPU Radar / Broadcast Wipe Theme Transition (eye-catching, zero lag) */
+        /* 60fps Cinematic Diagonal Shutter + Emblem Reveal Theme Transition (AAA feel, zero lag) */
         html.theme-switching *,
         html.theme-switching *::before,
         html.theme-switching *::after {
             transition: none !important;
         }
-        ::view-transition-old(root),
-        ::view-transition-new(root) {
-            animation-duration: 420ms;
-            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-            mix-blend-mode: normal;
-        }
-        ::view-transition-old(root) { animation: none; z-index: 1; }
-        ::view-transition-new(root) { z-index: 9999; animation-name: themeWipeToVau; }
-        html.theme-wipe-reverse::view-transition-new(root) { animation-name: themeWipeToMu; }
-        @keyframes themeWipeToVau {
-            from { clip-path: inset(0 0 0 100%); }
-            to { clip-path: inset(0 0 0 0); }
-        }
-        @keyframes themeWipeToMu {
-            from { clip-path: inset(0 100% 0 0); }
-            to { clip-path: inset(0 0 0 0); }
-        }
-        @keyframes themeScanRightToLeft {
-            0% { transform: translate3d(100vw, 0, 0); opacity: 0.95; }
-            85% { opacity: 0.9; }
-            100% { transform: translate3d(-12px, 0, 0); opacity: 0; }
-        }
-        @keyframes themeScanLeftToRight {
-            0% { transform: translate3d(-12px, 0, 0); opacity: 0.95; }
-            85% { opacity: 0.9; }
-            100% { transform: translate3d(100vw, 0, 0); opacity: 0; }
-        }
-        .theme-wipe-beam {
+        #theme-cinema-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            width: 4px;
-            pointer-events: none;
+            inset: 0;
             z-index: 10000;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tco-blade {
+            position: absolute;
+            top: -12%;
+            width: 72vw;
+            height: 124%;
+            will-change: transform;
+        }
+        .tco-blade-left {
+            left: -14vw;
+            transform: skewX(-14deg) translate3d(-115%, 0, 0);
+        }
+        .tco-blade-right {
+            right: -14vw;
+            transform: skewX(-14deg) translate3d(115%, 0, 0);
+        }
+        #theme-cinema-overlay.to-vau .tco-blade-left {
+            background: linear-gradient(125deg, #041229 0%, #0C3163 72%, #1856A8 100%);
+            border-right: 3px solid #38BDF8;
+            box-shadow: 8px 0 28px rgba(56, 189, 248, 0.55);
+        }
+        #theme-cinema-overlay.to-vau .tco-blade-right {
+            background: linear-gradient(305deg, #041229 0%, #0C3163 72%, #1856A8 100%);
+            border-left: 3px solid #F4CB68;
+            box-shadow: -8px 0 28px rgba(244, 203, 104, 0.5);
+        }
+        #theme-cinema-overlay.to-mu .tco-blade-left {
+            background: linear-gradient(125deg, #060608 0%, #1C0508 72%, #8F0D14 100%);
+            border-right: 3px solid #DA291C;
+            box-shadow: 8px 0 28px rgba(218, 41, 28, 0.65);
+        }
+        #theme-cinema-overlay.to-mu .tco-blade-right {
+            background: linear-gradient(305deg, #060608 0%, #1C0508 72%, #8F0D14 100%);
+            border-left: 3px solid #FBE122;
+            box-shadow: -8px 0 28px rgba(251, 225, 34, 0.55);
+        }
+        @keyframes tcoCloseLeft {
+            0% { transform: skewX(-14deg) translate3d(-115%, 0, 0); }
+            34% { transform: skewX(-14deg) translate3d(0%, 0, 0); }
+            64% { transform: skewX(-14deg) translate3d(0%, 0, 0); }
+            100% { transform: skewX(-14deg) translate3d(-115%, 0, 0); }
+        }
+        @keyframes tcoCloseRight {
+            0% { transform: skewX(-14deg) translate3d(115%, 0, 0); }
+            34% { transform: skewX(-14deg) translate3d(0%, 0, 0); }
+            64% { transform: skewX(-14deg) translate3d(0%, 0, 0); }
+            100% { transform: skewX(-14deg) translate3d(115%, 0, 0); }
+        }
+        #theme-cinema-overlay .tco-blade-left {
+            animation: tcoCloseLeft 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #theme-cinema-overlay .tco-blade-right {
+            animation: tcoCloseRight 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes tcoEmblemPop {
+            0% { opacity: 0; transform: scale(0.76) translate3d(0, 8px, 0); }
+            28% { opacity: 0; transform: scale(0.82) translate3d(0, 6px, 0); }
+            46% { opacity: 1; transform: scale(1.04) translate3d(0, 0, 0); }
+            64% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+            84% { opacity: 0; transform: scale(1.1) translate3d(0, -4px, 0); }
+            100% { opacity: 0; transform: scale(1.12); }
+        }
+        .tco-center {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
             will-change: transform, opacity;
+            animation: tcoEmblemPop 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        .theme-wipe-beam.to-vau {
-            background: linear-gradient(180deg, #38BDF8 0%, #FFFFFF 50%, #F4CB68 100%);
-            box-shadow: 0 0 18px 2px rgba(56, 189, 248, 0.85);
-            animation: themeScanRightToLeft 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .tco-logo {
+            height: 68px;
+            width: auto;
+            object-fit: contain;
         }
-        .theme-wipe-beam.to-mu {
-            background: linear-gradient(180deg, #DA291C 0%, #FBE122 50%, #DA291C 100%);
-            box-shadow: 0 0 18px 2px rgba(218, 41, 28, 0.9);
-            animation: themeScanLeftToRight 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        #theme-cinema-overlay.to-vau .tco-logo {
+            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75)) drop-shadow(0 0 28px rgba(244, 203, 104, 0.45));
+        }
+        #theme-cinema-overlay.to-mu .tco-logo {
+            height: 76px;
+            filter: drop-shadow(0 0 18px rgba(218, 41, 28, 0.85)) drop-shadow(0 0 28px rgba(251, 225, 34, 0.5));
+        }
+        .tco-tagline {
+            font-family: 'Teko', 'Barlow Condensed', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+        }
+        #theme-cinema-overlay.to-vau .tco-tagline {
+            color: #E0F2FE;
+            text-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+        }
+        #theme-cinema-overlay.to-mu .tco-tagline {
+            color: #FBE122;
+            text-shadow: 0 0 14px rgba(218, 41, 28, 0.85);
+        }
+        .tco-line {
+            width: 120px;
+            height: 2px;
+            border-radius: 999px;
+        }
+        #theme-cinema-overlay.to-vau .tco-line {
+            background: linear-gradient(90deg, transparent, #38BDF8, #F4CB68, transparent);
+        }
+        #theme-cinema-overlay.to-mu .tco-line {
+            background: linear-gradient(90deg, transparent, #DA291C, #FBE122, transparent);
         }
         html.theme-vau {
             --vau-navy: #0F3A6E;
@@ -16249,6 +16322,8 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (optVau) optVau.classList.toggle('ring-sky-500/60', isVau);
         }
 
+        let _themeCinemaTimer = null;
+
         function switchWebThemeSeamless(targetTheme) {
             const wantVau = targetTheme === 'vau-light';
             const currentlyVau = document.documentElement.classList.contains('theme-vau');
@@ -16258,36 +16333,48 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             }
 
             const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reducedMotion || typeof document.startViewTransition !== 'function') {
-                document.documentElement.classList.add('theme-switching');
+            if (reducedMotion) {
                 applyWebTheme(targetTheme);
-                requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching'));
                 return;
             }
 
-            document.querySelectorAll('.theme-wipe-beam').forEach(el => el.remove());
-            document.documentElement.classList.toggle('theme-wipe-reverse', !wantVau);
-
-            const spawnBeam = () => {
-                const beam = document.createElement('div');
-                beam.className = `theme-wipe-beam ${wantVau ? 'to-vau' : 'to-mu'}`;
-                document.body.appendChild(beam);
-                setTimeout(() => { if (beam.parentNode) beam.remove(); }, 460);
-            };
-
-            try {
-                document.documentElement.classList.add('theme-switching');
-                const transition = document.startViewTransition(() => {
-                    applyWebTheme(targetTheme);
-                });
-                transition.ready.then(spawnBeam).catch(() => {});
-                transition.finished.finally(() => {
-                    document.documentElement.classList.remove('theme-switching', 'theme-wipe-reverse');
-                });
-            } catch (e) {
-                document.documentElement.classList.remove('theme-switching', 'theme-wipe-reverse');
-                applyWebTheme(targetTheme);
+            if (_themeCinemaTimer) {
+                clearTimeout(_themeCinemaTimer);
+                _themeCinemaTimer = null;
             }
+            const prev = document.getElementById('theme-cinema-overlay');
+            if (prev) prev.remove();
+
+            const logoSrc = wantVau
+                ? 'https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png'
+                : (document.getElementById('navbar-logo')?.src || ASSETS_CONFIG.logoUrl);
+            const tagText = wantVau ? 'VAU • AVIATION MODE' : 'MAN UTD • MATCHDAY MODE';
+
+            const overlay = document.createElement('div');
+            overlay.id = 'theme-cinema-overlay';
+            overlay.className = wantVau ? 'to-vau' : 'to-mu';
+            overlay.innerHTML = `
+                <div class="tco-blade tco-blade-left"></div>
+                <div class="tco-blade tco-blade-right"></div>
+                <div class="tco-center">
+                    <img class="tco-logo" src="${logoSrc}" alt="" />
+                    <div class="tco-line"></div>
+                    <span class="tco-tagline">${tagText}</span>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+
+            // Đổi theme đúng lúc 2 cánh màn chập đóng kín (240ms) -> 0% giật, 60fps tuyệt đối
+            setTimeout(() => {
+                document.documentElement.classList.add('theme-switching');
+                applyWebTheme(targetTheme);
+                requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching'));
+            }, 240);
+
+            _themeCinemaTimer = setTimeout(() => {
+                if (overlay.parentNode) overlay.remove();
+                _themeCinemaTimer = null;
+            }, 680);
         }
 
         function toggleWebTheme(ev) {
