@@ -1071,12 +1071,64 @@
             86% { opacity: 0; transform: scale(1.06) translate3d(0, -4px, 0); }
             100% { opacity: 0; transform: scale(1.08); }
         }
-        @keyframes tcoRingPulse {
-            0%, 28% { opacity: 0; transform: scale(0.55); }
-            46% { opacity: 0.85; transform: scale(1.05); }
-            78% { opacity: 0; transform: scale(1.55); }
-            100% { opacity: 0; transform: scale(1.6); }
+        @keyframes tcoRadarSpin {
+            0% { transform: rotate(-110deg); opacity: 0; }
+            24% { opacity: 0.9; }
+            72% { opacity: 0.85; }
+            100% { transform: rotate(170deg); opacity: 0; }
         }
+        @keyframes tcoRadarRingsIn {
+            0%, 22% { opacity: 0; transform: scale(0.75); }
+            45% { opacity: 0.75; transform: scale(1); }
+            72% { opacity: 0.65; transform: scale(1.03); }
+            100% { opacity: 0; transform: scale(1.12); }
+        }
+        @keyframes tcoTridentLeft {
+            0%, 24% { opacity: 0; transform: translate3d(-44px, 14px, 0) rotate(-32deg) scale(0.78); }
+            46% { opacity: 0.95; transform: translate3d(0, 0, 0) rotate(-20deg) scale(1.04); }
+            68% { opacity: 0.9; transform: translate3d(0, 0, 0) rotate(-20deg) scale(1); }
+            90%, 100% { opacity: 0; transform: translate3d(-16px, -6px, 0) rotate(-24deg) scale(1.06); }
+        }
+        @keyframes tcoTridentRight {
+            0%, 24% { opacity: 0; transform: translate3d(44px, 14px, 0) rotate(32deg) scale(0.78); }
+            46% { opacity: 0.95; transform: translate3d(0, 0, 0) rotate(20deg) scale(1.04); }
+            68% { opacity: 0.9; transform: translate3d(0, 0, 0) rotate(20deg) scale(1); }
+            90%, 100% { opacity: 0; transform: translate3d(16px, -6px, 0) rotate(24deg) scale(1.06); }
+        }
+        .tco-vau-radar {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            pointer-events: none;
+            z-index: -1;
+            will-change: transform, opacity;
+            animation: tcoRadarRingsIn 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .tco-vau-radar-sweep {
+            transform-origin: 150px 150px;
+            will-change: transform, opacity;
+            animation: tcoRadarSpin 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .tco-mu-tridents {
+            position: absolute;
+            width: 280px;
+            height: 170px;
+            pointer-events: none;
+            z-index: -1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            top: -26px;
+        }
+        .tco-trident-svg {
+            width: 64px;
+            height: 150px;
+            color: #FBE122;
+            filter: drop-shadow(0 0 14px rgba(218, 41, 28, 0.9)) drop-shadow(0 0 6px rgba(251, 225, 34, 0.55));
+            will-change: transform, opacity;
+        }
+        .tco-trident-svg.left { animation: tcoTridentLeft 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .tco-trident-svg.right { animation: tcoTridentRight 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         @keyframes tcoSheenPass {
             0%, 34% { transform: translate3d(-140%, 0, 0) skewX(-22deg); opacity: 0; }
             48% { opacity: 0.75; }
@@ -1108,18 +1160,6 @@
         #theme-cinema-overlay.to-mu .tco-glow-orb {
             background: radial-gradient(circle, rgba(218, 41, 28, 0.42) 0%, rgba(251, 225, 34, 0.16) 45%, transparent 72%);
         }
-        .tco-ring {
-            position: absolute;
-            width: 150px;
-            height: 150px;
-            border-radius: 9999px;
-            pointer-events: none;
-            z-index: -1;
-            will-change: transform, opacity;
-            animation: tcoRingPulse 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #theme-cinema-overlay.to-vau .tco-ring { border: 1.5px solid rgba(56, 189, 248, 0.7); }
-        #theme-cinema-overlay.to-mu .tco-ring { border: 1.5px solid rgba(251, 225, 34, 0.7); }
         .tco-logo-wrap {
             position: relative;
             overflow: hidden;
@@ -16422,6 +16462,33 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const eyebrowText = wantVau ? 'VIETNAM AVIATION ACADEMY' : 'OLD TRAFFORD ARENA';
             const tagText = wantVau ? 'AVIATION MODE' : 'MATCHDAY MODE';
 
+            const backdropFxHtml = wantVau
+                ? `<svg class="tco-vau-radar" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="tcoSweepGrad" x1="150" y1="150" x2="290" y2="95" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#F4CB68" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="150" cy="150" r="56" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+                        <circle cx="150" cy="150" r="98" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="5 6"/>
+                        <circle cx="150" cy="150" r="140" stroke="#F4CB68" stroke-opacity="0.32" stroke-width="1.2"/>
+                        <line x1="150" y1="8" x2="150" y2="292" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1"/>
+                        <line x1="8" y1="150" x2="292" y2="150" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1"/>
+                        <g class="tco-vau-radar-sweep">
+                            <path d="M150 150 L290 150 A140 140 0 0 0 250 52 Z" fill="url(#tcoSweepGrad)"/>
+                            <line x1="150" y1="150" x2="290" y2="150" stroke="#7DD3FC" stroke-width="2"/>
+                        </g>
+                   </svg>`
+                : `<div class="tco-mu-tridents" aria-hidden="true">
+                        <svg class="tco-trident-svg left" viewBox="0 0 48 118" fill="currentColor">
+                            <path d="M5.8 28V17L3 14.2L9 4.5L15 14.2L12.2 17V28H20.8V17L18 14.2L24 4.5L30 14.2L27.2 17V28H35.8V17L33 14.2L39 4.5L45 14.2L42.2 17V37H27.6V110A3.6 3.6 0 0 1 20.4 110V37H5.8Z"/>
+                        </svg>
+                        <svg class="tco-trident-svg right" viewBox="0 0 48 118" fill="currentColor">
+                            <path d="M5.8 28V17L3 14.2L9 4.5L15 14.2L12.2 17V28H20.8V17L18 14.2L24 4.5L30 14.2L27.2 17V28H35.8V17L33 14.2L39 4.5L45 14.2L42.2 17V37H27.6V110A3.6 3.6 0 0 1 20.4 110V37H5.8Z"/>
+                        </svg>
+                   </div>`;
+
             const overlay = document.createElement('div');
             overlay.id = 'theme-cinema-overlay';
             overlay.className = wantVau ? 'to-vau' : 'to-mu';
@@ -16430,7 +16497,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 <div class="tco-blade tco-blade-right"></div>
                 <div class="tco-center">
                     <div class="tco-glow-orb"></div>
-                    <div class="tco-ring"></div>
+                    ${backdropFxHtml}
                     <div class="tco-logo-wrap">
                         <img class="tco-logo" src="${logoSrc}" alt="" />
                         <div class="tco-sheen"></div>
