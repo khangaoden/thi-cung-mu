@@ -995,6 +995,35 @@
         body {
             transition: background-color 0.25s ease, color 0.25s ease;
         }
+        /* Seamless Circular Wave Theme Transition (View Transitions API) */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+        ::view-transition-old(root) { z-index: 1; }
+        ::view-transition-new(root) { z-index: 9999; }
+        @keyframes themeWaveRing {
+            0% { transform: translate(-50%, -50%) scale(0.04); opacity: 0.92; }
+            65% { opacity: 0.48; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+        .theme-wave-ring {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            border-radius: 9999px;
+            will-change: transform, opacity;
+            animation: themeWaveRing 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .theme-fallback-veil {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0;
+            transition: opacity 220ms ease;
+        }
         html.theme-vau {
             --vau-navy: #0F3A6E;
             --vau-navy-deep: #0A274D;
@@ -2528,7 +2557,7 @@
                 </button>
 
                 <!-- Nút đổi nhanh giao diện MU / VAU (Desktop) -->
-                <button id="btn-theme-toggle" type="button" onclick="toggleWebTheme()" title="Chuyển giao diện MU Đỏ Đen / VAU Trắng Xanh" class="hidden sm:flex mu-tactile-btn w-10 h-10 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-mu-gold transition-all items-center justify-center flex-shrink-0">
+                <button id="btn-theme-toggle" type="button" onclick="toggleWebTheme(event)" title="Chuyển giao diện MU Đỏ Đen / VAU Trắng Xanh" class="hidden sm:flex mu-tactile-btn w-10 h-10 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-mu-gold transition-all items-center justify-center flex-shrink-0">
                     <i id="theme-toggle-icon" class="fa-solid fa-sun text-base"></i>
                 </button>
 
@@ -4165,14 +4194,14 @@
                     <span>Chế độ màu giao diện</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button type="button" id="theme-opt-mu" onclick="applyWebTheme('mu-dark')" class="p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 bg-mu-black border-mu-gold">
+                    <button type="button" id="theme-opt-mu" onclick="switchWebThemeSeamless('mu-dark', event)" class="p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 bg-mu-black border-mu-gold">
                         <span class="w-7 h-7 rounded-lg flex-shrink-0 border border-white/20" style="background: linear-gradient(135deg, #0D0D0D 50%, #DA291C 50%);"></span>
                         <span class="min-w-0">
                             <span class="block text-xs font-extrabold text-white truncate">MU Đỏ Đen</span>
                             <span class="block text-[10px] text-mu-muted truncate">Mặc định</span>
                         </span>
                     </button>
-                    <button type="button" id="theme-opt-vau" onclick="applyWebTheme('vau-light')" class="p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 bg-mu-black border-mu-border">
+                    <button type="button" id="theme-opt-vau" onclick="switchWebThemeSeamless('vau-light', event)" class="p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 bg-mu-black border-mu-border">
                         <span class="w-7 h-7 rounded-lg flex-shrink-0 border border-sky-200" style="background: linear-gradient(135deg, #FFFFFF 50%, #0A2E5C 50%);"></span>
                         <span class="min-w-0">
                             <span class="block text-xs font-extrabold text-white truncate">VAU Trắng Xanh</span>
@@ -16196,9 +16225,115 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (optVau) optVau.classList.toggle('ring-sky-500/60', isVau);
         }
 
-        function toggleWebTheme() {
+        let _themeTransitionTimer = null;
+
+        function switchWebThemeSeamless(targetTheme, ev) {
+            const wantVau = targetTheme === 'vau-light';
+            const currentlyVau = document.documentElement.classList.contains('theme-vau');
+            if (wantVau === currentlyVau) {
+                applyWebTheme(targetTheme);
+                return;
+            }
+            if (_themeTransitionTimer) {
+                clearTimeout(_themeTransitionTimer);
+                _themeTransitionTimer = null;
+            }
+            document.querySelectorAll('.theme-wave-ring').forEach(el => el.remove());
+
+            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reducedMotion) {
+                applyWebTheme(targetTheme);
+                return;
+            }
+
+            // Xác định tâm lan tỏa từ đúng nút vừa bấm
+            let cx = window.innerWidth - 64;
+            let cy = 44;
+            if (ev && typeof ev.clientX === 'number' && (ev.clientX > 0 || ev.clientY > 0)) {
+                cx = ev.clientX;
+                cy = ev.clientY;
+            } else {
+                const anchor = (ev && ev.currentTarget) || document.getElementById('btn-theme-toggle');
+                if (anchor && anchor.getBoundingClientRect) {
+                    const r = anchor.getBoundingClientRect();
+                    if (r.width > 0 && r.height > 0) {
+                        cx = r.left + r.width / 2;
+                        cy = r.top + r.height / 2;
+                    }
+                }
+            }
+            const endRadius = Math.hypot(
+                Math.max(cx, window.innerWidth - cx),
+                Math.max(cy, window.innerHeight - cy)
+            );
+
+            const spawnWaveRing = () => {
+                const ring = document.createElement('div');
+                ring.className = 'theme-wave-ring';
+                const size = Math.ceil(endRadius * 2.04);
+                ring.style.left = `${cx}px`;
+                ring.style.top = `${cy}px`;
+                ring.style.width = `${size}px`;
+                ring.style.height = `${size}px`;
+                ring.style.border = wantVau
+                    ? '3px solid rgba(56, 189, 248, 0.85)'
+                    : '3px solid rgba(218, 41, 28, 0.90)';
+                ring.style.boxShadow = wantVau
+                    ? '0 0 36px rgba(56, 189, 248, 0.55), inset 0 0 28px rgba(244, 203, 104, 0.35)'
+                    : '0 0 36px rgba(218, 41, 28, 0.65), inset 0 0 28px rgba(251, 225, 34, 0.35)';
+                document.body.appendChild(ring);
+                _themeTransitionTimer = setTimeout(() => {
+                    if (ring.parentNode) ring.remove();
+                    _themeTransitionTimer = null;
+                }, 660);
+            };
+
+            if (typeof document.startViewTransition === 'function') {
+                try {
+                    const transition = document.startViewTransition(() => {
+                        applyWebTheme(targetTheme);
+                    });
+                    transition.ready.then(() => {
+                        spawnWaveRing();
+                        document.documentElement.animate(
+                            {
+                                clipPath: [
+                                    `circle(0px at ${cx}px ${cy}px)`,
+                                    `circle(${endRadius.toFixed(1)}px at ${cx}px ${cy}px)`
+                                ]
+                            },
+                            {
+                                duration: 600,
+                                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                                pseudoElement: '::view-transition-new(root)'
+                            }
+                        );
+                    }).catch(() => {});
+                } catch (e) {
+                    applyWebTheme(targetTheme);
+                }
+                return;
+            }
+
+            // Fallback mượt cho trình duyệt chưa hỗ trợ View Transitions API
+            const veil = document.createElement('div');
+            veil.className = 'theme-fallback-veil';
+            veil.style.background = wantVau
+                ? 'radial-gradient(circle at ' + cx + 'px ' + cy + 'px, rgba(238,243,249,0.92), rgba(15,58,110,0.28))'
+                : 'radial-gradient(circle at ' + cx + 'px ' + cy + 'px, rgba(13,13,13,0.92), rgba(218,41,28,0.28))';
+            document.body.appendChild(veil);
+            requestAnimationFrame(() => { veil.style.opacity = '1'; });
+            setTimeout(() => {
+                applyWebTheme(targetTheme);
+                spawnWaveRing();
+                veil.style.opacity = '0';
+                setTimeout(() => { if (veil.parentNode) veil.remove(); }, 240);
+            }, 170);
+        }
+
+        function toggleWebTheme(ev) {
             const isVau = document.documentElement.classList.contains('theme-vau');
-            applyWebTheme(isVau ? 'mu-dark' : 'vau-light');
+            switchWebThemeSeamless(isVau ? 'mu-dark' : 'vau-light', ev);
         }
 
         // Mặc định luôn mở ở giao diện MU Đỏ Đen cho mọi lượt truy cập / link chia sẻ
