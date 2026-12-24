@@ -995,7 +995,7 @@
         body {
             transition: background-color 0.25s ease, color 0.25s ease;
         }
-        /* 60fps Cinematic Diagonal Shutter + Emblem Reveal Theme Transition (AAA feel, zero lag) */
+        /* 60fps Pro Broadcast Diagonal Shutter + Emblem Reveal (silky 820ms, zero stutter) */
         html.theme-switching *,
         html.theme-switching *::before,
         html.theme-switching *::after {
@@ -1010,67 +1010,78 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            contain: layout style paint;
         }
         .tco-blade {
             position: absolute;
-            top: -12%;
-            width: 72vw;
-            height: 124%;
+            top: -14%;
+            width: 78vw;
+            height: 128%;
             will-change: transform;
+            backface-visibility: hidden;
         }
         .tco-blade-left {
-            left: -14vw;
-            transform: skewX(-14deg) translate3d(-115%, 0, 0);
+            left: -17vw;
+            transform: skewX(-13deg) translate3d(-112%, 0, 0);
+            animation: tcoCloseLeft 820ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
         }
         .tco-blade-right {
-            right: -14vw;
-            transform: skewX(-14deg) translate3d(115%, 0, 0);
+            right: -17vw;
+            transform: skewX(-13deg) translate3d(112%, 0, 0);
+            animation: tcoCloseRight 820ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
         }
         #theme-cinema-overlay.to-vau .tco-blade-left {
-            background: linear-gradient(125deg, #041229 0%, #0C3163 72%, #1856A8 100%);
-            border-right: 3px solid #38BDF8;
-            box-shadow: 8px 0 28px rgba(56, 189, 248, 0.55);
+            background: linear-gradient(130deg, #031024 0%, #0A2B59 62%, #154F9B 100%);
+            border-right: 2px solid rgba(56, 189, 248, 0.9);
+            box-shadow: 6px 0 24px rgba(56, 189, 248, 0.45);
         }
         #theme-cinema-overlay.to-vau .tco-blade-right {
-            background: linear-gradient(305deg, #041229 0%, #0C3163 72%, #1856A8 100%);
-            border-left: 3px solid #F4CB68;
-            box-shadow: -8px 0 28px rgba(244, 203, 104, 0.5);
+            background: linear-gradient(310deg, #031024 0%, #0A2B59 62%, #154F9B 100%);
+            border-left: 2px solid rgba(244, 203, 104, 0.85);
+            box-shadow: -6px 0 24px rgba(244, 203, 104, 0.4);
         }
         #theme-cinema-overlay.to-mu .tco-blade-left {
-            background: linear-gradient(125deg, #060608 0%, #1C0508 72%, #8F0D14 100%);
-            border-right: 3px solid #DA291C;
-            box-shadow: 8px 0 28px rgba(218, 41, 28, 0.65);
+            background: linear-gradient(130deg, #050507 0%, #190407 62%, #7D0B12 100%);
+            border-right: 2px solid rgba(218, 41, 28, 0.92);
+            box-shadow: 6px 0 24px rgba(218, 41, 28, 0.55);
         }
         #theme-cinema-overlay.to-mu .tco-blade-right {
-            background: linear-gradient(305deg, #060608 0%, #1C0508 72%, #8F0D14 100%);
-            border-left: 3px solid #FBE122;
-            box-shadow: -8px 0 28px rgba(251, 225, 34, 0.55);
+            background: linear-gradient(310deg, #050507 0%, #190407 62%, #7D0B12 100%);
+            border-left: 2px solid rgba(251, 225, 34, 0.85);
+            box-shadow: -6px 0 24px rgba(251, 225, 34, 0.45);
         }
         @keyframes tcoCloseLeft {
-            0% { transform: skewX(-14deg) translate3d(-115%, 0, 0); }
-            34% { transform: skewX(-14deg) translate3d(0%, 0, 0); }
-            64% { transform: skewX(-14deg) translate3d(0%, 0, 0); }
-            100% { transform: skewX(-14deg) translate3d(-115%, 0, 0); }
+            0% { transform: skewX(-13deg) translate3d(-112%, 0, 0); }
+            32% { transform: skewX(-13deg) translate3d(1%, 0, 0); }
+            64% { transform: skewX(-13deg) translate3d(1%, 0, 0); }
+            100% { transform: skewX(-13deg) translate3d(-112%, 0, 0); }
         }
         @keyframes tcoCloseRight {
-            0% { transform: skewX(-14deg) translate3d(115%, 0, 0); }
-            34% { transform: skewX(-14deg) translate3d(0%, 0, 0); }
-            64% { transform: skewX(-14deg) translate3d(0%, 0, 0); }
-            100% { transform: skewX(-14deg) translate3d(115%, 0, 0); }
-        }
-        #theme-cinema-overlay .tco-blade-left {
-            animation: tcoCloseLeft 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #theme-cinema-overlay .tco-blade-right {
-            animation: tcoCloseRight 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            0% { transform: skewX(-13deg) translate3d(112%, 0, 0); }
+            32% { transform: skewX(-13deg) translate3d(-1%, 0, 0); }
+            64% { transform: skewX(-13deg) translate3d(-1%, 0, 0); }
+            100% { transform: skewX(-13deg) translate3d(112%, 0, 0); }
         }
         @keyframes tcoEmblemPop {
-            0% { opacity: 0; transform: scale(0.76) translate3d(0, 8px, 0); }
-            28% { opacity: 0; transform: scale(0.82) translate3d(0, 6px, 0); }
-            46% { opacity: 1; transform: scale(1.04) translate3d(0, 0, 0); }
-            64% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
-            84% { opacity: 0; transform: scale(1.1) translate3d(0, -4px, 0); }
-            100% { opacity: 0; transform: scale(1.12); }
+            0% { opacity: 0; transform: scale(0.84) translate3d(0, 10px, 0); }
+            26% { opacity: 0; transform: scale(0.88) translate3d(0, 8px, 0); }
+            42% { opacity: 1; transform: scale(1.03) translate3d(0, 0, 0); }
+            54% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+            68% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+            86% { opacity: 0; transform: scale(1.06) translate3d(0, -4px, 0); }
+            100% { opacity: 0; transform: scale(1.08); }
+        }
+        @keyframes tcoRingPulse {
+            0%, 28% { opacity: 0; transform: scale(0.55); }
+            46% { opacity: 0.85; transform: scale(1.05); }
+            78% { opacity: 0; transform: scale(1.55); }
+            100% { opacity: 0; transform: scale(1.6); }
+        }
+        @keyframes tcoSheenPass {
+            0%, 34% { transform: translate3d(-140%, 0, 0) skewX(-22deg); opacity: 0; }
+            48% { opacity: 0.75; }
+            68% { transform: translate3d(140%, 0, 0) skewX(-22deg); opacity: 0; }
+            100% { opacity: 0; }
         }
         .tco-center {
             position: relative;
@@ -1078,40 +1089,95 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             will-change: transform, opacity;
-            animation: tcoEmblemPop 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: tcoEmblemPop 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .tco-glow-orb {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.72;
+        }
+        #theme-cinema-overlay.to-vau .tco-glow-orb {
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(244, 203, 104, 0.14) 45%, transparent 72%);
+        }
+        #theme-cinema-overlay.to-mu .tco-glow-orb {
+            background: radial-gradient(circle, rgba(218, 41, 28, 0.42) 0%, rgba(251, 225, 34, 0.16) 45%, transparent 72%);
+        }
+        .tco-ring {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: -1;
+            will-change: transform, opacity;
+            animation: tcoRingPulse 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #theme-cinema-overlay.to-vau .tco-ring { border: 1.5px solid rgba(56, 189, 248, 0.7); }
+        #theme-cinema-overlay.to-mu .tco-ring { border: 1.5px solid rgba(251, 225, 34, 0.7); }
+        .tco-logo-wrap {
+            position: relative;
+            overflow: hidden;
+            padding: 6px 14px;
+            border-radius: 16px;
+        }
+        .tco-sheen {
+            position: absolute;
+            inset: 0;
+            width: 55%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: tcoSheenPass 820ms ease-out forwards;
         }
         .tco-logo {
-            height: 68px;
+            height: 70px;
             width: auto;
             object-fit: contain;
         }
         #theme-cinema-overlay.to-vau .tco-logo {
-            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75)) drop-shadow(0 0 28px rgba(244, 203, 104, 0.45));
+            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75)) drop-shadow(0 0 28px rgba(244, 203, 104, 0.42));
         }
         #theme-cinema-overlay.to-mu .tco-logo {
-            height: 76px;
+            height: 80px;
             filter: drop-shadow(0 0 18px rgba(218, 41, 28, 0.85)) drop-shadow(0 0 28px rgba(251, 225, 34, 0.5));
+        }
+        .tco-eyebrow {
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            opacity: 0.82;
+            color: #FFFFFF;
         }
         .tco-tagline {
             font-family: 'Teko', 'Barlow Condensed', sans-serif;
-            font-size: 1.35rem;
+            font-size: 1.55rem;
             font-weight: 700;
-            letter-spacing: 0.24em;
+            letter-spacing: 0.26em;
             text-transform: uppercase;
-            color: #FFFFFF;
+            line-height: 1;
         }
         #theme-cinema-overlay.to-vau .tco-tagline {
-            color: #E0F2FE;
-            text-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+            background: linear-gradient(90deg, #E0F2FE 0%, #FFFFFF 50%, #F4CB68 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
         #theme-cinema-overlay.to-mu .tco-tagline {
-            color: #FBE122;
-            text-shadow: 0 0 14px rgba(218, 41, 28, 0.85);
+            background: linear-gradient(90deg, #FFFFFF 0%, #FBE122 55%, #FF6B61 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
         .tco-line {
-            width: 120px;
+            width: 140px;
             height: 2px;
             border-radius: 999px;
         }
@@ -1120,6 +1186,11 @@
         }
         #theme-cinema-overlay.to-mu .tco-line {
             background: linear-gradient(90deg, transparent, #DA291C, #FBE122, transparent);
+        }
+        @media (max-width: 639px) {
+            .tco-logo { height: 54px; }
+            #theme-cinema-overlay.to-mu .tco-logo { height: 64px; }
+            .tco-tagline { font-size: 1.25rem; letter-spacing: 0.2em; }
         }
         html.theme-vau {
             --vau-navy: #0F3A6E;
@@ -16348,7 +16419,8 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const logoSrc = wantVau
                 ? 'https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png'
                 : (document.getElementById('navbar-logo')?.src || ASSETS_CONFIG.logoUrl);
-            const tagText = wantVau ? 'VAU • AVIATION MODE' : 'MAN UTD • MATCHDAY MODE';
+            const eyebrowText = wantVau ? 'VIETNAM AVIATION ACADEMY' : 'OLD TRAFFORD ARENA';
+            const tagText = wantVau ? 'AVIATION MODE' : 'MATCHDAY MODE';
 
             const overlay = document.createElement('div');
             overlay.id = 'theme-cinema-overlay';
@@ -16357,24 +16429,32 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 <div class="tco-blade tco-blade-left"></div>
                 <div class="tco-blade tco-blade-right"></div>
                 <div class="tco-center">
-                    <img class="tco-logo" src="${logoSrc}" alt="" />
+                    <div class="tco-glow-orb"></div>
+                    <div class="tco-ring"></div>
+                    <div class="tco-logo-wrap">
+                        <img class="tco-logo" src="${logoSrc}" alt="" />
+                        <div class="tco-sheen"></div>
+                    </div>
                     <div class="tco-line"></div>
+                    <span class="tco-eyebrow">${eyebrowText}</span>
                     <span class="tco-tagline">${tagText}</span>
                 </div>
             `;
             document.body.appendChild(overlay);
 
-            // Đổi theme đúng lúc 2 cánh màn chập đóng kín (240ms) -> 0% giật, 60fps tuyệt đối
+            // Đổi theme đúng lúc 2 cánh màn chập đang đứng yên phủ kín (320ms) bằng double-rAF để 0% khựng hình
             setTimeout(() => {
                 document.documentElement.classList.add('theme-switching');
                 applyWebTheme(targetTheme);
-                requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching'));
-            }, 240);
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching'));
+                });
+            }, 320);
 
             _themeCinemaTimer = setTimeout(() => {
                 if (overlay.parentNode) overlay.remove();
                 _themeCinemaTimer = null;
-            }, 680);
+            }, 850);
         }
 
         function toggleWebTheme(ev) {
