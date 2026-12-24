@@ -995,35 +995,22 @@
         body {
             transition: background-color 0.25s ease, color 0.25s ease;
         }
-        /* Seamless Circular Wave Theme Transition (View Transitions API) */
+        /* Ultra-smooth 60fps GPU Cross-Dissolve Theme Transition (zero clip-path/shadow lag) */
+        html.theme-switching *,
+        html.theme-switching *::before,
+        html.theme-switching *::after {
+            transition: none !important;
+        }
         ::view-transition-old(root),
         ::view-transition-new(root) {
-            animation: none;
+            animation-duration: 280ms;
+            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
             mix-blend-mode: normal;
         }
-        ::view-transition-old(root) { z-index: 1; }
-        ::view-transition-new(root) { z-index: 9999; }
-        @keyframes themeWaveRing {
-            0% { transform: translate(-50%, -50%) scale(0.04); opacity: 0.92; }
-            65% { opacity: 0.48; }
-            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
-        }
-        .theme-wave-ring {
-            position: fixed;
-            pointer-events: none;
-            z-index: 10000;
-            border-radius: 9999px;
-            will-change: transform, opacity;
-            animation: themeWaveRing 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .theme-fallback-veil {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 9998;
-            opacity: 0;
-            transition: opacity 220ms ease;
-        }
+        ::view-transition-old(root) { animation-name: vauThemeFadeOut; }
+        ::view-transition-new(root) { animation-name: vauThemeFadeIn; }
+        @keyframes vauThemeFadeOut { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes vauThemeFadeIn { from { opacity: 0; } to { opacity: 1; } }
         html.theme-vau {
             --vau-navy: #0F3A6E;
             --vau-navy-deep: #0A274D;
@@ -16225,110 +16212,34 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (optVau) optVau.classList.toggle('ring-sky-500/60', isVau);
         }
 
-        let _themeTransitionTimer = null;
-
-        function switchWebThemeSeamless(targetTheme, ev) {
+        function switchWebThemeSeamless(targetTheme) {
             const wantVau = targetTheme === 'vau-light';
             const currentlyVau = document.documentElement.classList.contains('theme-vau');
             if (wantVau === currentlyVau) {
                 applyWebTheme(targetTheme);
                 return;
             }
-            if (_themeTransitionTimer) {
-                clearTimeout(_themeTransitionTimer);
-                _themeTransitionTimer = null;
-            }
-            document.querySelectorAll('.theme-wave-ring').forEach(el => el.remove());
 
             const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reducedMotion) {
+            if (reducedMotion || typeof document.startViewTransition !== 'function') {
+                document.documentElement.classList.add('theme-switching');
                 applyWebTheme(targetTheme);
+                requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching'));
                 return;
             }
 
-            // Xác định tâm lan tỏa từ đúng nút vừa bấm
-            let cx = window.innerWidth - 64;
-            let cy = 44;
-            if (ev && typeof ev.clientX === 'number' && (ev.clientX > 0 || ev.clientY > 0)) {
-                cx = ev.clientX;
-                cy = ev.clientY;
-            } else {
-                const anchor = (ev && ev.currentTarget) || document.getElementById('btn-theme-toggle');
-                if (anchor && anchor.getBoundingClientRect) {
-                    const r = anchor.getBoundingClientRect();
-                    if (r.width > 0 && r.height > 0) {
-                        cx = r.left + r.width / 2;
-                        cy = r.top + r.height / 2;
-                    }
-                }
-            }
-            const endRadius = Math.hypot(
-                Math.max(cx, window.innerWidth - cx),
-                Math.max(cy, window.innerHeight - cy)
-            );
-
-            const spawnWaveRing = () => {
-                const ring = document.createElement('div');
-                ring.className = 'theme-wave-ring';
-                const size = Math.ceil(endRadius * 2.04);
-                ring.style.left = `${cx}px`;
-                ring.style.top = `${cy}px`;
-                ring.style.width = `${size}px`;
-                ring.style.height = `${size}px`;
-                ring.style.border = wantVau
-                    ? '3px solid rgba(56, 189, 248, 0.85)'
-                    : '3px solid rgba(218, 41, 28, 0.90)';
-                ring.style.boxShadow = wantVau
-                    ? '0 0 36px rgba(56, 189, 248, 0.55), inset 0 0 28px rgba(244, 203, 104, 0.35)'
-                    : '0 0 36px rgba(218, 41, 28, 0.65), inset 0 0 28px rgba(251, 225, 34, 0.35)';
-                document.body.appendChild(ring);
-                _themeTransitionTimer = setTimeout(() => {
-                    if (ring.parentNode) ring.remove();
-                    _themeTransitionTimer = null;
-                }, 660);
-            };
-
-            if (typeof document.startViewTransition === 'function') {
-                try {
-                    const transition = document.startViewTransition(() => {
-                        applyWebTheme(targetTheme);
-                    });
-                    transition.ready.then(() => {
-                        spawnWaveRing();
-                        document.documentElement.animate(
-                            {
-                                clipPath: [
-                                    `circle(0px at ${cx}px ${cy}px)`,
-                                    `circle(${endRadius.toFixed(1)}px at ${cx}px ${cy}px)`
-                                ]
-                            },
-                            {
-                                duration: 600,
-                                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                                pseudoElement: '::view-transition-new(root)'
-                            }
-                        );
-                    }).catch(() => {});
-                } catch (e) {
+            try {
+                document.documentElement.classList.add('theme-switching');
+                const transition = document.startViewTransition(() => {
                     applyWebTheme(targetTheme);
-                }
-                return;
-            }
-
-            // Fallback mượt cho trình duyệt chưa hỗ trợ View Transitions API
-            const veil = document.createElement('div');
-            veil.className = 'theme-fallback-veil';
-            veil.style.background = wantVau
-                ? 'radial-gradient(circle at ' + cx + 'px ' + cy + 'px, rgba(238,243,249,0.92), rgba(15,58,110,0.28))'
-                : 'radial-gradient(circle at ' + cx + 'px ' + cy + 'px, rgba(13,13,13,0.92), rgba(218,41,28,0.28))';
-            document.body.appendChild(veil);
-            requestAnimationFrame(() => { veil.style.opacity = '1'; });
-            setTimeout(() => {
+                });
+                transition.finished.finally(() => {
+                    document.documentElement.classList.remove('theme-switching');
+                });
+            } catch (e) {
+                document.documentElement.classList.remove('theme-switching');
                 applyWebTheme(targetTheme);
-                spawnWaveRing();
-                veil.style.opacity = '0';
-                setTimeout(() => { if (veil.parentNode) veil.remove(); }, 240);
-            }, 170);
+            }
         }
 
         function toggleWebTheme(ev) {
