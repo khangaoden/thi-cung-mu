@@ -10287,11 +10287,231 @@
                 badgeText: 'Annex 4',
                 semester: 'Học kỳ 5',
                 title: 'Bản đồ Hàng Không',
-                description: 'Đang cập nhật ngân hàng câu hỏi và tài liệu ôn tập...',
-                isUpdating: true,
+                description: '',
+                isUpdating: false,
                 icon: 'fa-map-location-dot',
                 coverImage: 'https://vnp.1cdn.vn/thumbs/600x315/2025/04/25/fir-bay-1074.jpg',
-                chapters: []
+                chapters: [
+                    {
+                        id: 'ac-ch1',
+                        number: 'CHƯƠNG 01',
+                        title: 'Quy định chung',
+                        docOnly: true,
+                        docLabel: 'Từ viết tắt & Lý thuyết',
+                        excludeFromMock: true,
+                        questions: [],
+                        studyGuide: {
+                            subtitle: 'Chương 1: Quy định chung — Các từ viết tắt, khái niệm cơ bản, 6 giai đoạn chuyến bay & danh mục bản đồ, sơ đồ hàng không.',
+                            cheatSheet: [
+                                {
+                                    type: 'table',
+                                    title: '1.1 Các Từ Viết Tắt (42 Thuật Ngữ)',
+                                    icon: 'fa-font',
+                                    headers: ['STT', 'Viết tắt', 'Tiếng Anh', 'Nghĩa tiếng Việt'],
+                                    rows: [
+                                        ['1', '{{AFTN}}', 'Aeronautical fixed telecommunication network', '{{Mạng viễn thông cố định hàng không}}'],
+                                        ['2', '{{AGA}}', 'Aerodromes, air routes and ground aids', '{{Sân bay, đường bay và thiết bị phụ trợ mặt đất}}'],
+                                        ['3', '{{AIC}}', 'Aeronautical information circular', '{{Thông tri hàng không}}'],
+                                        ['4', '{{AIM}}', 'Aeronautical information management', '{{Quản lý tin tức hàng không}}'],
+                                        ['5', '{{AIP}}', 'Aeronautical information publication', '{{Tập thông báo tin tức hàng không}}'],
+                                        ['6', '{{AIRAC}}', 'Aeronautical information regulation and control', '{{Hệ thống kiểm soát và điều chỉnh tin tức hàng không}}'],
+                                        ['7', '{{AIS}}', 'Aeronautical information service', '{{Dịch vụ thông báo tin tức hàng không}}'],
+                                        ['8', '{{AMHS}}', 'Air traffic service message handling system', '{{Hệ thống xử lý điện văn dịch vụ không lưu}}'],
+                                        ['9', '{{AMSL}}', 'Above mean sea level', '{{So với mực nước biển trung bình}}'],
+                                        ['10', '{{ATFM}}', 'Air traffic flow management', '{{Quản lý luồng không lưu}}'],
+                                        ['11', '{{CNS}}', 'Communication, navigation, surveillance', '{{Thông tin, dẫn đường, giám sát hàng không}}'],
+                                        ['12', '{{Cơ sở ANS}}', 'Air Navigation Service Provider', '{{Cơ sở cung cấp dịch vụ bảo đảm hoạt động bay}}'],
+                                        ['13', '{{Cơ sở AIS}}', 'AIS Unit', '{{Cơ sở cung cấp AIS}}'],
+                                        ['14', '{{Cơ sở ATS}}', 'ATS Unit', '{{Cơ sở cung cấp ATS}}'],
+                                        ['15', '{{Cơ sở CNS}}', 'CNS Unit', '{{Cơ sở cung cấp dịch vụ CNS}}'],
+                                        ['16', '{{Cơ sở MET}}', 'MET Unit', '{{Cơ sở cung cấp dịch vụ khí tượng hàng không}}'],
+                                        ['17', '{{Cơ sở SAR}}', 'SAR Unit', '{{Cơ sở cung cấp dịch vụ tìm kiếm, cứu nạn hàng không}}'],
+                                        ['18', '{{DME}}', 'Distance measuring equipment', '{{Thiết bị đo cự ly}}'],
+                                        ['19', '{{eTOD}}', 'Electronic Terrain and Obstacle Data', '{{Dữ liệu địa hình và chướng ngại vật điện tử}}'],
+                                        ['20', '{{FIR}}', 'Flight information region', '{{Vùng thông báo bay}}'],
+                                        ['21', '{{ft}}', 'Foot / Feet', '{{Đơn vị đo chiều cao tính bằng bộ}}'],
+                                        ['22', '{{GBAS}}', 'Ground based augmentation system', '{{Hệ thống tăng cường độ chính xác của tín hiệu vệ tinh dẫn đường đặt trên mặt đất}}'],
+                                        ['23', '{{GP}}', 'Glide path', '{{Đài chỉ góc hạ cánh thuộc hệ thống ILS}}'],
+                                        ['24', '{{GNSS}}', 'Global navigation satellite system', '{{Hệ thống vệ tinh dẫn đường toàn cầu}}'],
+                                        ['25', '{{ICAO}}', 'International Civil Aviation Organization', '{{Tổ chức hàng không dân dụng quốc tế}}'],
+                                        ['26', '{{IFR}}', 'Instrument flight rules', '{{Quy tắc bay bằng thiết bị}}'],
+                                        ['27', '{{ILS}}', 'Instrument landing system', '{{Hệ thống hạ cánh bằng thiết bị}}'],
+                                        ['28', '{{kt}}', 'Knot', '{{Đơn vị đo tốc độ bằng dặm/giờ}}'],
+                                        ['29', '{{LLZ}}', 'Localizer', '{{Đài chỉ hướng hạ cánh thuộc hệ thống ILS}}'],
+                                        ['30', '{{METAR}}', 'Aerodrome routine meteorological reports', '{{Bản tin báo cáo thời tiết thường lệ tại sân bay dạng mã hóa}}'],
+                                        ['31', '{{NDB}}', 'Non Directional radio Beacon', '{{Đài dẫn đường vô hướng}}'],
+                                        ['32', '{{NOTAM}}', 'Notice to airmen', '{{Điện văn thông báo hàng không}}'],
+                                        ['33', '{{PBN}}', 'Performance based navigation', '{{Dẫn đường theo tính năng}}'],
+                                        ['34', '{{PIB}}', 'Pre-flight information bulletin', '{{Bản thông báo tin tức trước chuyến bay}}'],
+                                        ['35', '{{RNP}}', 'Required navigation performance', '{{Tính năng dẫn đường yêu cầu}}'],
+                                        ['36', '{{SMS}}', 'Safety Management System', '{{Hệ thống quản lý an toàn}}'],
+                                        ['37', '{{SSR}}', 'Secondary surveillance radar', '{{Ra đa giám sát thứ cấp}}'],
+                                        ['38', '{{SID}}', 'Standard instrument departure', '{{Phương thức khởi hành tiêu chuẩn bằng thiết bị}}'],
+                                        ['39', '{{SPECI}}', 'Aerodrome special meteorological reports', '{{Bản tin báo cáo thời tiết đặc biệt tại sân bay dạng mã hóa}}'],
+                                        ['40', '{{STAR}}', 'Standard instrument arrival', '{{Phương thức đến tiêu chuẩn bằng thiết bị}}'],
+                                        ['41', '{{VOR}}', 'VHF omnidirectional radio range', '{{Đài vô tuyến đa hướng sóng VHF}}'],
+                                        ['42', '{{UTC}}', 'Coordinated universal time', '{{Giờ quốc tế}}']
+                                    ]
+                                },
+                                {
+                                    type: 'concepts',
+                                    title: '1.2 Các Khái Niệm, Nội Dung Cơ Bản',
+                                    icon: 'fa-book-open',
+                                    items: [
+                                        '1. AFTN: Là mạng cung cấp dịch vụ thông tin hàng không bao gồm việc {{trao đổi các điện văn, dữ liệu giữa các trạm thông tin mặt đất với nhau}}.',
+                                        '2. ATM: Là việc quản lý các vùng trời và hoạt động bay (bao gồm {{ATS, ATFM và quản lý vùng trời}}) một cách an toàn, hiệu quả và điều hòa thông qua việc phối hợp cung cấp các phương tiện và dịch vụ với các bên liên quan có các chức năng dựa trên mặt đất và trên tàu bay.',
+                                        '3. Bản đồ, sơ đồ hàng không: Là bản đồ, sơ đồ bao gồm các {{tin tức hàng không cần thiết}} để người lái, các tổ chức và cá nhân liên quan đến hoạt động bay sử dụng.',
+                                        '4. Chiều cao (Height): Là khoảng cách theo chiều thẳng đứng từ {{một mực được quy định làm chuẩn}} đến một mực khác, một điểm hoặc một vật coi như một điểm.',
+                                        '5. Chỉ danh địa điểm (Location Indicator): Là nhóm mã {{04 chữ cái}} lập theo quy tắc của ICAO và được chỉ định để ký hiệu vị trí của một đài cố định hàng không.',
+                                        '6. Chướng ngại vật (Obstacle): Là những vật thể cố định, di động hoặc một phần của chúng nằm trên {{khu vực dự định cho tàu bay hoạt động}} hoặc {{nhô lên khỏi bề mặt giới hạn an toàn bay}}.',
+                                        '7. Độ cao (Altitude): Là khoảng cách theo chiều thẳng đứng từ {{mực nước biển trung bình (MSL)}} đến một mực, một điểm hoặc một vật được coi như một điểm.',
+                                        '8. Độ cao bay đường dài tối thiểu: Là độ cao sử dụng trong giai đoạn bay đường dài được cung cấp các {{thiết bị dẫn đường và thông tin liên lạc liên quan}}, phù hợp với cấu trúc vùng trời và {{độ cao vượt chướng ngại vật cần thiết}}.',
+                                        '9. Độ cao chuyển tiếp (Transition Altitude): Là độ cao được quy định trong vùng trời sân bay mà khi bay ở {{độ cao đó hoặc thấp hơn}}, vị trí theo phương đứng của tàu bay được kiểm soát thông qua {{độ cao}}.',
+                                        '10. Đường bay ATS: Là tuyến đường được thiết lập tại đó có {{cung cấp ATS}}.'
+                                    ]
+                                },
+                                {
+                                    type: 'table',
+                                    title: '1.2.1 Các Giai Đoạn Của Chuyến Bay (6 Giai Đoạn)',
+                                    icon: 'fa-plane-departure',
+                                    headers: ['Giai đoạn', 'Nội dung (Tiếng Việt)', 'Thuật ngữ Tiếng Anh'],
+                                    rows: [
+                                        ['Giai đoạn 1', '{{Lăn từ bến đỗ tàu bay đến điểm cất cánh}}', 'Taxi from aircraft stand to take-off point'],
+                                        ['Giai đoạn 2', '{{Cất cánh và lấy độ cao tiến nhập vào cấu trúc đường ATS}}', 'Take-off and climb to en-route ATS route structure'],
+                                        ['Giai đoạn 3', '{{Bay trên cấu trúc đường ATS}}', 'En-route ATS route structure'],
+                                        ['Giai đoạn 4', '{{Giảm độ cao để tiếp cận}}', 'Descent to approach'],
+                                        ['Giai đoạn 5', '{{Tiếp cận hạ cánh và tiếp cận hụt}}', 'Approach to land and missed approach'],
+                                        ['Giai đoạn 6', '{{Hạ cánh và lăn đến bến đỗ tàu bay}}', 'Landing and taxi to aircraft stand']
+                                    ]
+                                },
+                                {
+                                    type: 'concepts',
+                                    title: '2.1 Danh Mục Bản Đồ, Sơ Đồ Hàng Không — Mục 1: Quy Định Chung',
+                                    icon: 'fa-scale-balanced',
+                                    items: [
+                                        '2.1.1 Cơ sở bản đồ, sơ đồ, dữ liệu hàng không:\n• Nhiệm vụ của cơ sở bản đồ, sơ đồ, dữ liệu hàng không được quy định tại {{tài liệu hướng dẫn khai thác}} của cơ sở.\n• Cơ sở bản đồ, sơ đồ, dữ liệu hàng không phải được {{cấp giấy phép khai thác}} trước khi đưa vào hoạt động chính thức.',
+                                        '2.1.2 Nhân viên bản đồ, sơ đồ, dữ liệu hàng không:\n• Bao gồm {{4 chức danh}}:\n  a) {{Nhân viên bản đồ, sơ đồ hàng không}};\n  b) {{Nhân viên dữ liệu hàng không}};\n  c) {{Huấn luyện viên bản đồ, sơ đồ hàng không}};\n  d) {{Huấn luyện viên dữ liệu hàng không}}.\n• Nhân viên bản đồ, sơ đồ, dữ liệu hàng không theo quy định tại Điểm a và b Khoản 1 khi thực hiện nhiệm vụ phải có {{giấy phép và năng định còn hiệu lực}}.\n• Nhiệm vụ của nhân viên được quy định tại {{tài liệu hướng dẫn khai thác}} của cơ sở bản đồ, sơ đồ, dữ liệu hàng không.',
+                                        '2.1.3 Quản lý chất lượng bản đồ, sơ đồ, dữ liệu hàng không:\n• {{Doanh nghiệp}} có cơ sở bản đồ, sơ đồ, dữ liệu hàng không thiết lập và áp dụng {{hệ thống quản lý chất lượng}} bản đồ, sơ đồ, dữ liệu hàng không.\n• {{Cục Hàng không Việt Nam}} hướng dẫn việc thiết lập hệ thống quản lý chất lượng bản đồ, sơ đồ, dữ liệu hàng không và kiểm tra, giám sát việc thực hiện.'
+                                    ]
+                                },
+                                {
+                                    type: 'table',
+                                    title: '2.2 Mục 2: Phân Nhóm Các Loại Bản Đồ, Sơ Đồ Hàng Không (4 Nhóm)',
+                                    icon: 'fa-layer-group',
+                                    headers: ['Nhóm bản đồ, sơ đồ', 'SL', 'Danh mục chi tiết'],
+                                    rows: [
+                                        [
+                                            '2.2.1 {{Nhóm sơ đồ chướng ngại vật}}',
+                                            '{{4 loại}}',
+                                            '1. Sơ đồ chướng ngại vật sân bay - loại A.\n2. Sơ đồ chướng ngại vật sân bay - loại B.\n3. Sơ đồ địa hình và chướng ngại vật sân bay, phiên bản điện tử.\n4. Sơ đồ địa hình tiếp cận chính xác.'
+                                        ],
+                                        [
+                                            '2.2.2 {{Nhóm sơ đồ phục vụ di chuyển mặt đất}}',
+                                            '{{3 loại}}',
+                                            '1. Sơ đồ sân bay, sân bay trực thăng.\n2. Sơ đồ hướng dẫn di chuyển mặt đất.\n3. Sơ đồ sân đỗ, vị trí đỗ tàu bay.'
+                                        ],
+                                        [
+                                            '2.2.3 {{Nhóm sơ đồ phục vụ hoạt động khai thác cất cánh, hạ cánh}}',
+                                            '{{6 loại}}',
+                                            '1. Sơ đồ SID.\n2. Sơ đồ khu vực tiếp cận.\n3. Sơ đồ STAR.\n4. Sơ đồ phương thức tiếp cận sử dụng thiết bị.\n5. Sơ đồ phương thức tiếp cận bằng mắt.\n6. Sơ đồ độ cao tối thiểu giám sát không lưu.'
+                                        ],
+                                        [
+                                            '2.2.4 {{Nhóm bản đồ, sơ đồ phục vụ hoạt động bay đường dài}}',
+                                            '{{7 loại}}',
+                                            '1. Sơ đồ hệ thống đường hàng không.\n2. Sơ đồ dẫn đường hàng không tỷ lệ nhỏ.\n3. Bản đồ đánh dấu vệt bay.\n4. Bản đồ hàng không thế giới tỷ lệ 1:1 000 000.\n5. Bản đồ hàng không tỷ lệ 1:500 000.\n6. Sơ đồ giới hạn độ cao chướng ngại vật hàng không.\n7. Các loại bản đồ, sơ đồ khác phục vụ cho hoạt động bay.'
+                                        ]
+                                    ]
+                                }
+                            ],
+                            mindMap: [
+                                {
+                                    title: '1. Các Khái Niệm & 6 Giai Đoạn Chuyến Bay',
+                                    badge: 'Mục 1.1 – 1.2',
+                                    children: [
+                                        {
+                                            label: 'Phân biệt Chiều cao vs Độ cao & Độ cao chuyển tiếp',
+                                            details: [
+                                                'Chiều cao (Height): Từ một mực chuẩn quy định đến điểm/vật',
+                                                'Độ cao (Altitude): Từ mực nước biển trung bình (MSL) đến điểm/vật',
+                                                'Độ cao chuyển tiếp: Tại đó hoặc thấp hơn → kiểm soát vị trí đứng qua độ cao',
+                                                'Chỉ danh địa điểm: Nhóm mã 04 chữ cái theo quy tắc ICAO'
+                                            ]
+                                        },
+                                        {
+                                            label: '6 Giai đoạn của chuyến bay',
+                                            details: [
+                                                'GĐ 1: Lăn từ bến đỗ → điểm cất cánh',
+                                                'GĐ 2: Cất cánh & lấy độ cao vào đường ATS',
+                                                'GĐ 3: Bay trên cấu trúc đường ATS',
+                                                'GĐ 4: Giảm độ cao để tiếp cận',
+                                                'GĐ 5: Tiếp cận hạ cánh & tiếp cận hụt',
+                                                'GĐ 6: Hạ cánh & lăn về bến đỗ tàu bay'
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    title: '2. Cơ Sở, Nhân Viên & Quản Lý Chất Lượng',
+                                    badge: 'Mục 2.1',
+                                    children: [
+                                        {
+                                            label: 'Cơ sở & Quản lý chất lượng',
+                                            details: [
+                                                'Cơ sở: Phải có Giấy phép khai thác trước khi hoạt động; nhiệm vụ ghi trong TL hướng dẫn khai thác',
+                                                'QLCL: Doanh nghiệp thiết lập & áp dụng; Cục HKVN hướng dẫn, kiểm tra, giám sát'
+                                            ]
+                                        },
+                                        {
+                                            label: '4 Chức danh nhân viên',
+                                            details: [
+                                                '(a) NV bản đồ, sơ đồ HK & (b) NV dữ liệu HK → bắt buộc có Giấy phép & năng định còn hiệu lực',
+                                                '(c) HLV bản đồ, sơ đồ HK & (d) HLV dữ liệu HK'
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    title: '3. Phân Nhóm Bản Đồ, Sơ Đồ Hàng Không (4 Nhóm — 20 Loại)',
+                                    badge: 'Mục 2.2',
+                                    children: [
+                                        {
+                                            label: 'Nhóm 1: Chướng ngại vật (4 loại) & Nhóm 2: Di chuyển mặt đất (3 loại)',
+                                            details: [
+                                                'CNV (4): Loại A, Loại B, Địa hình & CNV điện tử, Địa hình tiếp cận chính xác',
+                                                'Mặt đất (3): Sân bay/trực thăng, Hướng dẫn di chuyển mặt đất, Sân đỗ/vị trí đỗ'
+                                            ]
+                                        },
+                                        {
+                                            label: 'Nhóm 3: Cất cánh & Hạ cánh (6 loại) & Nhóm 4: Bay đường dài (7 loại)',
+                                            details: [
+                                                'Cất/hạ cánh (6): SID, Khu vực tiếp cận, STAR, Tiếp cận thiết bị, Tiếp cận bằng mắt, Độ cao tối thiểu giám sát không lưu',
+                                                'Đường dài (7): Hệ thống đường HK, Dẫn đường tỷ lệ nhỏ, Đánh dấu vệt bay, Thế giới 1:1.000.000, Tỷ lệ 1:500.000, Giới hạn độ cao CNV, Các loại khác'
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        id: 'ac-ch2',
+                        number: 'CHƯƠNG 02',
+                        title: 'Thiết kế xây dựng bản đồ, sơ đồ hàng không',
+                        docOnly: true,
+                        isUpdating: true,
+                        excludeFromMock: true,
+                        questions: []
+                    },
+                    {
+                        id: 'ac-ch3',
+                        number: 'CHƯƠNG 03',
+                        title: 'Các loại bản đồ, sơ đồ hàng không',
+                        docOnly: true,
+                        isUpdating: true,
+                        excludeFromMock: true,
+                        questions: []
+                    }
+                ]
             },
             {
                 id: 'aerodrome-control',
@@ -12250,16 +12470,20 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             document.getElementById('course-detail-code').textContent = course.code;
             const docChapters = (course.chapters || []).filter(ch => ch.docOnly);
             const hasDocChapters = docChapters.length > 0;
+            const readyDocChaptersCount = docChapters.filter(ch => !ch.isUpdating).length;
             const essayList = !course.isEssay && Array.isArray(course.essayQuestions) ? course.essayQuestions : [];
             const hasHybridEssay = essayList.length > 0;
             const isMockOnlyCourse = !course.isUpdating && !course.isEssay && stats.totalChapters === 0 && stats.totalQuestions > 0;
+            const isDocOnlyCourse = !course.isUpdating && !course.isEssay && stats.totalChapters === 0 && stats.totalQuestions === 0 && hasDocChapters;
             document.getElementById('course-detail-stats-badge').textContent = course.isUpdating
                 ? 'Đang cập nhật'
-                : (isMockOnlyCourse
-                    ? (hasHybridEssay
-                        ? `${stats.totalQuestions} Câu trắc nghiệm • ${essayList.length} Câu tự luận`
-                        : (hasDocChapters ? `${docChapters.length} Chương tài liệu • ${stats.totalQuestions} Câu thi thử` : `Ngân hàng Thi thử • ${stats.totalQuestions} Câu hỏi`))
-                    : `${stats.totalChapters} Chương • ${stats.totalQuestions} Câu hỏi`);
+                : (isDocOnlyCourse
+                    ? `${docChapters.length} Chương lý thuyết`
+                    : (isMockOnlyCourse
+                        ? (hasHybridEssay
+                            ? `${stats.totalQuestions} Câu trắc nghiệm • ${essayList.length} Câu tự luận`
+                            : (hasDocChapters ? `${docChapters.length} Chương tài liệu • ${stats.totalQuestions} Câu thi thử` : `Ngân hàng Thi thử • ${stats.totalQuestions} Câu hỏi`))
+                        : `${stats.totalChapters} Chương • ${stats.totalQuestions} Câu hỏi`));
             document.getElementById('course-detail-title').textContent = course.title;
             const descEl = document.getElementById('course-detail-desc');
             if (descEl) {
@@ -12267,16 +12491,21 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 descEl.classList.add('hidden');
             }
 
-            document.getElementById('course-detail-percent').textContent = isMockOnlyCourse ? '100%' : `${stats.progressPercent}%`;
-            document.getElementById('course-detail-bar').style.width = `${isMockOnlyCourse ? 100 : stats.progressPercent}%`;
-            document.getElementById('course-detail-completed-text').textContent = isMockOnlyCourse
-                ? (hasHybridEssay
-                    ? `${stats.totalQuestions} câu TN • ${essayList.length} câu TL`
-                    : (hasDocChapters ? `${docChapters.length} Chương tài liệu • ${stats.totalQuestions} Câu thi thử` : `Chế độ: Chỉ Thi thử (${stats.totalQuestions} câu hỏi)`))
-                : `Đã xong: ${stats.completedChapters}/${stats.totalChapters} chương`;
-            document.getElementById('course-detail-avg-text').textContent = isMockOnlyCourse
-                ? (mockHist ? `Kỷ lục: ${Number(mockHist.bestScore10).toFixed(2)} đ` : 'Thi thử 25–80 câu')
-                : `TB: ${stats.avgHighScore}%`;
+            const docPercent = isDocOnlyCourse && docChapters.length > 0 ? Math.round((readyDocChaptersCount / docChapters.length) * 100) : 0;
+            document.getElementById('course-detail-percent').textContent = isMockOnlyCourse ? '100%' : (isDocOnlyCourse ? `${docPercent}%` : `${stats.progressPercent}%`);
+            document.getElementById('course-detail-bar').style.width = `${isMockOnlyCourse ? 100 : (isDocOnlyCourse ? docPercent : stats.progressPercent)}%`;
+            document.getElementById('course-detail-completed-text').textContent = isDocOnlyCourse
+                ? `Đã cập nhật: ${readyDocChaptersCount}/${docChapters.length} chương`
+                : (isMockOnlyCourse
+                    ? (hasHybridEssay
+                        ? `${stats.totalQuestions} câu TN • ${essayList.length} câu TL`
+                        : (hasDocChapters ? `${docChapters.length} Chương tài liệu • ${stats.totalQuestions} Câu thi thử` : `Chế độ: Chỉ Thi thử (${stats.totalQuestions} câu hỏi)`))
+                    : `Đã xong: ${stats.completedChapters}/${stats.totalChapters} chương`);
+            document.getElementById('course-detail-avg-text').textContent = isDocOnlyCourse
+                ? 'Tài liệu lý thuyết & Active Recall'
+                : (isMockOnlyCourse
+                    ? (mockHist ? `Kỷ lục: ${Number(mockHist.bestScore10).toFixed(2)} đ` : 'Thi thử 25–80 câu')
+                    : `TB: ${stats.avgHighScore}%`);
 
             const mockBadge = document.getElementById('course-mock-history-badge');
             const mockDraft = getMockDraftsMap()[course.id];
@@ -12284,7 +12513,9 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (varCountEl) {
                 varCountEl.textContent = getVarQuestionsForCourse(course.id).length;
             }
-            if (course.isUpdating || stats.totalQuestions === 0) {
+            if (isDocOnlyCourse) {
+                mockBadge.innerHTML = `<span class="text-mu-gold font-semibold"><i class="fa-solid fa-book-open mr-1"></i>Tài liệu bài giảng lý thuyết (${readyDocChaptersCount}/${docChapters.length} chương đã sẵn sàng)</span>`;
+            } else if (course.isUpdating || stats.totalQuestions === 0) {
                 mockBadge.innerHTML = `<span class="text-amber-300 font-semibold">Môn học đang cập nhật ngân hàng câu hỏi</span>`;
             } else if (mockDraft && mockDraft.secondsLeft > 0) {
                 const mm = String(Math.floor(mockDraft.secondsLeft / 60)).padStart(2, '0');
@@ -12302,12 +12533,41 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (sectionHeadingEl) {
                 sectionHeadingEl.innerHTML = hasHybridEssay
                     ? `<i class="fa-solid fa-pen-nib text-mu-gold"></i><span>Ngân Hàng Ôn Tập Tự Luận (${essayList.length} Câu)</span>`
-                    : `<i class="fa-solid fa-list-check text-mu-red"></i><span>Danh Sách Chương Ôn Tập</span>`;
+                    : (isDocOnlyCourse
+                        ? `<i class="fa-solid fa-book-open text-mu-gold"></i><span>Danh Sách Chương Lý Thuyết (${docChapters.length} Chương)</span>`
+                        : `<i class="fa-solid fa-list-check text-mu-red"></i><span>Danh Sách Chương Ôn Tập</span>`);
             }
             const chapterDrafts = getChapterDraftsMap();
             const practiceChapters = (course.chapters || []).filter(ch => !ch.mockOnly && !ch.docOnly);
 
             if (practiceChapters.length === 0) {
+                if (isDocOnlyCourse) {
+                    docChapters.forEach(ch => {
+                        const slideTag = ch.isUpdating
+                            ? 'Đang cập nhật'
+                            : (ch.docLabel || (ch.slideCount ? `${ch.slideCount} slides` : 'Tài liệu ôn tập'));
+                        const card = document.createElement('div');
+                        card.className = ch.isUpdating
+                            ? 'bg-mu-card/60 border border-dashed border-mu-border rounded-2xl p-5 sm:p-6 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4 opacity-80'
+                            : 'bg-mu-card hover:bg-mu-hover/70 border border-mu-border hover:border-mu-gold/70 rounded-2xl p-5 sm:p-6 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-md';
+                        card.innerHTML = `
+                            <div class="space-y-1.5 max-w-2xl">
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <span class="px-2.5 py-0.5 rounded ${ch.isUpdating ? 'bg-mu-black border border-mu-border text-mu-muted' : 'bg-mu-red text-white'} text-[11px] font-bold uppercase tracking-wider">${escapeHtml(ch.number)}</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-mu-black border ${ch.isUpdating ? 'border-amber-500/40 text-amber-300' : 'border-mu-gold/40 text-mu-gold'} text-xs font-semibold"><i class="fa-solid ${ch.isUpdating ? 'fa-clock-rotate-left' : 'fa-file-lines'} mr-1"></i>${escapeHtml(slideTag)}</span>
+                                </div>
+                                <h3 class="font-sport text-2xl sm:text-3xl font-bold uppercase text-white">${escapeHtml(ch.title)}</h3>
+                            </div>
+                            <div class="flex items-center flex-shrink-0">
+                                ${ch.isUpdating
+                                    ? `<span class="w-full sm:w-auto px-5 py-3 rounded-xl bg-mu-black/70 border border-amber-500/35 text-amber-300 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-not-allowed"><i class="fa-solid fa-hourglass-half"></i><span>Đang cập nhật</span></span>`
+                                    : `<button type="button" onclick="openChapterTacticsBoard('${course.id}', '${ch.id}')" class="mu-tactile-btn w-full sm:w-auto px-5 py-3 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-gold/70 text-mu-gold font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2"><i class="fa-solid fa-book-open"></i><span>Đọc tài liệu</span></button>`}
+                            </div>
+                        `;
+                        listEl.appendChild(card);
+                    });
+                    return;
+                }
                 if (isMockOnlyCourse) {
                     if (!hasHybridEssay) {
                         listEl.innerHTML = `
@@ -12926,7 +13186,11 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (quizBtn && mockBtn) {
                 if (chapter.docOnly) {
                     quizBtn.classList.add('hidden');
-                    mockBtn.classList.remove('hidden');
+                    if (getCourseStats(course).totalQuestions > 0) {
+                        mockBtn.classList.remove('hidden');
+                    } else {
+                        mockBtn.classList.add('hidden');
+                    }
                 } else {
                     quizBtn.classList.remove('hidden');
                     mockBtn.classList.add('hidden');
