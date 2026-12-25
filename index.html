@@ -1080,18 +1080,18 @@
             100% { opacity: 0; transform: scale(1.08); }
         }
         @keyframes tcoTridentCrossL {
-            0%, 14% { opacity: 0; transform: translate3d(-190px, 130px, 0) rotate(22deg) scale(0.76); }
-            34% { opacity: 1; transform: translate3d(-56px, 12px, 0) rotate(39deg) scale(1.06); }
-            42% { opacity: 1; transform: translate3d(-62px, 16px, 0) rotate(37deg) scale(1); }
-            74% { opacity: 0.96; transform: translate3d(-62px, 16px, 0) rotate(37deg) scale(1); }
-            92%, 100% { opacity: 0; transform: translate3d(-86px, -8px, 0) rotate(41deg) scale(1.08); }
+            0%, 14% { opacity: 0; transform: translate3d(-150px, 110px, 0) rotate(28deg) scale(0.76); }
+            34% { opacity: 1; transform: translate3d(-22px, -20px, 0) rotate(47deg) scale(1.05); }
+            42% { opacity: 1; transform: translate3d(-26px, -18px, 0) rotate(45deg) scale(1); }
+            74% { opacity: 0.96; transform: translate3d(-26px, -18px, 0) rotate(45deg) scale(1); }
+            92%, 100% { opacity: 0; transform: translate3d(-44px, -32px, 0) rotate(48deg) scale(1.06); }
         }
         @keyframes tcoTridentCrossR {
-            0%, 14% { opacity: 0; transform: translate3d(190px, 130px, 0) rotate(-22deg) scale(0.76); }
-            34% { opacity: 1; transform: translate3d(56px, 12px, 0) rotate(-39deg) scale(1.06); }
-            42% { opacity: 1; transform: translate3d(62px, 16px, 0) rotate(-37deg) scale(1); }
-            74% { opacity: 0.96; transform: translate3d(62px, 16px, 0) rotate(-37deg) scale(1); }
-            92%, 100% { opacity: 0; transform: translate3d(86px, -8px, 0) rotate(-41deg) scale(1.08); }
+            0%, 14% { opacity: 0; transform: translate3d(150px, 110px, 0) rotate(-28deg) scale(0.76); }
+            34% { opacity: 1; transform: translate3d(22px, -20px, 0) rotate(-47deg) scale(1.05); }
+            42% { opacity: 1; transform: translate3d(26px, -18px, 0) rotate(-45deg) scale(1); }
+            74% { opacity: 0.96; transform: translate3d(26px, -18px, 0) rotate(-45deg) scale(1); }
+            92%, 100% { opacity: 0; transform: translate3d(44px, -32px, 0) rotate(-48deg) scale(1.06); }
         }
         @keyframes tcoClashFlash {
             0%, 30% { opacity: 0; transform: scale(0.15) rotate(0deg); }
@@ -1133,8 +1133,8 @@
         }
         .tco-mu-tridents {
             position: absolute;
-            width: min(520px, 92vw);
-            height: min(520px, 92vw);
+            width: min(500px, 92vw);
+            height: min(500px, 92vw);
             pointer-events: none;
             z-index: 2;
             display: flex;
@@ -1143,10 +1143,10 @@
         }
         .tco-trident-svg {
             position: absolute;
-            width: 146px;
-            height: 365px;
+            width: 108px;
+            height: 292px;
             will-change: transform, opacity;
-            filter: drop-shadow(0 6px 16px rgba(218, 41, 28, 0.38));
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
         }
         .tco-trident-svg.left { animation: tcoTridentCrossL 1020ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .tco-trident-svg.right { animation: tcoTridentCrossR 1020ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
@@ -1217,6 +1217,12 @@
             width: auto;
             object-fit: contain;
         }
+        #theme-cinema-overlay.to-mu .tco-center {
+            margin-top: 46px;
+        }
+        #theme-cinema-overlay.to-mu .tco-line {
+            margin-top: 34px;
+        }
         #theme-cinema-overlay.to-mu .tco-logo {
             height: 88px;
         }
@@ -1262,7 +1268,13 @@
         }
         @media (max-width: 639px) {
             .tco-logo { height: 54px; }
-            #theme-cinema-overlay.to-mu .tco-logo { height: 64px; }
+            #theme-cinema-overlay.to-mu .tco-center {
+            margin-top: 46px;
+        }
+        #theme-cinema-overlay.to-mu .tco-line {
+            margin-top: 34px;
+        }
+        #theme-cinema-overlay.to-mu .tco-logo { height: 64px; }
             .tco-tagline { font-size: 1.25rem; letter-spacing: 0.2em; }
         }
         html.theme-vau {
