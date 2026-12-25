@@ -1763,6 +1763,11 @@
         html.theme-vau .vau-hero-flight-grid {
             display: block !important;
         }
+        html.theme-vau #nav-btn-roster,
+        html.theme-vau #nav-btn-matchday,
+        html.theme-vau #hero-matchday-btn {
+            display: none !important;
+        }
         @keyframes vauFlightPathDrift {
             0% { stroke-dashoffset: 0; }
             100% { stroke-dashoffset: -52; }
@@ -16447,6 +16452,13 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         function applyWebTheme(theme) {
             const isVau = theme === 'vau-light';
             document.documentElement.classList.toggle('theme-vau', isVau);
+            if (isVau) {
+                const rosterView = document.getElementById('view-roster');
+                const matchdayView = document.getElementById('view-matchday');
+                if ((rosterView && !rosterView.classList.contains('hidden')) || (matchdayView && !matchdayView.classList.contains('hidden'))) {
+                    if (typeof navigateToHome === 'function') navigateToHome();
+                }
+            }
             const icon = document.getElementById('theme-toggle-icon');
             if (icon) {
                 icon.className = isVau ? 'fa-solid fa-plane text-base text-amber-300' : 'fa-solid fa-sun text-base';
