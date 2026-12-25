@@ -17370,8 +17370,9 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const now = Date.now();
             const upcoming = (Array.isArray(muCachedUclEventsList) ? muCachedUclEventsList : [])
                 .filter(ev => ev.state !== 'post' && new Date(ev.dateIso).getTime() + 2 * 3600 * 1000 > now)
-                .sort((a, b) => new Date(a.dateIso).getTime() - new Date(b.dateIso).getTime());
-            renderFixtureCardsList(box, upcoming, true, 'Chưa có lịch trận UEFA Champions League phù hợp bộ lọc.');
+                .sort((a, b) => new Date(a.dateIso).getTime() - new Date(b.dateIso).getTime())
+                .slice(0, 1);
+            renderFixtureCardsList(box, upcoming, true, 'Chưa có lịch trận UEFA Champions League sắp tới.');
         }
 
         let muCachedEplLastMatch = null;
@@ -17784,66 +17785,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             };
 
             const MU_UCL_2026_27_OFFICIAL = [
-                {
-                    opponent: 'Sabah FC',
-                    opponentLogo: '',
-                    isHome: true,
-                    dateIso: '2026-09-10T19:00:00Z',
-                    competition: 'UEFA Champions League',
-                    state: 'post',
-                    scoreText: '4 - 0',
-                    outcome: 'W'
-                },
-                {
-                    opponent: 'Atlético Madrid',
-                    opponentLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/1068.png',
-                    isHome: false,
-                    dateIso: '2026-10-13T19:00:00Z',
-                    competition: 'UEFA Champions League',
-                    state: 'post',
-                    scoreText: '2 - 0',
-                    outcome: 'L'
-                },
-                {
-                    opponent: 'Como',
-                    opponentLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/2572.png',
-                    isHome: false,
-                    dateIso: '2026-10-21T19:00:00Z',
-                    competition: 'UEFA Champions League',
-                    state: 'post',
-                    scoreText: '4 - 1',
-                    outcome: 'L'
-                },
-                {
-                    opponent: 'AS Roma',
-                    opponentLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/104.png',
-                    isHome: true,
-                    dateIso: '2026-11-03T20:00:00Z',
-                    competition: 'UEFA Champions League',
-                    state: 'post',
-                    scoreText: '3 - 2',
-                    outcome: 'W'
-                },
-                {
-                    opponent: 'Sporting CP',
-                    opponentLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/2250.png',
-                    isHome: false,
-                    dateIso: '2026-11-25T20:00:00Z',
-                    competition: 'UEFA Champions League',
-                    state: 'post',
-                    scoreText: '2 - 2',
-                    outcome: 'D'
-                },
-                {
-                    opponent: 'RB Leipzig',
-                    opponentLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/11420.png',
-                    isHome: true,
-                    dateIso: '2026-12-08T20:00:00Z',
-                    competition: 'UEFA Champions League',
-                    state: 'post',
-                    scoreText: '1 - 1',
-                    outcome: 'D'
-                },
                 {
                     opponent: 'Bayern Munich',
                     opponentLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/132.png',
