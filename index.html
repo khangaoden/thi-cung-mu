@@ -1768,6 +1768,137 @@
         html.theme-vau #hero-matchday-btn {
             display: none !important;
         }
+        /* Nút Đổi đơn vị HK: hiển thị gọn gàng trong giao diện VAU (Navbar & Phòng thi thử) */
+        html:not(.theme-vau) #nav-btn-converter,
+        html:not(.theme-vau) #btn-mock-converter {
+            display: none !important;
+        }
+        /* Floating Aviation Unit Converter Widget (dùng xuyên suốt Trang chủ, Ôn tập, Thi thử) */
+        #vau-converter-root {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 95;
+            font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+        }
+        #vau-converter-card {
+            width: min(352px, calc(100vw - 24px));
+            border-radius: 18px;
+            overflow: hidden;
+            background: #FFFFFF;
+            border: 1.5px solid #C8D9EC;
+            box-shadow: 0 22px 50px -12px rgba(10, 46, 92, 0.34), 0 0 0 1px rgba(229, 185, 92, 0.25);
+            color: #0F2342;
+            transform-origin: bottom right;
+            animation: convPopIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        html:not(.theme-vau) #vau-converter-card {
+            background: #14151A;
+            border-color: #2C2E38;
+            color: #F3F4F6;
+            box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.72);
+        }
+        @keyframes convPopIn {
+            0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.95); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        .vau-conv-tab {
+            padding: 5px 8px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #466080;
+            background: #EFF5FC;
+            border: 1px solid #D5E3F3;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+        .vau-conv-tab:hover {
+            border-color: #154C8F;
+            color: #0A2E5C;
+        }
+        .vau-conv-tab.active {
+            background: linear-gradient(120deg, #0A2E5C 0%, #165299 100%);
+            color: #FFFFFF;
+            border-color: #E5B95C;
+            box-shadow: 0 4px 10px -4px rgba(10, 46, 92, 0.45);
+        }
+        html:not(.theme-vau) .vau-conv-tab {
+            background: #1E2028;
+            border-color: #2E303C;
+            color: #9CA3AF;
+        }
+        html:not(.theme-vau) .vau-conv-tab.active {
+            background: #DA291C;
+            color: #FFFFFF;
+            border-color: #FBE122;
+        }
+        .vau-conv-input {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 10px;
+            border: 1.5px solid #CFE0F2;
+            background: #F7FAFE;
+            color: #09203F;
+            font-size: 14px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            outline: none;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+        }
+        .vau-conv-input:focus {
+            background: #FFFFFF;
+            border-color: #154C8F;
+            box-shadow: 0 0 0 3px rgba(21, 76, 143, 0.14);
+        }
+        html:not(.theme-vau) .vau-conv-input {
+            background: #0D0E12;
+            border-color: #2E313D;
+            color: #FFFFFF;
+        }
+        html:not(.theme-vau) .vau-conv-input:focus {
+            border-color: #FBE122;
+            box-shadow: 0 0 0 3px rgba(251, 225, 34, 0.15);
+        }
+        .vau-conv-preset {
+            padding: 3px 8px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #EEF4FC;
+            border: 1px solid #CFDFF2;
+            color: #14437E;
+            transition: all 0.15s ease;
+        }
+        .vau-conv-preset:hover {
+            background: #0A2E5C;
+            color: #FBE122;
+            border-color: #0A2E5C;
+        }
+        html:not(.theme-vau) .vau-conv-preset {
+            background: #1C1E26;
+            border-color: #323544;
+            color: #FBE122;
+        }
+        #vau-converter-mini {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 9999px;
+            background: linear-gradient(120deg, #0A2E5C 0%, #154C8F 100%);
+            border: 1.5px solid rgba(229, 185, 92, 0.85);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 12px 28px -6px rgba(10, 46, 92, 0.55);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+        }
+        #vau-converter-mini:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 16px 32px -6px rgba(10, 46, 92, 0.65);
+        }
         @keyframes vauFlightPathDrift {
             0% { stroke-dashoffset: 0; }
             100% { stroke-dashoffset: -52; }
@@ -2850,6 +2981,13 @@
                     <span class="sm:hidden">MU</span>
                 </button>
 
+                <!-- Nút mở công cụ Đổi đơn vị Hàng không (hiển thị ở nền VAU, dùng xuyên suốt Ôn tập & Thi thử) -->
+                <button id="nav-btn-converter" type="button" onclick="toggleAviationConverter()" title="Mở công cụ Đổi đơn vị Hàng không (dùng được khi đang ôn tập & thi thử)" class="mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-compass-drafting text-mu-gold"></i>
+                    <span class="hidden sm:inline">Đổi đơn vị HK</span>
+                    <span class="sm:hidden">Đơn vị</span>
+                </button>
+
                 <!-- Tab / Nút mở Máy tính GPA Mục tiêu -->
                 <button id="nav-btn-gpa" onclick="navigateToGpa()" class="mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1 sm:gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-calculator text-mu-gold"></i>
@@ -3402,6 +3540,10 @@
                     </div>
 
                     <div class="flex items-center justify-end gap-2 flex-shrink-0">
+                        <button type="button" id="btn-mock-converter" onclick="toggleAviationConverter()" title="Mở công cụ Đổi đơn vị Hàng không ngay trong phòng thi" class="inline-flex px-2.5 sm:px-3 py-1.5 rounded-xl bg-mu-card hover:bg-mu-hover border border-mu-border hover:border-mu-gold text-white text-xs font-bold items-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-compass-drafting text-mu-gold"></i>
+                            <span class="hidden sm:inline">Đổi đơn vị</span>
+                        </button>
                         <button type="button" id="btn-mock-fullscreen" onclick="toggleMockFullscreen()" title="Bật/Tắt Toàn màn hình (bấm Esc để thoát)" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-mu-card hover:bg-mu-hover border border-mu-border hover:border-mu-gold text-white text-xs font-bold items-center gap-1.5 transition-all">
                             <i id="mock-fullscreen-icon" class="fa-solid fa-expand text-mu-gold"></i>
                             <span id="mock-fullscreen-label">Toàn màn hình</span>
@@ -18233,6 +18375,356 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 return res;
             };
         }
+
+        // =========================================================================
+        // AVIATION UNIT CONVERTER (Floating + Minimizable — dùng xuyên suốt mọi màn)
+        // =========================================================================
+        (function initAviationConverter() {
+            const state = { open: false, minimized: false, tab: 'alt', clockTimer: null };
+
+            function fmtNum(val, dec = 2) {
+                if (!Number.isFinite(val)) return '';
+                const rounded = Number(val.toFixed(dec));
+                return String(rounded);
+            }
+
+            function updateUtcClocks() {
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                const utcStr = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
+                const utcShort = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}`;
+                const vnDate = new Date(now.getTime() + 7 * 3600 * 1000);
+                const vnStr = `${pad(vnDate.getUTCHours())}:${pad(vnDate.getUTCMinutes())}:${pad(vnDate.getUTCSeconds())}`;
+                const hdrUtc = document.getElementById('vau-conv-utc-live');
+                const miniUtc = document.getElementById('vau-conv-mini-utc');
+                const tabUtc = document.getElementById('vau-conv-clock-utc');
+                const tabVn = document.getElementById('vau-conv-clock-vn');
+                if (hdrUtc) hdrUtc.textContent = `UTC ${utcShort}`;
+                if (miniUtc) miniUtc.textContent = `UTC ${utcShort}`;
+                if (tabUtc) tabUtc.textContent = utcStr;
+                if (tabVn) tabVn.textContent = vnStr;
+            }
+
+            function ensureClockRunning() {
+                updateUtcClocks();
+                if (!state.clockTimer) {
+                    state.clockTimer = setInterval(updateUtcClocks, 1000);
+                }
+            }
+
+            function syncUI() {
+                const root = document.getElementById('vau-converter-root');
+                const card = document.getElementById('vau-converter-card');
+                const mini = document.getElementById('vau-converter-mini');
+                if (!root || !card || !mini) return;
+                if (!state.open) {
+                    root.classList.add('hidden');
+                    return;
+                }
+                root.classList.remove('hidden');
+                if (state.minimized) {
+                    card.classList.add('hidden');
+                    mini.classList.remove('hidden');
+                } else {
+                    card.classList.remove('hidden');
+                    mini.classList.add('hidden');
+                }
+                ensureClockRunning();
+            }
+
+            window.toggleAviationConverter = function () {
+                if (!state.open) {
+                    state.open = true;
+                    state.minimized = false;
+                } else if (state.minimized) {
+                    state.minimized = false;
+                } else {
+                    state.minimized = true;
+                }
+                syncUI();
+            };
+
+            window.minimizeAviationConverter = function () {
+                state.open = true;
+                state.minimized = true;
+                syncUI();
+            };
+
+            window.restoreAviationConverter = function () {
+                state.open = true;
+                state.minimized = false;
+                syncUI();
+            };
+
+            window.closeAviationConverter = function () {
+                state.open = false;
+                state.minimized = false;
+                syncUI();
+            };
+
+            window.switchAviationConverterTab = function (tabId) {
+                state.tab = tabId;
+                document.querySelectorAll('#vau-converter-tabs .vau-conv-tab').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.tab === tabId);
+                });
+                document.querySelectorAll('#vau-converter-body .vau-conv-pane').forEach(pane => {
+                    pane.classList.toggle('hidden', pane.dataset.pane !== tabId);
+                });
+                updateUtcClocks();
+            };
+
+            window.convCalc = function (group, sourceUnit, rawVal) {
+                const val = parseFloat(rawVal);
+                const setVal = (id, v) => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = v;
+                };
+                if (rawVal === '' || isNaN(val)) {
+                    const map = {
+                        alt: ['conv-alt-ft', 'conv-alt-m', 'conv-alt-fl'],
+                        dist: ['conv-dist-nm', 'conv-dist-km', 'conv-dist-sm'],
+                        spd: ['conv-spd-kt', 'conv-spd-kmh', 'conv-spd-ms'],
+                        pres: ['conv-pres-hpa', 'conv-pres-inhg', 'conv-pres-mmhg'],
+                        temp: ['conv-temp-c', 'conv-temp-f']
+                    };
+                    (map[group] || []).forEach(id => {
+                        if (!id.endsWith('-' + sourceUnit)) setVal(id, '');
+                    });
+                    return;
+                }
+                if (group === 'alt') {
+                    const ft = sourceUnit === 'ft' ? val : (sourceUnit === 'm' ? val / 0.3048 : val * 100);
+                    if (sourceUnit !== 'ft') setVal('conv-alt-ft', fmtNum(ft, 1));
+                    if (sourceUnit !== 'm') setVal('conv-alt-m', fmtNum(ft * 0.3048, 2));
+                    if (sourceUnit !== 'fl') setVal('conv-alt-fl', fmtNum(ft / 100, 1));
+                } else if (group === 'dist') {
+                    const nm = sourceUnit === 'nm' ? val : (sourceUnit === 'km' ? val / 1.852 : val / 1.1507794);
+                    if (sourceUnit !== 'nm') setVal('conv-dist-nm', fmtNum(nm, 2));
+                    if (sourceUnit !== 'km') setVal('conv-dist-km', fmtNum(nm * 1.852, 2));
+                    if (sourceUnit !== 'sm') setVal('conv-dist-sm', fmtNum(nm * 1.1507794, 2));
+                } else if (group === 'spd') {
+                    const kt = sourceUnit === 'kt' ? val : (sourceUnit === 'kmh' ? val / 1.852 : val / 0.5144444);
+                    if (sourceUnit !== 'kt') setVal('conv-spd-kt', fmtNum(kt, 2));
+                    if (sourceUnit !== 'kmh') setVal('conv-spd-kmh', fmtNum(kt * 1.852, 2));
+                    if (sourceUnit !== 'ms') setVal('conv-spd-ms', fmtNum(kt * 0.5144444, 2));
+                } else if (group === 'pres') {
+                    const hpa = sourceUnit === 'hpa' ? val : (sourceUnit === 'inhg' ? val * 33.8638866 : val * 1.3332237);
+                    if (sourceUnit !== 'hpa') setVal('conv-pres-hpa', fmtNum(hpa, 2));
+                    if (sourceUnit !== 'inhg') setVal('conv-pres-inhg', fmtNum(hpa / 33.8638866, 2));
+                    if (sourceUnit !== 'mmhg') setVal('conv-pres-mmhg', fmtNum(hpa / 1.3332237, 2));
+                } else if (group === 'temp') {
+                    const c = sourceUnit === 'c' ? val : (val - 32) * 5 / 9;
+                    if (sourceUnit !== 'c') setVal('conv-temp-c', fmtNum(c, 1));
+                    if (sourceUnit !== 'f') setVal('conv-temp-f', fmtNum(c * 9 / 5 + 32, 1));
+                }
+            };
+
+            window.convSetPreset = function (group, unit, value) {
+                const el = document.getElementById(`conv-${group}-${unit}`);
+                if (el) {
+                    el.value = value;
+                    window.convCalc(group, unit, String(value));
+                }
+            };
+
+            window.convTimeCalc = function (source) {
+                const utcEl = document.getElementById('conv-time-utc');
+                const vnEl = document.getElementById('conv-time-vn');
+                if (!utcEl || !vnEl) return;
+                const srcVal = source === 'utc' ? utcEl.value : vnEl.value;
+                const m = String(srcVal || '').match(/^(\d{1,2}):(\d{2})$/);
+                if (!m) return;
+                let hh = parseInt(m[1], 10);
+                const mm = m[2];
+                if (source === 'utc') {
+                    const vnH = (hh + 7) % 24;
+                    vnEl.value = `${String(vnH).padStart(2, '0')}:${mm}`;
+                } else {
+                    const uH = (hh - 7 + 24) % 24;
+                    utcEl.value = `${String(uH).padStart(2, '0')}:${mm}`;
+                }
+            };
+        })();
     </script>
+
+    <!-- FLOATING AVIATION UNIT CONVERTER (Hiển thị đè lên mọi trang: Trang chủ, Ôn tập, Thi thử + Thu nhỏ gọn) -->
+    <div id="vau-converter-root" class="hidden" aria-label="Công cụ đổi đơn vị Hàng không">
+        <!-- Trạng thái Thu nhỏ (Pill gọn góc dưới phải) -->
+        <button id="vau-converter-mini" type="button" onclick="restoreAviationConverter()" class="hidden" title="Bấm để mở rộng công cụ Đổi đơn vị Hàng không">
+            <i class="fa-solid fa-plane-up text-[#FBE122]"></i>
+            <span>Đổi đơn vị HK</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-mono text-[#FBE122]" id="vau-conv-mini-utc">UTC --:--</span>
+            <i class="fa-solid fa-up-right-and-down-left-from-center text-[10px] text-sky-200"></i>
+        </button>
+
+        <!-- Trạng thái Mở rộng (Compact Card) -->
+        <div id="vau-converter-card">
+            <!-- Header Navy + Đồng hồ UTC + Thu nhỏ / Đóng -->
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2" style="background: linear-gradient(120deg, #071E3E 0%, #0F3E7A 100%); border-bottom: 2px solid #E5B95C;">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-7 h-7 rounded-lg bg-white/10 border border-[#E5B95C]/50 flex items-center justify-center text-[#FBE122] text-xs flex-shrink-0">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-white leading-tight truncate">Đổi Đơn Vị Hàng Không</div>
+                        <div class="text-[10px] font-mono font-bold text-[#FBE122] leading-tight" id="vau-conv-utc-live">UTC --:--</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <button type="button" onclick="minimizeAviationConverter()" title="Thu nhỏ góc màn hình" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xs transition-colors">
+                        <i class="fa-solid fa-minus"></i>
+                    </button>
+                    <button type="button" onclick="closeAviationConverter()" title="Đóng" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-rose-500/80 text-white flex items-center justify-center text-xs transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5 Tabs Nhanh -->
+            <div id="vau-converter-tabs" class="px-3 pt-2.5 pb-1.5 flex items-center gap-1 overflow-x-auto">
+                <button type="button" data-tab="alt" onclick="switchAviationConverterTab('alt')" class="vau-conv-tab active">Độ cao</button>
+                <button type="button" data-tab="dist" onclick="switchAviationConverterTab('dist')" class="vau-conv-tab">Cự ly</button>
+                <button type="button" data-tab="spd" onclick="switchAviationConverterTab('spd')" class="vau-conv-tab">Tốc độ</button>
+                <button type="button" data-tab="pres" onclick="switchAviationConverterTab('pres')" class="vau-conv-tab">Khí áp</button>
+                <button type="button" data-tab="temp" onclick="switchAviationConverterTab('temp')" class="vau-conv-tab">°C / UTC</button>
+            </div>
+
+            <!-- Nội dung từng tab -->
+            <div id="vau-converter-body" class="p-3 pt-1.5 space-y-2.5">
+                <!-- TAB 1: ĐỘ CAO -->
+                <div class="vau-conv-pane space-y-2" data-pane="alt">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">Feet (ft)</label>
+                            <input id="conv-alt-ft" type="number" step="any" placeholder="VD: 10000" oninput="convCalc('alt','ft',this.value)" class="vau-conv-input">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">Mét (m)</label>
+                            <input id="conv-alt-m" type="number" step="any" placeholder="VD: 3048" oninput="convCalc('alt','m',this.value)" class="vau-conv-input">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">Mực bay (Flight Level — FL)</label>
+                        <input id="conv-alt-fl" type="number" step="any" placeholder="VD: 100 (= 10,000 ft)" oninput="convCalc('alt','fl',this.value)" class="vau-conv-input">
+                    </div>
+                    <div class="flex items-center flex-wrap gap-1.5 pt-0.5">
+                        <span class="text-[10px] font-bold opacity-60">Nhanh:</span>
+                        <button type="button" onclick="convSetPreset('alt','ft',1000)" class="vau-conv-preset">1,000 ft</button>
+                        <button type="button" onclick="convSetPreset('alt','fl',100)" class="vau-conv-preset">FL100</button>
+                        <button type="button" onclick="convSetPreset('alt','fl',290)" class="vau-conv-preset">FL290</button>
+                        <button type="button" onclick="convSetPreset('alt','fl',350)" class="vau-conv-preset">FL350</button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: CỰ LY -->
+                <div class="vau-conv-pane hidden space-y-2" data-pane="dist">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">Hải lý (NM)</label>
+                            <input id="conv-dist-nm" type="number" step="any" placeholder="VD: 10" oninput="convCalc('dist','nm',this.value)" class="vau-conv-input">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">Kilômét (km)</label>
+                            <input id="conv-dist-km" type="number" step="any" placeholder="VD: 18.52" oninput="convCalc('dist','km',this.value)" class="vau-conv-input">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">Dặm bộ (Statute Mile — SM)</label>
+                        <input id="conv-dist-sm" type="number" step="any" placeholder="VD: 11.51" oninput="convCalc('dist','sm',this.value)" class="vau-conv-input">
+                    </div>
+                    <div class="flex items-center flex-wrap gap-1.5 pt-0.5">
+                        <span class="text-[10px] font-bold opacity-60">Nhanh:</span>
+                        <button type="button" onclick="convSetPreset('dist','nm',5)" class="vau-conv-preset">5 NM</button>
+                        <button type="button" onclick="convSetPreset('dist','nm',10)" class="vau-conv-preset">10 NM</button>
+                        <button type="button" onclick="convSetPreset('dist','nm',60)" class="vau-conv-preset">60 NM (1°)</button>
+                        <button type="button" onclick="convSetPreset('dist','nm',100)" class="vau-conv-preset">100 NM</button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: TỐC ĐỘ -->
+                <div class="vau-conv-pane hidden space-y-2" data-pane="spd">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">Knots (kt)</label>
+                            <input id="conv-spd-kt" type="number" step="any" placeholder="VD: 250" oninput="convCalc('spd','kt',this.value)" class="vau-conv-input">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">km/h</label>
+                            <input id="conv-spd-kmh" type="number" step="any" placeholder="VD: 463" oninput="convCalc('spd','kmh',this.value)" class="vau-conv-input">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">m/s (Tốc độ gió)</label>
+                        <input id="conv-spd-ms" type="number" step="any" placeholder="VD: 128.6" oninput="convCalc('spd','ms',this.value)" class="vau-conv-input">
+                    </div>
+                    <div class="flex items-center flex-wrap gap-1.5 pt-0.5">
+                        <span class="text-[10px] font-bold opacity-60">Nhanh:</span>
+                        <button type="button" onclick="convSetPreset('spd','kt',140)" class="vau-conv-preset">140 kt</button>
+                        <button type="button" onclick="convSetPreset('spd','kt',250)" class="vau-conv-preset">250 kt</button>
+                        <button type="button" onclick="convSetPreset('spd','kt',450)" class="vau-conv-preset">450 kt</button>
+                    </div>
+                </div>
+
+                <!-- TAB 4: KHÍ ÁP -->
+                <div class="vau-conv-pane hidden space-y-2" data-pane="pres">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">hPa / mbar (QNH)</label>
+                            <input id="conv-pres-hpa" type="number" step="any" placeholder="1013.25" oninput="convCalc('pres','hpa',this.value)" class="vau-conv-input">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">inHg (Altimeter)</label>
+                            <input id="conv-pres-inhg" type="number" step="any" placeholder="29.92" oninput="convCalc('pres','inhg',this.value)" class="vau-conv-input">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">mmHg</label>
+                        <input id="conv-pres-mmhg" type="number" step="any" placeholder="760" oninput="convCalc('pres','mmhg',this.value)" class="vau-conv-input">
+                    </div>
+                    <div class="flex items-center flex-wrap gap-1.5 pt-0.5">
+                        <span class="text-[10px] font-bold opacity-60">Chuẩn:</span>
+                        <button type="button" onclick="convSetPreset('pres','hpa',1013.25)" class="vau-conv-preset">ISA 1013.25 hPa</button>
+                        <button type="button" onclick="convSetPreset('pres','hpa',1000)" class="vau-conv-preset">1000 hPa</button>
+                    </div>
+                </div>
+
+                <!-- TAB 5: NHIỆT ĐỘ & GIỜ UTC -->
+                <div class="vau-conv-pane hidden space-y-2.5" data-pane="temp">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">Độ C (°C)</label>
+                            <input id="conv-temp-c" type="number" step="any" placeholder="15" oninput="convCalc('temp','c',this.value)" class="vau-conv-input">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase opacity-70 mb-1">Độ F (°F)</label>
+                            <input id="conv-temp-f" type="number" step="any" placeholder="59" oninput="convCalc('temp','f',this.value)" class="vau-conv-input">
+                        </div>
+                    </div>
+                    <div class="rounded-xl p-2.5 border border-[#CFE0F2]/80 bg-[#F2F7FD] dark:bg-black/20 space-y-1.5">
+                        <div class="flex items-center justify-between text-[11px] font-bold">
+                            <span class="text-[#14437E]">UTC (Zulu): <strong id="vau-conv-clock-utc" class="font-mono text-[#0A2E5C]">--:--:--</strong></span>
+                            <span class="text-[#9A6A16]">VN (+7): <strong id="vau-conv-clock-vn" class="font-mono text-[#0A2E5C]">--:--:--</strong></span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-0.5">
+                            <div>
+                                <label class="block text-[9px] font-bold uppercase opacity-70 mb-0.5">Đổi giờ UTC</label>
+                                <input id="conv-time-utc" type="time" value="00:00" oninput="convTimeCalc('utc')" class="vau-conv-input !py-1 !text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] font-bold uppercase opacity-70 mb-0.5">Giờ VN (UTC+7)</label>
+                                <input id="conv-time-vn" type="time" value="07:00" oninput="convTimeCalc('vn')" class="vau-conv-input !py-1 !text-xs">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ghi chú công thức nhanh -->
+                <div class="pt-1 border-t border-slate-200/70 flex items-center justify-between text-[10px] opacity-70">
+                    <span>1 NM = 1.852 km • 1 ft = 0.3048 m</span>
+                    <button type="button" onclick="minimizeAviationConverter()" class="font-bold text-[#154C8F] hover:underline">Thu nhỏ ↓</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
