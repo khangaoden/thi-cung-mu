@@ -1080,16 +1080,42 @@
             100% { opacity: 0; transform: scale(1.08); }
         }
         @keyframes tcoTridentCrossL {
-            0%, 20% { opacity: 0; transform: translate3d(-64px, 40px, 0) rotate(-42deg) scale(0.84); }
-            40% { opacity: 0.95; transform: translate3d(0, 0, 0) rotate(-32deg) scale(1.02); }
-            72% { opacity: 0.9; transform: translate3d(0, 0, 0) rotate(-32deg) scale(1); }
-            90%, 100% { opacity: 0; transform: translate3d(-18px, -12px, 0) rotate(-35deg) scale(1.05); }
+            0%, 14% { opacity: 0; transform: translate3d(-170px, 125px, 0) rotate(-58deg) scale(0.76); }
+            34% { opacity: 1; transform: translate3d(4px, -4px, 0) rotate(-40deg) scale(1.06); }
+            42% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-42deg) scale(1); }
+            74% { opacity: 0.96; transform: translate3d(0, 0, 0) rotate(-42deg) scale(1); }
+            92%, 100% { opacity: 0; transform: translate3d(-34px, -24px, 0) rotate(-46deg) scale(1.08); }
         }
         @keyframes tcoTridentCrossR {
-            0%, 20% { opacity: 0; transform: translate3d(64px, 40px, 0) rotate(42deg) scale(0.84); }
-            40% { opacity: 0.95; transform: translate3d(0, 0, 0) rotate(32deg) scale(1.02); }
-            72% { opacity: 0.9; transform: translate3d(0, 0, 0) rotate(32deg) scale(1); }
-            90%, 100% { opacity: 0; transform: translate3d(18px, -12px, 0) rotate(35deg) scale(1.05); }
+            0%, 14% { opacity: 0; transform: translate3d(170px, 125px, 0) rotate(58deg) scale(0.76); }
+            34% { opacity: 1; transform: translate3d(-4px, -4px, 0) rotate(40deg) scale(1.06); }
+            42% { opacity: 1; transform: translate3d(0, 0, 0) rotate(42deg) scale(1); }
+            74% { opacity: 0.96; transform: translate3d(0, 0, 0) rotate(42deg) scale(1); }
+            92%, 100% { opacity: 0; transform: translate3d(34px, -24px, 0) rotate(46deg) scale(1.08); }
+        }
+        @keyframes tcoClashFlash {
+            0%, 30% { opacity: 0; transform: scale(0.15) rotate(0deg); }
+            36% { opacity: 1; transform: scale(1.18) rotate(18deg); }
+            50% { opacity: 0.35; transform: scale(1.45) rotate(32deg); }
+            68%, 100% { opacity: 0; transform: scale(1.7) rotate(45deg); }
+        }
+        @keyframes tcoClashRingGold {
+            0%, 31% { opacity: 0; transform: scale(0.22); }
+            37% { opacity: 0.9; transform: scale(0.45); }
+            76% { opacity: 0; transform: scale(1.55); }
+            100% { opacity: 0; transform: scale(1.65); }
+        }
+        @keyframes tcoClashRingRed {
+            0%, 34% { opacity: 0; transform: scale(0.18); }
+            41% { opacity: 0.78; transform: scale(0.5); }
+            82% { opacity: 0; transform: scale(1.75); }
+            100% { opacity: 0; transform: scale(1.85); }
+        }
+        @keyframes tcoClashSparks {
+            0%, 31% { opacity: 0; transform: scale(0.32) rotate(-12deg); }
+            38% { opacity: 1; transform: scale(0.95) rotate(0deg); }
+            64% { opacity: 0.55; transform: scale(1.32) rotate(8deg); }
+            84%, 100% { opacity: 0; transform: scale(1.52) rotate(14deg); }
         }
         .tco-vau-radar {
             position: absolute;
@@ -1107,8 +1133,8 @@
         }
         .tco-mu-tridents {
             position: absolute;
-            width: min(460px, 88vw);
-            height: min(460px, 88vw);
+            width: min(520px, 92vw);
+            height: min(520px, 92vw);
             pointer-events: none;
             z-index: 2;
             display: flex;
@@ -1117,12 +1143,45 @@
         }
         .tco-trident-svg {
             position: absolute;
-            width: 132px;
-            height: 330px;
+            width: 152px;
+            height: 400px;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 6px 16px rgba(218, 41, 28, 0.35));
+        }
+        .tco-trident-svg.left { animation: tcoTridentCrossL 1020ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .tco-trident-svg.right { animation: tcoTridentCrossR 1020ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .tco-clash-ring {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 9999px;
+            pointer-events: none;
             will-change: transform, opacity;
         }
-        .tco-trident-svg.left { animation: tcoTridentCrossL 960ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .tco-trident-svg.right { animation: tcoTridentCrossR 960ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .tco-clash-ring.r1 {
+            border: 2.5px solid rgba(251, 225, 34, 0.85);
+            animation: tcoClashRingGold 1020ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tco-clash-ring.r2 {
+            border: 2px solid rgba(218, 41, 28, 0.85);
+            animation: tcoClashRingRed 1020ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tco-clash-flash {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: tcoClashFlash 1020ms ease-out forwards;
+        }
+        .tco-clash-sparks {
+            position: absolute;
+            width: 440px;
+            height: 440px;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: tcoClashSparks 1020ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
         @keyframes tcoSheenPass {
             0%, 34% { transform: translate3d(-140%, 0, 0) skewX(-22deg); opacity: 0; }
             48% { opacity: 0.55; }
@@ -16402,25 +16461,66 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                         </g>
                    </svg>`
                 : `<div class="tco-mu-tridents" aria-hidden="true">
-                        <svg class="tco-trident-svg left" viewBox="0 0 64 160" fill="none">
-                            <defs>
-                                <linearGradient id="tcoTridMetalL" x1="0" y1="0" x2="64" y2="160" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#FFE87C"/>
-                                    <stop offset="48%" stop-color="#DA291C"/>
-                                    <stop offset="100%" stop-color="#4A070B"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M9 40V22L4 17.5L13 4L22 17.5L17.5 22V40H27.5V20L23 15.5L32 2L41 15.5L36.5 20V40H46.5V22L42 17.5L51 4L60 17.5L55 22V52H36.5V152A4.5 4.5 0 0 1 27.5 152V52H9Z" fill="url(#tcoTridMetalL)" fill-opacity="0.88" stroke="#FBE122" stroke-opacity="0.55" stroke-width="1.2"/>
+                        <!-- Dual impact shockwave rings -->
+                        <div class="tco-clash-ring r1"></div>
+                        <div class="tco-clash-ring r2"></div>
+                        <!-- Radial forged sparks burst on clash -->
+                        <svg class="tco-clash-sparks" viewBox="0 0 440 440" fill="none">
+                            <line x1="220" y1="74" x2="220" y2="28" stroke="#FFE87C" stroke-width="2.6" stroke-linecap="round"/>
+                            <line x1="220" y1="366" x2="220" y2="412" stroke="#FFE87C" stroke-width="2.6" stroke-linecap="round"/>
+                            <line x1="74" y1="220" x2="28" y2="220" stroke="#DA291C" stroke-width="2.6" stroke-linecap="round"/>
+                            <line x1="366" y1="220" x2="412" y2="220" stroke="#DA291C" stroke-width="2.6" stroke-linecap="round"/>
+                            <line x1="118" y1="118" x2="84" y2="84" stroke="#FBE122" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="322" y1="118" x2="356" y2="84" stroke="#FBE122" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="118" y1="322" x2="84" y2="356" stroke="#FF6B4A" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="322" y1="322" x2="356" y2="356" stroke="#FF6B4A" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="152" cy="76" r="3" fill="#FFE87C"/>
+                            <circle cx="308" cy="88" r="2.5" fill="#FBE122"/>
+                            <circle cx="92" cy="272" r="2.8" fill="#FF6B4A"/>
+                            <circle cx="352" cy="264" r="3" fill="#FFE87C"/>
                         </svg>
-                        <svg class="tco-trident-svg right" viewBox="0 0 64 160" fill="none">
+                        <!-- 4-point metallic clash star flare -->
+                        <svg class="tco-clash-flash" viewBox="0 0 220 220" fill="none">
                             <defs>
-                                <linearGradient id="tcoTridMetalR" x1="64" y1="0" x2="0" y2="160" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#FFE87C"/>
-                                    <stop offset="48%" stop-color="#DA291C"/>
-                                    <stop offset="100%" stop-color="#4A070B"/>
+                                <radialGradient id="tcoFlareGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#FFF7C2" stop-opacity="1"/>
+                                    <stop offset="35%" stop-color="#FBE122" stop-opacity="0.72"/>
+                                    <stop offset="70%" stop-color="#DA291C" stop-opacity="0.24"/>
+                                    <stop offset="100%" stop-color="#DA291C" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="110" cy="110" r="88" fill="url(#tcoFlareGlow)"/>
+                            <path d="M110 14 L120 98 L206 110 L120 122 L110 206 L100 122 L14 110 L100 98 Z" fill="#FFF7C2" fill-opacity="0.92"/>
+                        </svg>
+                        <!-- Left Forged Devil Trident (Crossed -42deg) -->
+                        <svg class="tco-trident-svg left" viewBox="0 0 120 320" fill="none">
+                            <defs>
+                                <linearGradient id="tcoTridMetalL" x1="15" y1="10" x2="105" y2="310" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFF3A8"/>
+                                    <stop offset="28%" stop-color="#FBE122"/>
+                                    <stop offset="56%" stop-color="#DA291C"/>
+                                    <stop offset="100%" stop-color="#58080D"/>
                                 </linearGradient>
                             </defs>
-                            <path d="M9 40V22L4 17.5L13 4L22 17.5L17.5 22V40H27.5V20L23 15.5L32 2L41 15.5L36.5 20V40H46.5V22L42 17.5L51 4L60 17.5L55 22V52H36.5V152A4.5 4.5 0 0 1 27.5 152V52H9Z" fill="url(#tcoTridMetalR)" fill-opacity="0.88" stroke="#FBE122" stroke-opacity="0.55" stroke-width="1.2"/>
+                            <!-- Main sculpted devil trident silhouette -->
+                            <path d="M60 6 L73 36 L65 33 L65 96 L84 96 C92 96 96 90 96 80 L96 48 L86 52 L103 20 L114 54 L105 49 L105 84 C105 102 95 110 78 110 L66 110 L66 122 L76 128 L66 134 L65 294 L60 314 L55 294 L54 134 L44 128 L54 122 L54 110 L42 110 C25 110 15 102 15 84 L15 49 L6 54 L17 20 L34 52 L24 48 L24 80 C24 90 28 96 36 96 L55 96 L55 33 L47 36 Z" fill="url(#tcoTridMetalL)" stroke="#FFE87C" stroke-opacity="0.82" stroke-width="1.6" stroke-linejoin="round"/>
+                            <!-- Specular metallic spine highlight -->
+                            <line x1="60" y1="18" x2="60" y2="296" stroke="#FFF7C2" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+                            <circle cx="60" cy="128" r="4.2" fill="#FFF3A8" stroke="#DA291C" stroke-width="1.4"/>
+                        </svg>
+                        <!-- Right Forged Devil Trident (Crossed +42deg) -->
+                        <svg class="tco-trident-svg right" viewBox="0 0 120 320" fill="none">
+                            <defs>
+                                <linearGradient id="tcoTridMetalR" x1="105" y1="10" x2="15" y2="310" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFF3A8"/>
+                                    <stop offset="28%" stop-color="#FBE122"/>
+                                    <stop offset="56%" stop-color="#DA291C"/>
+                                    <stop offset="100%" stop-color="#58080D"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M60 6 L73 36 L65 33 L65 96 L84 96 C92 96 96 90 96 80 L96 48 L86 52 L103 20 L114 54 L105 49 L105 84 C105 102 95 110 78 110 L66 110 L66 122 L76 128 L66 134 L65 294 L60 314 L55 294 L54 134 L44 128 L54 122 L54 110 L42 110 C25 110 15 102 15 84 L15 49 L6 54 L17 20 L34 52 L24 48 L24 80 C24 90 28 96 36 96 L55 96 L55 33 L47 36 Z" fill="url(#tcoTridMetalR)" stroke="#FFE87C" stroke-opacity="0.82" stroke-width="1.6" stroke-linejoin="round"/>
+                            <line x1="60" y1="18" x2="60" y2="296" stroke="#FFF7C2" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+                            <circle cx="60" cy="128" r="4.2" fill="#FFF3A8" stroke="#DA291C" stroke-width="1.4"/>
                         </svg>
                    </div>`;
 
@@ -16455,7 +16555,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             _themeCinemaTimer = setTimeout(() => {
                 if (overlay.parentNode) overlay.remove();
                 _themeCinemaTimer = null;
-            }, 990);
+            }, 1050);
         }
 
         function toggleWebTheme(ev) {
