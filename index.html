@@ -2025,6 +2025,115 @@
                 animation: none !important;
             }
         }
+        /* =====================================================================
+           EFFECTS #2, #4, #5 (DUAL-THEME: MU BROADCAST + VAU FLIGHT DECK HUD)
+           ===================================================================== */
+        /* #4: Periodic Metallic Shimmer across MU | VAA header logos (every 7s) */
+        .brand-shimmer-wrap {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            padding: 2px 4px;
+        }
+        .brand-shimmer-wrap::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            bottom: -20%;
+            left: -60%;
+            width: 42%;
+            pointer-events: none;
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 245, 196, 0.36) 46%, rgba(251, 225, 34, 0.22) 54%, transparent 100%);
+            transform: skewX(-22deg) translate3d(-100%, 0, 0);
+            animation: brandLogoShimmer 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+            will-change: transform, opacity;
+        }
+        html.theme-vau .brand-shimmer-wrap::after {
+            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.65) 45%, rgba(229, 185, 92, 0.28) 55%, transparent 100%);
+        }
+        @keyframes brandLogoShimmer {
+            0%, 82% { transform: skewX(-22deg) translate3d(-120%, 0, 0); opacity: 0; }
+            86% { opacity: 1; }
+            96% { transform: skewX(-22deg) translate3d(440%, 0, 0); opacity: 0.9; }
+            100% { transform: skewX(-22deg) translate3d(480%, 0, 0); opacity: 0; }
+        }
+        /* #2: Question Transition — MU Broadcast 3D Skew-Slide & VAU HUD Radar Scanline */
+        @keyframes muBroadcastQSlide {
+            0% { opacity: 0; transform: translate3d(20px, 0, 0) skewX(-2deg); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
+        }
+        @keyframes vauHudQReveal {
+            0% { opacity: 0.25; transform: translate3d(0, 6px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes vauHudScanBeam {
+            0% { transform: translate3d(0, -10%, 0); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 0.85; }
+            100% { transform: translate3d(0, 100%, 0); opacity: 0; }
+        }
+        .mu-question-slide {
+            position: relative;
+            overflow: hidden;
+            animation: muBroadcastQSlide 280ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+            will-change: transform, opacity;
+        }
+        html.theme-vau .mu-question-slide {
+            animation: vauHudQReveal 300ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        }
+        .vau-hud-scanline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 100%;
+            pointer-events: none;
+            z-index: 25;
+            overflow: hidden;
+        }
+        .vau-hud-scanline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 28px;
+            background: linear-gradient(180deg, rgba(14, 165, 233, 0) 0%, rgba(14, 165, 233, 0.16) 72%, rgba(2, 132, 199, 0.65) 95%, rgba(229, 185, 92, 0.9) 100%);
+            animation: vauHudScanBeam 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+        /* #5: Quick Launch Hero Floodlight / Horizon Beam (0.85s) */
+        .hero-launch-beam {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 6;
+            overflow: hidden;
+        }
+        .hero-launch-beam::after {
+            content: '';
+            position: absolute;
+            top: -30%;
+            bottom: -30%;
+            left: -35%;
+            width: 34%;
+            opacity: 0;
+            background: linear-gradient(108deg, transparent 0%, rgba(218, 41, 28, 0.24) 36%, rgba(251, 225, 34, 0.34) 50%, rgba(218, 41, 28, 0.16) 64%, transparent 100%);
+            transform: skewX(-18deg) translate3d(-120%, 0, 0);
+            will-change: transform, opacity;
+        }
+        html.theme-vau .hero-launch-beam::after {
+            background: linear-gradient(108deg, transparent 0%, rgba(2, 132, 199, 0.16) 36%, rgba(255, 255, 255, 0.55) 50%, rgba(229, 185, 92, 0.24) 64%, transparent 100%);
+        }
+        .hero-launch-beam.active::after {
+            animation: heroFloodlightSweep 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes heroFloodlightSweep {
+            0% { transform: skewX(-18deg) translate3d(-110%, 0, 0); opacity: 0; }
+            18% { opacity: 1; }
+            82% { opacity: 0.9; }
+            100% { transform: skewX(-18deg) translate3d(420%, 0, 0); opacity: 0; }
+        }
         /* Replace heavy black cover gradient with airy navy-glass vignette so aviation photos stay bright & vivid */
         html.theme-vau #view-home .aspect-\[16\/9\] > div[style*="linear-gradient"] {
             background: linear-gradient(to top, rgba(10, 46, 92, 0.36) 0%, rgba(10, 46, 92, 0.08) 42%, rgba(10, 46, 92, 0.0) 100%) !important;
@@ -2999,7 +3108,7 @@
             <div class="h-[3px] w-full mu-energy-bar"></div>
             <div class="px-2.5 sm:px-6 h-14 sm:h-[68px] flex items-center justify-between gap-1.5 sm:gap-3">
             <!-- Logo CLB + Logo VAA (Minimalist Header) -->
-            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            <div class="brand-shimmer-wrap flex items-center gap-2 sm:gap-3 flex-shrink-0">
                 <label for="custom-logo-input" title="Bấm để tải lên Logo CLB từ máy của bạn" class="relative cursor-pointer group flex-shrink-0">
                     <img id="navbar-logo" src="" alt="Manchester United Crest" class="h-[42px] w-[42px] sm:h-[52px] sm:w-[52px] object-contain drop-shadow-md group-hover:scale-105 transition-transform">
                     <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-mu-red text-white text-[9px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow">
@@ -3080,6 +3189,7 @@
             <div class="relative w-full overflow-hidden border-b border-mu-border bg-mu-black">
                 <!-- Ảnh nền trang chủ căn chỉnh trọng tâm rõ nét -->
                 <img id="hero-banner-img" src="" alt="Manchester United Hero Banner" class="absolute inset-0 w-full h-full object-cover object-[center_20%] transition-transform duration-700">
+                <div id="hero-launch-beam" class="hero-launch-beam" aria-hidden="true"></div>
                 
                 <!-- Lớp phủ Gradient tối tăng độ tương phản -->
                 <div class="absolute inset-0" style="background: linear-gradient(to top, #0D0D0D 8%, rgba(13,13,13,0.84) 55%, rgba(13,13,13,0.62) 100%);"></div>
@@ -14051,8 +14161,16 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         function triggerQuestionSlide(el) {
             if (!el) return;
             el.classList.remove('mu-question-slide');
+            const oldScan = el.querySelector('.vau-hud-scanline');
+            if (oldScan) oldScan.remove();
             void el.offsetWidth;
             el.classList.add('mu-question-slide');
+            if (document.documentElement.classList.contains('theme-vau')) {
+                const scan = document.createElement('div');
+                scan.className = 'vau-hud-scanline';
+                el.appendChild(scan);
+                setTimeout(() => { if (scan.parentNode) scan.remove(); }, 380);
+            }
         }
 
         function animateNumberValue(el, fromVal, toVal, durationMs, formatter) {
@@ -18976,12 +19094,42 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 const gate = document.getElementById('visitor-verify-gate');
                 if (gate) gate.classList.add('hidden');
                 document.body.style.overflow = '';
+                if (typeof triggerHeroLaunchReveal === 'function') triggerHeroLaunchReveal();
             };
 
+            function triggerHeroLaunchReveal() {
+                const beam = document.getElementById('hero-launch-beam');
+                if (beam) {
+                    beam.classList.remove('active');
+                    void beam.offsetWidth;
+                    beam.classList.add('active');
+                }
+                if (typeof updateGlobalStats === 'function' && typeof animateNumberValue === 'function') {
+                    const st = updateGlobalStats();
+                    const cEl = document.getElementById('hero-stat-courses');
+                    const qEl = document.getElementById('hero-stat-questions');
+                    const pEl = document.getElementById('hero-stat-progress');
+                    if (cEl && st.totalCourses) animateNumberValue(cEl, 0, st.totalCourses, 680, v => String(Math.round(v)));
+                    if (qEl && st.totalQuestions) animateNumberValue(qEl, 0, st.totalQuestions, 820, v => String(Math.round(v)));
+                    if (pEl) animateNumberValue(pEl, 0, st.progressPercent || 0, 720, v => `${Math.round(v)}%`);
+                }
+            }
+            window.triggerHeroLaunchReveal = triggerHeroLaunchReveal;
+
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', showGateIfNeeded);
+                document.addEventListener('DOMContentLoaded', () => {
+                    showGateIfNeeded();
+                    const gate = document.getElementById('visitor-verify-gate');
+                    if (!gate || gate.classList.contains('hidden')) {
+                        setTimeout(triggerHeroLaunchReveal, 120);
+                    }
+                });
             } else {
                 showGateIfNeeded();
+                const gate = document.getElementById('visitor-verify-gate');
+                if (!gate || gate.classList.contains('hidden')) {
+                    setTimeout(triggerHeroLaunchReveal, 120);
+                }
             }
         })();
     </script>
