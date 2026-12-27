@@ -2004,6 +2004,27 @@
         html.theme-vau .mu-tactile-btn:active {
             transform: translateY(0) scale(0.975);
         }
+        /* #3: Aero Stagger Reveal (Thẻ môn học, thẻ chương & khối tài liệu trượt lên đuổi nhịp 35ms riêng nền VAU) */
+        @keyframes vauAeroStaggerIn {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 18px, 0) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+        html.theme-vau .vau-aero-reveal {
+            animation: vauAeroStaggerIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(var(--vau-stagger, 0) * 35ms);
+            will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html.theme-vau .vau-aero-reveal {
+                animation: none !important;
+            }
+        }
         /* Replace heavy black cover gradient with airy navy-glass vignette so aviation photos stay bright & vivid */
         html.theme-vau #view-home .aspect-\[16\/9\] > div[style*="linear-gradient"] {
             background: linear-gradient(to top, rgba(10, 46, 92, 0.36) 0%, rgba(10, 46, 92, 0.08) 42%, rgba(10, 46, 92, 0.0) 100%) !important;
@@ -18445,6 +18466,51 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 return res;
             };
         }
+
+        // =========================================================================
+        // VAU AERO STAGGER REVEAL (Nhịp đuổi 35ms cho thẻ môn học, chương & tài liệu)
+        // =========================================================================
+        (function initVauAeroStagger() {
+            function tagStagger(nodes) {
+                if (!document.documentElement.classList.contains('theme-vau')) return;
+                Array.from(nodes || []).forEach((el, idx) => {
+                    el.classList.remove('vau-aero-reveal');
+                    el.style.setProperty('--vau-stagger', String(Math.min(idx, 9)));
+                    void el.offsetWidth;
+                    el.classList.add('vau-aero-reveal');
+                });
+            }
+
+            const _origRenderHome = window.renderHomeCourses;
+            if (typeof _origRenderHome === 'function') {
+                window.renderHomeCourses = function (...args) {
+                    const res = _origRenderHome.apply(this, args);
+                    const cards = document.querySelectorAll('#view-home .group.rounded-2xl.overflow-hidden');
+                    tagStagger(cards);
+                    return res;
+                };
+            }
+
+            const _origRenderCourse = window.renderCourseDetail;
+            if (typeof _origRenderCourse === 'function') {
+                window.renderCourseDetail = function (...args) {
+                    const res = _origRenderCourse.apply(this, args);
+                    const items = document.querySelectorAll('#chapters-list > div');
+                    tagStagger(items);
+                    return res;
+                };
+            }
+
+            const _origRenderTactics = window.renderTacticsCheatSheet;
+            if (typeof _origRenderTactics === 'function') {
+                window.renderTacticsCheatSheet = function (...args) {
+                    const res = _origRenderTactics.apply(this, args);
+                    const blocks = document.querySelectorAll('#tactics-sheet-container > div');
+                    tagStagger(blocks);
+                    return res;
+                };
+            }
+        })();
 
         // =========================================================================
         // AVIATION UNIT CONVERTER (Floating + Minimizable — dùng xuyên suốt mọi màn)
