@@ -1899,6 +1899,43 @@
             transform: translateY(-2px) scale(1.02);
             box-shadow: 0 16px 32px -6px rgba(10, 46, 92, 0.65);
         }
+        /* =====================================================================
+           VISITOR VERIFICATION GATE (Xác minh Họ & Tên trên thiết bị mới)
+           ===================================================================== */
+        #visitor-verify-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 220;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: radial-gradient(circle at 50% 25%, rgba(218, 41, 28, 0.16), rgba(7, 7, 10, 0.96) 65%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        #visitor-verify-gate.hidden {
+            display: none !important;
+        }
+        #visitor-verify-card {
+            width: min(440px, 100%);
+            border-radius: 22px;
+            background: linear-gradient(180deg, #15161D 0%, #0D0E13 100%);
+            border: 1.5px solid rgba(251, 225, 34, 0.35);
+            box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(218, 41, 28, 0.25);
+            overflow: hidden;
+            animation: convPopIn 280ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes vvShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .vv-shake {
+            animation: vvShake 340ms ease-in-out;
+        }
         @keyframes vauFlightPathDrift {
             0% { stroke-dashoffset: 0; }
             100% { stroke-dashoffset: -52; }
@@ -18578,7 +18615,369 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 }
             };
         })();
+        // =========================================================================
+        // VISITOR VERIFICATION GATE + ANTI-NICKNAME/PROFANITY + GOOGLE SHEET LOG
+        // =========================================================================
+        const VISITOR_VERIFY_STORAGE_KEY = 'mu_vau_visitor_verified_v1';
+        // Dán URL Web App từ Google Apps Script vào dòng dưới để tự động ghi về Google Sheet:
+        const VISITOR_SHEET_WEBHOOK_URL = '';
+
+        (function initVisitorVerificationGate() {
+            // Danh sách Họ Việt Nam phổ biến (có dấu & biến thể chuẩn)
+            const VN_SURNAMES = new Set([
+                'nguyễn','trần','lê','phạm','hoàng','huỳnh','phan','vũ','võ','đặng','bùi','đỗ','hồ','ngô','dương','lý',
+                'đinh','đào','đoàn','trương','lương','mai','cao','lâm','trịnh','tạ','hà','tăng','châu','quách','thái','tô',
+                'chu','tống','phùng','vương','từ','nghiêm','doãn','mạc','la','khổng','kiều','lục','thạch','danh','sơn','kim',
+                'thân','quàng','lò','sầm','vi','nông','bế','triệu','chử','cù','đàm','đậu','hứa','khúc','khuất','lã','lưu',
+                'mã','mẫn','nhan','ninh','ông','phí','phó','quản','sử','tán','tiêu','trình','trưng','uông','văn','viên',
+                'bạch','bảo','biện','cấn','cát','chế','cổ','công','cung','diệp','doanh','dư','đan','đổng','giang','giáp',
+                'hàn','hầu','hình','hoa','hồng','kha','khưu','kiện','lại','lăng','lữ','mạch','ngụy','nhâm','nhữ','ôn',
+                'quế','sái','sư','tào','thang','thành','thiều','thôi','tiền','tôn','trác','trang','triều','tư','tưởng',
+                'ung','vạn','xà','yến','âu','bành','bá','bồ','cam','cảnh','cầu','chiêm','cung','dã','đại','đầu','điền',
+                'đoạn','đồng','đường','gia','hán','hi','hùng','hướng','khang','khoa','khương','lạc','lê','liên','liễu',
+                'long','lư','mạnh','mâu','ngạc','ngân','nghị','nghi','ngọ','ngưu','nhị','nông','phương','quảng','sĩ',
+                'tất','thạch','thẩm','thập','thế','thi','thịnh','thủy','thượng','tích','tiết','tịnh','tòng','trà','trác',
+                'trầm','trọng','từ','tuyên','ứng','vũ','vưu','xuân','y'
+            ]);
+
+            // Những họ bắt buộc phải có dấu tiếng Việt (nếu gõ không dấu -> nhắc gõ có dấu)
+            const ACCENT_REQUIRED_SURNAMES_ASCII = new Set([
+                'nguyen','tran','le','pham','hoang','huynh','vu','vo','dang','bui','do','ho','ngo','duong','ly',
+                'dinh','dao','doan','truong','luong','trinh','ta','ha','tang','chau','quach','thai','to','tong',
+                'phung','vuong','tu','nghiem','doan','mac','khong','kieu','luc','thach','son','than','quang','lo',
+                'sam','nong','be','trieu','chu','cu','dam','dau','hua','khuc','khuat','la','luu','ma','man','ong',
+                'phi','pho','quan','su','tan','tieu','trinh','trung','uong','van','vien','bach','bao','bien','can',
+                'cat','che','co','cong','diep','du','dan','dong','giap','han','hau','hinh','hong','khuu','kien',
+                'lai','lang','lu','mach','nguy','nham','nhu','on','que','sai','tao','thanh','thieu','thoi','tien',
+                'ton','trac','trieu','tuong','van','xa','yen'
+            ]);
+
+            // Từ khóa thô tục, bậy bạ, chửi thề (đã bỏ dấu để bắt mọi biến thể)
+            const PROFANITY_LIST = [
+                'dm','dmm','dcm','dkm','vcl','vl','cc','cl','cmm','clmm','clgt','vkl','wtf','stfu',
+                'lon','cac','buoi','dai','deo','dit','cut','cho','pho','cave','dam','sex','porn','xxx',
+                'fuck','shit','bitch','dick','pussy','cock','slut','whore','cunt','bastard','idiot','stupid',
+                'ngu','dien','khung','khon','rac','ban','thoi','hen','nhuc','nham','xam','bua',
+                'occho','sucvat','duma','dume','conme','bome','memay','bomay','chamay','ongnoi','banoi',
+                'daubuoi','concac','cailon','vailon','vaicac','matday','vohoc','matnet','bodo','baque','cali'
+            ];
+
+            // Từ khóa biệt danh, tên giả, meme, tên cầu thủ / nhân vật hư cấu
+            const NICKNAME_BLOCKLIST = [
+                'admin','administrator','test','testing','tester','user','guest','demo','root','system','null','undefined',
+                'abc','xyz','asdf','qwer','zxcv','haha','hihi','hehe','huhu','hoho','kaka','keke','lol','lmao','rofl',
+                'bruh','bro','pro','vip','king','queen','boss','god','lord','devil','angel','shadow','dark','light',
+                'hacker','anonymous','unknown','nobody','noname','unnamed','fake','clone','spam','bot','ai','gpt','gemini',
+                'ronaldo','messi','neymar','mbappe','haaland','bruno','rashford','pogba','rooney','beckham','cantona',
+                'ferguson','amorim','tenhag','manutd','manchester','united','quydo','skibidi','sigma','rizz','gyatt',
+                'khongten','andanh','nguoilaa','nguoila','vodanh','sinhvien','hocsinh','giaovien','deptrai','xinhgai',
+                'sieunhan','sieusao','daica','trum','chuate','soicodoc','cauvang','thangbom','bena','gacon','meocon',
+                'gaucon','boy','girl','baby','babe','cute','kute','cool','hotboy','hotgirl','badboy','goodboy','fuckboy',
+                'nguoi','ten','hovaten','ho va ten','nhapten','hello','world','hi','alo','ok','oke','okay'
+            ];
+
+            // Từ mở đầu kiểu biệt danh (không phải họ hợp lệ nhưng chặn rõ lý do)
+            const NICKNAME_PREFIXES = new Set([
+                'bé','be','anh','em','chú','chu','cô','co','bác','bac','thằng','thang','con','đại','dai','trùm','trum',
+                'thánh','thanh','chúa','chua','quỷ','quy','sói','soi','mèo','meo','gấu','gau','gà','ga','vịt','vit',
+                'heo','lợn','khỉ','khi','rồng','rong','cọp','cop','ông','bà','ba','cậu','cau','mợ','mo','chị','chi'
+            ]);
+
+            function stripAccents(str) {
+                return String(str || '')
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/đ/g, 'd')
+                    .replace(/Đ/g, 'D')
+                    .toLowerCase();
+            }
+
+            function hasVietnameseVowel(word) {
+                return /[aeiouyăâêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i.test(word);
+            }
+
+            function toTitleCaseVN(str) {
+                return str.trim().replace(/\s+/g, ' ').split(' ').map(w => {
+                    if (!w) return '';
+                    return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+                }).join(' ');
+            }
+
+            function validateVisitorFullName(rawInput) {
+                const cleaned = String(rawInput || '').trim().replace(/\s+/g, ' ');
+                if (!cleaned) {
+                    return { ok: false, reason: 'Vui lòng nhập đầy đủ Họ và Tên của bạn.' };
+                }
+                if (cleaned.length < 5 || cleaned.length > 42) {
+                    return { ok: false, reason: 'Họ và Tên phải từ 5 đến 42 ký tự.' };
+                }
+                // Chỉ chấp nhận chữ cái tiếng Việt và khoảng trắng (không số, không ký tự đặc biệt/emoji)
+                if (!/^[A-Za-zÀ-ỹĐđ\s]+$/.test(cleaned)) {
+                    return { ok: false, reason: 'Họ và Tên không được chứa số, ký tự đặc biệt hoặc biểu tượng.' };
+                }
+
+                const words = cleaned.split(' ');
+                if (words.length < 2 || words.length > 5) {
+                    return { ok: false, reason: 'Vui lòng nhập đầy đủ Họ và Tên thật (từ 2 đến 5 từ, VD: Nguyễn Văn An).' };
+                }
+
+                const lowerWords = words.map(w => w.toLowerCase());
+                const asciiWords = words.map(w => stripAccents(w));
+                const joinedAscii = asciiWords.join('');
+                const spacedAscii = asciiWords.join(' ');
+
+                // Chặn từ ngữ thô tục / bậy bạ (cả theo từng từ lẫn ghép liền)
+                for (const bad of PROFANITY_LIST) {
+                    if (asciiWords.includes(bad)) {
+                        return { ok: false, reason: 'Từ chối truy cập: Tên chứa từ ngữ không phù hợp. Vui lòng nhập Họ và Tên thật.' };
+                    }
+                    if (bad.length >= 4 && (joinedAscii.includes(bad) || spacedAscii.includes(bad))) {
+                        return { ok: false, reason: 'Từ chối truy cập: Tên chứa từ ngữ không phù hợp. Vui lòng nhập Họ và Tên thật.' };
+                    }
+                }
+
+                // Chặn biệt danh / tên giả / meme / test
+                for (const nick of NICKNAME_BLOCKLIST) {
+                    if (asciiWords.includes(nick) || joinedAscii === nick || spacedAscii === nick) {
+                        return { ok: false, reason: 'Từ chối truy cập: Không chấp nhận biệt danh, tên nhân vật hoặc tên giả. Vui lòng nhập Họ và Tên thật.' };
+                    }
+                }
+
+                // Kiểm tra từng từ hợp lệ theo âm tiết tiếng Việt
+                for (let i = 0; i < words.length; i++) {
+                    const w = lowerWords[i];
+                    const a = asciiWords[i];
+                    if (w.length > 7) {
+                        return { ok: false, reason: `Từ "${words[i]}" không đúng cấu trúc tên tiếng Việt. Vui lòng nhập Họ và Tên thật.` };
+                    }
+                    if (w.length < 2 && !(i === words.length - 1 && (w === 'ý' || w === 'y'))) {
+                        return { ok: false, reason: 'Không viết tắt Họ, Tên đệm hoặc Tên. Vui lòng nhập đầy đủ.' };
+                    }
+                    if (!hasVietnameseVowel(w)) {
+                        return { ok: false, reason: `Từ "${words[i]}" không hợp lệ. Vui lòng nhập Họ và Tên thật.` };
+                    }
+                    if (/(.)\1\1/i.test(a)) {
+                        return { ok: false, reason: 'Tên không hợp lệ (chứa ký tự lặp bất thường).' };
+                    }
+                    // Chặn phụ âm đầu không tồn tại trong tiếng Việt (VD: f, j, w, z)
+                    if (/[fjwz]/i.test(a)) {
+                        return { ok: false, reason: 'Vui lòng nhập Họ và Tên tiếng Việt hợp lệ (không dùng tên nước ngoài/biệt danh).' };
+                    }
+                }
+
+                // Chặn lặp từ giống hệt nhau (VD: "Nguyễn Nguyễn", "An An An")
+                if (asciiWords[0] === asciiWords[1] || (words.length >= 3 && asciiWords[1] === asciiWords[2])) {
+                    return { ok: false, reason: 'Họ và Tên không hợp lệ (không được lặp từ giống nhau).' };
+                }
+
+                // Kiểm tra Họ (từ đầu tiên)
+                const firstWordLower = lowerWords[0];
+                const firstWordAscii = asciiWords[0];
+                if (!VN_SURNAMES.has(firstWordLower)) {
+                    if (ACCENT_REQUIRED_SURNAMES_ASCII.has(firstWordAscii)) {
+                        return { ok: false, reason: `Vui lòng gõ Họ và Tên có dấu tiếng Việt đầy đủ (VD: Huỳnh Phúc Khang).` };
+                    }
+                    if (NICKNAME_PREFIXES.has(firstWordLower) || NICKNAME_PREFIXES.has(firstWordAscii)) {
+                        return { ok: false, reason: 'Từ chối truy cập: Không sử dụng biệt danh hoặc xưng hô thay cho Họ.' };
+                    }
+                    return { ok: false, reason: `Họ "${words[0]}" không nằm trong danh sách họ tiếng Việt chuẩn. Vui lòng nhập đúng Họ và Tên thật có dấu.` };
+                }
+
+                // Kiểm tra có dấu tiếng Việt hợp lý (nếu toàn bộ tên > 2 từ mà hoàn toàn không có dấu nào -> nhắc gõ có dấu)
+                const hasAnyAccent = /[À-ỹĐđ]/.test(cleaned);
+                const naturallyUnaccentedSurnames = new Set(['phan','mai','cao','lam','la','vi','kim','giang','hoa','kha','cam','gia','hi','khang','khoa','long','nghi','thi','xuân']);
+                if (!hasAnyAccent && !naturallyUnaccentedSurnames.has(firstWordLower)) {
+                    return { ok: false, reason: 'Vui lòng nhập Họ và Tên có dấu tiếng Việt đầy đủ.' };
+                }
+
+                return { ok: true, formattedName: toTitleCaseVN(cleaned) };
+            }
+
+            function getOrCreateDeviceId() {
+                const key = 'mu_vau_device_uid_v1';
+                let uid = '';
+                try { uid = localStorage.getItem(key) || ''; } catch (e) {}
+                if (!uid) {
+                    uid = 'DEV-' + Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Date.now().toString(36).toUpperCase().slice(-4);
+                    try { localStorage.setItem(key, uid); } catch (e) {}
+                }
+                return uid;
+            }
+
+            function getDeviceSummary() {
+                const ua = navigator.userAgent || '';
+                let os = 'Khác';
+                if (/Android/i.test(ua)) os = 'Android';
+                else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+                else if (/Windows/i.test(ua)) os = 'Windows';
+                else if (/Mac OS X/i.test(ua)) os = 'macOS';
+                else if (/Linux/i.test(ua)) os = 'Linux';
+
+                let browser = 'Trình duyệt khác';
+                if (/Edg\//i.test(ua)) browser = 'Edge';
+                else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = 'Chrome';
+                else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = 'Safari';
+                else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+
+                const scr = `${window.screen?.width || 0}x${window.screen?.height || 0}`;
+                return { os, browser, screen: scr };
+            }
+
+            async function logVisitorToGoogleSheet(record) {
+                if (!VISITOR_SHEET_WEBHOOK_URL) return;
+                try {
+                    await fetch(VISITOR_SHEET_WEBHOOK_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(record)
+                    });
+                } catch (e) {
+                    console.warn('Google Sheet log failed:', e);
+                }
+            }
+
+            function showGateIfNeeded() {
+                const gate = document.getElementById('visitor-verify-gate');
+                if (!gate) return;
+                let verified = null;
+                try {
+                    verified = JSON.parse(localStorage.getItem(VISITOR_VERIFY_STORAGE_KEY) || 'null');
+                } catch (e) {}
+                if (verified && verified.fullName) {
+                    gate.classList.add('hidden');
+                    document.body.style.overflow = '';
+                    return;
+                }
+                gate.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => {
+                    const inp = document.getElementById('visitor-fullname-input');
+                    if (inp) inp.focus();
+                }, 120);
+            }
+
+            window.submitVisitorVerification = async function (ev) {
+                if (ev) ev.preventDefault();
+                const input = document.getElementById('visitor-fullname-input');
+                const errBox = document.getElementById('visitor-verify-error');
+                const errText = document.getElementById('visitor-verify-error-text');
+                const card = document.getElementById('visitor-verify-card');
+                const btn = document.getElementById('visitor-verify-submit-btn');
+                if (!input) return;
+
+                const check = validateVisitorFullName(input.value);
+                if (!check.ok) {
+                    if (errText) errText.textContent = check.reason;
+                    if (errBox) errBox.classList.remove('hidden');
+                    if (card) {
+                        card.classList.remove('vv-shake');
+                        void card.offsetWidth;
+                        card.classList.add('vv-shake');
+                    }
+                    input.focus();
+                    return;
+                }
+
+                if (errBox) errBox.classList.add('hidden');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang xác minh...</span>';
+                }
+
+                const devInfo = getDeviceSummary();
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                const vnNow = new Date(now.getTime() + 7 * 3600 * 1000);
+                const timestampVN = `${pad(vnNow.getUTCDate())}/${pad(vnNow.getUTCMonth() + 1)}/${vnNow.getUTCFullYear()} ${pad(vnNow.getUTCHours())}:${pad(vnNow.getUTCMinutes())}:${pad(vnNow.getUTCSeconds())}`;
+
+                const record = {
+                    fullName: check.formattedName,
+                    deviceId: getOrCreateDeviceId(),
+                    os: devInfo.os,
+                    browser: devInfo.browser,
+                    screen: devInfo.screen,
+                    timestamp: timestampVN,
+                    pageUrl: location.href
+                };
+
+                try {
+                    localStorage.setItem(VISITOR_VERIFY_STORAGE_KEY, JSON.stringify(record));
+                } catch (e) {}
+
+                await logVisitorToGoogleSheet(record);
+
+                const gate = document.getElementById('visitor-verify-gate');
+                if (gate) gate.classList.add('hidden');
+                document.body.style.overflow = '';
+            };
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', showGateIfNeeded);
+            } else {
+                showGateIfNeeded();
+            }
+        })();
     </script>
+
+    <!-- VISITOR VERIFICATION GATE (Chỉ hiện trên thiết bị mới chưa xác minh) -->
+    <div id="visitor-verify-gate" class="hidden" role="dialog" aria-modal="true" aria-labelledby="vv-title">
+        <div id="visitor-verify-card">
+            <div class="h-[3px] w-full mu-energy-bar"></div>
+            <div class="p-6 sm:p-7 space-y-5">
+                <div class="flex flex-col items-center text-center space-y-2.5">
+                    <div class="flex items-center gap-3">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" alt="MU" class="w-11 h-11 object-contain">
+                        <span class="w-px h-8 bg-white/20"></span>
+                        <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA" class="h-10 w-auto object-contain">
+                    </div>
+                    <span class="px-3 py-0.5 rounded-full bg-mu-red/20 border border-mu-red/50 text-mu-gold text-[10px] font-extrabold uppercase tracking-[0.2em]">
+                        Xác Minh Thiết Bị Mới
+                    </span>
+                    <h2 id="vv-title" class="font-sport text-2xl sm:text-3xl font-bold uppercase text-white tracking-wide">
+                        Xác Nhận Danh Tính Truy Cập
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        Vui lòng nhập <strong class="text-mu-gold">Họ và Tên đầy đủ có dấu</strong> để truy cập hệ thống ôn thi. Hệ thống sẽ từ chối biệt danh, tên viết tắt hoặc tên không hợp lệ.
+                    </p>
+                </div>
+
+                <form onsubmit="submitVisitorVerification(event)" class="space-y-3.5" novalidate>
+                    <div>
+                        <label for="visitor-fullname-input" class="block text-[11px] font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                            Họ và tên đầy đủ <span class="text-mu-red">*</span>
+                        </label>
+                        <div class="relative">
+                            <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-mu-gold text-sm pointer-events-none"></i>
+                            <input
+                                id="visitor-fullname-input"
+                                type="text"
+                                autocomplete="name"
+                                maxlength="42"
+                                placeholder="VD: Nguyễn Văn An"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl bg-[#09090C] border border-white/15 focus:border-mu-gold focus:outline-none text-white text-sm sm:text-base font-semibold placeholder:text-gray-500 transition-colors"
+                            >
+                        </div>
+                    </div>
+
+                    <div id="visitor-verify-error" class="hidden px-3.5 py-2.5 rounded-xl bg-red-950/75 border border-mu-red/70 text-red-200 text-xs font-semibold flex items-start gap-2">
+                        <i class="fa-solid fa-shield-halved text-mu-red mt-0.5 flex-shrink-0"></i>
+                        <span id="visitor-verify-error-text"></span>
+                    </div>
+
+                    <button id="visitor-verify-submit-btn" type="submit" class="mu-tactile-btn w-full py-3.5 rounded-xl bg-mu-red hover:bg-mu-redDark border border-mu-gold/50 text-white font-bold text-sm uppercase tracking-wider shadow-mu-glow transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check text-mu-gold"></i>
+                        <span>Xác nhận &amp; Vào hệ thống</span>
+                    </button>
+                </form>
+
+                <p class="text-[11px] text-center text-gray-400">
+                    <i class="fa-solid fa-lock text-mu-gold/80 mr-1"></i>
+                    Chỉ yêu cầu xác minh 1 lần duy nhất trên mỗi thiết bị mới.
+                </p>
+            </div>
+        </div>
+    </div>
 
     <!-- FLOATING AVIATION UNIT CONVERTER (Hiển thị đè lên mọi trang: Trang chủ, Ôn tập, Thi thử + Thu nhỏ gọn) -->
     <div id="vau-converter-root" class="hidden" aria-label="Công cụ đổi đơn vị Hàng không">
