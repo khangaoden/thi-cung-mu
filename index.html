@@ -2609,6 +2609,104 @@
         }
         html.theme-vau #mock-result-vaa-white { display: none !important; }
         html.theme-vau #mock-result-vaa-navy { display: block !important; }
+
+        /* #1: VAU Aero Soft — Trang Tài liệu Lý thuyết, Active Recall & Sơ đồ nhánh (#view-tactics) */
+        html.theme-vau #view-tactics > div,
+        html.theme-vau #view-tactics nav,
+        html.theme-vau #tactics-sheet-container > div,
+        html.theme-vau #tactics-tree-container > div {
+            background: #FFFFFF !important;
+            border-color: #D2E0F0 !important;
+            color: #0F2342 !important;
+            box-shadow: 0 10px 26px -14px rgba(10, 46, 92, 0.16) !important;
+        }
+        html.theme-vau #tactics-sheet-container > div {
+            border-radius: 16px !important;
+            border-left-color: #0A2E5C !important;
+        }
+        html.theme-vau #tactics-sheet-container > div[class*="border-l-sky-500"] {
+            border-left-color: #154C8F !important;
+        }
+        html.theme-vau #tactics-sheet-container > div[class*="border-l-[#FBE122]"] {
+            border-left-color: #C58B2A !important;
+        }
+        html.theme-vau #view-tactics :is(.text-white, .text-gray-100) {
+            color: #0F2342 !important;
+        }
+        html.theme-vau #view-tactics :is(.text-gray-200, .text-gray-300) {
+            color: #314968 !important;
+        }
+        html.theme-vau #view-tactics .text-gray-400,
+        html.theme-vau #view-tactics .text-mu-muted {
+            color: #5A7392 !important;
+        }
+        html.theme-vau #view-tactics .text-mu-gold {
+            color: #9A6712 !important;
+        }
+        html.theme-vau #view-tactics .text-mu-red {
+            color: #154C8F !important;
+        }
+        html.theme-vau #view-tactics .mu-red-pulse-dot {
+            background-color: #154C8F !important;
+            box-shadow: 0 0 0 3px rgba(21, 76, 143, 0.15) !important;
+        }
+        html.theme-vau #view-tactics [class*="border-[#262626]"] {
+            border-color: #DCE7F4 !important;
+        }
+        html.theme-vau #view-tactics [class*="bg-[#070709]"],
+        html.theme-vau #view-tactics [class*="bg-[#0B0B0D]"] {
+            background-color: #F7FAFE !important;
+        }
+        html.theme-vau #view-tactics [class*="bg-[#0E0E12]"] {
+            background-color: #FFFFFF !important;
+        }
+        html.theme-vau #view-tactics [class*="bg-[#121216]"] {
+            background-color: #EAF2FB !important;
+        }
+        html.theme-vau #view-tactics tbody tr:hover {
+            background-color: #EDF4FC !important;
+        }
+        html.theme-vau #view-tactics thead th {
+            color: #0A2E5C !important;
+            border-bottom-color: #C8DAEE !important;
+        }
+        html.theme-vau #view-tactics tbody td {
+            border-bottom-color: #E3ECF6 !important;
+        }
+        html.theme-vau #view-tactics #tab-tactics-sheet.bg-mu-red,
+        html.theme-vau #view-tactics #tab-tactics-tree.bg-mu-red {
+            background: linear-gradient(120deg, #0A2E5C 0%, #165299 100%) !important;
+            color: #FFFFFF !important;
+            border-color: #E5B95C !important;
+            box-shadow: 0 6px 16px -6px rgba(10, 46, 92, 0.45) !important;
+        }
+        html.theme-vau #view-tactics #tab-tactics-sheet.bg-mu-red *,
+        html.theme-vau #view-tactics #tab-tactics-tree.bg-mu-red * {
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #view-tactics #tactics-chapter-num {
+            background: #0A2E5C !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #view-tactics .cloze-token.cloze-hidden {
+            background: #0A2E5C !important;
+            border: 1.5px solid #C58B2A !important;
+            color: transparent !important;
+            box-shadow: 0 2px 6px rgba(10, 46, 92, 0.22) !important;
+        }
+        html.theme-vau #view-tactics .cloze-token.cloze-hidden:hover {
+            background: #154C8F !important;
+            border-color: #E5B95C !important;
+        }
+        html.theme-vau #view-tactics .cloze-token.cloze-revealed {
+            background: #FEF7E6 !important;
+            border: 1px solid #E5B95C !important;
+            color: #0A2E5C !important;
+            font-weight: 800 !important;
+        }
+        html.theme-vau #tactics-tree-container [class*="border-l-[#DA291C]"] {
+            border-left-color: #154C8F !important;
+        }
         html.theme-vau #mock-result-verdict {
             color: var(--vau-blue) !important;
         }
@@ -3538,7 +3636,7 @@
                             </button>
                             <button type="button" onclick="openCourseVarRoom()" class="w-full py-2.5 px-4 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-gold/70 text-mu-gold font-sport text-base font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-star text-mu-gold"></i>
-                                <span>PHÒNG VAR (<span id="course-var-count">0</span>)</span>
+                                <span><span id="course-var-btn-label">PHÒNG VAR</span> (<span id="course-var-count">0</span>)</span>
                             </button>
                             <div id="course-mock-history-badge" class="mt-1 text-[11px] text-center text-mu-muted font-medium">
                                 Chưa có lịch sử thi thử môn này
@@ -14386,13 +14484,14 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const qState = appState.quiz;
             const currentQ = qState.questions[qState.currentIndex];
             if (!btn || !currentQ || !appState.currentCourseId) return;
+            const isVau = document.documentElement.classList.contains('theme-vau');
             const starred = isQuestionInVar(appState.currentCourseId, currentQ.id);
             if (starred) {
                 btn.className = 'px-3 py-1.5 rounded-xl bg-mu-gold/20 border border-mu-gold text-xs font-bold text-mu-gold transition-all flex items-center gap-1.5';
-                btn.innerHTML = '<i class="fa-solid fa-star text-mu-gold"></i><span>Đã lưu VAR</span>';
+                btn.innerHTML = `<i class="fa-solid fa-star text-mu-gold"></i><span>${isVau ? 'Đã lưu Black Box' : 'Đã lưu VAR'}</span>`;
             } else {
                 btn.className = 'px-3 py-1.5 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-border text-xs font-bold text-gray-200 transition-all flex items-center gap-1.5';
-                btn.innerHTML = '<i class="fa-regular fa-star text-mu-gold"></i><span>Lưu Phòng VAR</span>';
+                btn.innerHTML = `<i class="fa-regular fa-star text-mu-gold"></i><span>${isVau ? 'Lưu Black Box' : 'Lưu Phòng VAR'}</span>`;
             }
         }
 
@@ -14550,13 +14649,24 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         function syncGoalFxToggleUI() {
             const btn = document.getElementById('btn-quiz-goal-fx');
             if (!btn) return;
+            const isVau = document.documentElement.classList.contains('theme-vau');
+            const labelPrefix = isVau ? 'RADAR FX' : 'GOAL! FX';
+            const iconCls = isVau ? 'fa-solid fa-satellite-dish' : 'fa-solid fa-bolt';
             if (quizGoalFxEnabled) {
                 btn.className = 'px-3 py-1.5 rounded-xl bg-mu-gold/20 border border-mu-gold text-xs font-bold text-mu-gold transition-all flex items-center gap-1.5 shadow-gold-glow';
-                btn.innerHTML = '<i class="fa-solid fa-bolt text-mu-gold"></i><span>GOAL! FX: Bật</span>';
+                btn.innerHTML = `<i class="${iconCls} text-mu-gold"></i><span>${labelPrefix}: Bật</span>`;
             } else {
                 btn.className = 'px-3 py-1.5 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-border text-xs font-bold text-mu-muted transition-all flex items-center gap-1.5';
-                btn.innerHTML = '<i class="fa-solid fa-bolt text-mu-muted"></i><span>GOAL! FX: Tắt</span>';
+                btn.innerHTML = `<i class="${iconCls} text-mu-muted"></i><span>${labelPrefix}: Tắt</span>`;
             }
+        }
+
+        function syncVauAviationLabels() {
+            const isVau = document.documentElement.classList.contains('theme-vau');
+            const courseVarLabel = document.getElementById('course-var-btn-label');
+            if (courseVarLabel) courseVarLabel.textContent = isVau ? 'HỘP ĐEN (BLACK BOX)' : 'PHÒNG VAR';
+            syncGoalFxToggleUI();
+            if (typeof updateQuizVarStarButton === 'function') updateQuizVarStarButton();
         }
 
         function toggleQuizGoalFx() {
@@ -16927,6 +17037,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                     if (typeof navigateToHome === 'function') navigateToHome();
                 }
             }
+            if (typeof syncVauAviationLabels === 'function') syncVauAviationLabels();
             const icon = document.getElementById('theme-toggle-icon');
             if (icon) {
                 icon.className = isVau ? 'fa-solid fa-plane text-base text-amber-300' : 'fa-solid fa-sun text-base';
