@@ -3134,37 +3134,35 @@
                     <span class="hidden md:inline text-mu-muted text-xs font-sans font-medium">Win Streak</span>
                 </div>
 
-                <!-- Tab / Nút mở Danh sách lớp -->
-                <button id="nav-btn-roster" onclick="navigateToRoster()" class="mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                <!-- Tab / Nút mở Danh sách lớp (ẩn trên điện thoại cho gọn) -->
+                <button id="nav-btn-roster" onclick="navigateToRoster()" class="hidden sm:flex mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all items-center gap-1 sm:gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-users text-mu-red"></i>
-                    <span class="hidden sm:inline">Danh sách lớp</span>
-                    <span class="sm:hidden">Lớp</span>
+                    <span>Danh sách lớp</span>
                 </button>
 
-                <!-- Tab / Nút mở BXH & Lịch thi đấu Man Utd -->
-                <button id="nav-btn-matchday" onclick="navigateToMatchday()" class="mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                <!-- Tab / Nút mở BXH & Lịch thi đấu Man Utd (ẩn trên điện thoại cho gọn) -->
+                <button id="nav-btn-matchday" onclick="navigateToMatchday()" class="hidden sm:flex mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all items-center gap-1 sm:gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-futbol text-mu-red"></i>
-                    <span class="hidden sm:inline">Lịch &amp; BXH</span>
-                    <span class="sm:hidden">MU</span>
+                    <span>Lịch &amp; BXH</span>
                 </button>
 
                 <!-- Nút mở công cụ Đổi đơn vị Hàng không (hiển thị ở nền VAU, dùng xuyên suốt Ôn tập & Thi thử) -->
-                <button id="nav-btn-converter" type="button" onclick="toggleAviationConverter()" title="Mở công cụ Đổi đơn vị Hàng không (dùng được khi đang ôn tập & thi thử)" class="mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                <button id="nav-btn-converter" type="button" onclick="toggleAviationConverter()" title="Mở công cụ Đổi đơn vị Hàng không (dùng được khi đang ôn tập & thi thử)" class="mu-tactile-btn px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1 sm:gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-compass-drafting text-mu-gold"></i>
                     <span class="hidden sm:inline">Đổi đơn vị HK</span>
                     <span class="sm:hidden">Đơn vị</span>
                 </button>
 
                 <!-- Tab / Nút mở Máy tính GPA Mục tiêu -->
-                <button id="nav-btn-gpa" onclick="navigateToGpa()" class="mu-tactile-btn px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-[11px] sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                <button id="nav-btn-gpa" onclick="navigateToGpa()" class="mu-tactile-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-xs sm:text-sm font-bold text-white hover:text-mu-gold transition-all flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-calculator text-mu-gold"></i>
                     <span class="hidden sm:inline">Tính GPA</span>
                     <span class="sm:hidden">GPA</span>
                 </button>
 
-                <!-- Nút đổi nhanh giao diện MU / VAU (Desktop) -->
-                <button id="btn-theme-toggle" type="button" onclick="toggleWebTheme(event)" title="Chuyển giao diện MU Đỏ Đen / VAU Trắng Xanh" class="hidden sm:flex mu-tactile-btn w-10 h-10 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-mu-gold transition-all items-center justify-center flex-shrink-0">
-                    <i id="theme-toggle-icon" class="fa-solid fa-sun text-base"></i>
+                <!-- Nút đổi nhanh giao diện MU / VAU (cả Điện thoại & Desktop) -->
+                <button id="btn-theme-toggle" type="button" onclick="toggleWebTheme(event)" title="Chuyển giao diện MU Đỏ Đen / VAU Trắng Xanh" class="flex mu-tactile-btn w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-gold text-mu-gold transition-all items-center justify-center flex-shrink-0">
+                    <i id="theme-toggle-icon" class="fa-solid fa-sun text-sm sm:text-base"></i>
                 </button>
 
                 <!-- Nút Cài đặt / Backup JSON -->
