@@ -1080,18 +1080,18 @@
             100% { transform: skewX(-13deg) translate3d(112%, 0, 0); }
         }
         #theme-cinema-overlay.to-vau .tco-blade-left {
-            animation: tcoCloseLeftVau 1350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: tcoCloseLeftVau 1120ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         #theme-cinema-overlay.to-vau .tco-blade-right {
-            animation: tcoCloseRightVau 1350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: tcoCloseRightVau 1120ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         #theme-cinema-overlay.to-vau .tco-center {
-            animation-duration: 1350ms;
+            animation-duration: 1120ms;
         }
         @keyframes tcoRadarSpin {
-            0%, 16% { transform: rotate(-90deg); opacity: 0; }
-            22% { transform: rotate(-90deg); opacity: 1; }
-            82% { transform: rotate(270deg); opacity: 0.95; }
+            0%, 15% { transform: rotate(-90deg); opacity: 0; }
+            20% { transform: rotate(-90deg); opacity: 1; }
+            80% { transform: rotate(270deg); opacity: 1; }
             94%, 100% { transform: rotate(270deg); opacity: 0; }
         }
         @keyframes tcoRadarRingsIn {
@@ -1100,6 +1100,28 @@
             80% { opacity: 0.96; transform: scale(1.02); }
             100% { opacity: 0; transform: scale(1.08); }
         }
+        @keyframes tcoBlipPing1 {
+            0%, 27% { opacity: 0.25; transform: scale(0.75); }
+            34% { opacity: 1; transform: scale(1.55); }
+            62% { opacity: 0.85; transform: scale(1); }
+            90%, 100% { opacity: 0; transform: scale(0.8); }
+        }
+        @keyframes tcoBlipPing2 {
+            0%, 44% { opacity: 0.25; transform: scale(0.75); }
+            51% { opacity: 1; transform: scale(1.55); }
+            74% { opacity: 0.85; transform: scale(1); }
+            92%, 100% { opacity: 0; transform: scale(0.8); }
+        }
+        @keyframes tcoBlipPing3 {
+            0%, 60% { opacity: 0.25; transform: scale(0.75); }
+            67% { opacity: 1; transform: scale(1.55); }
+            84% { opacity: 0.85; transform: scale(1); }
+            96%, 100% { opacity: 0; transform: scale(0.8); }
+        }
+        .tco-blip { transform-box: fill-box; transform-origin: center; }
+        .tco-blip.b1 { animation: tcoBlipPing1 1120ms ease-out forwards; }
+        .tco-blip.b2 { animation: tcoBlipPing2 1120ms ease-out forwards; }
+        .tco-blip.b3 { animation: tcoBlipPing3 1120ms ease-out forwards; }
         @keyframes tcoTridentGateL {
             0%, 10% { opacity: 0; transform: translate3d(-205px, -250px, 0) rotate(-6deg) scale(1.22); }
             26% { opacity: 1; transform: translate3d(-176px, 14px, 0) rotate(0deg) scaleX(1.07) scaleY(0.91); }
@@ -1165,12 +1187,12 @@
             pointer-events: none;
             z-index: 2;
             will-change: transform, opacity;
-            animation: tcoRadarRingsIn 1350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: tcoRadarRingsIn 1120ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .tco-vau-radar-sweep {
             transform-origin: 260px 260px;
             will-change: transform, opacity;
-            animation: tcoRadarSpin 1350ms linear forwards;
+            animation: tcoRadarSpin 1120ms cubic-bezier(0.42, 0, 0.18, 1) forwards;
         }
         .tco-mu-tridents {
             position: absolute;
@@ -16971,7 +16993,8 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 ? `<svg class="tco-vau-radar" viewBox="0 0 520 520" fill="none" aria-hidden="true">
                         <defs>
                             <linearGradient id="tcoSweepGrad" x1="260" y1="260" x2="495" y2="145" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42"/>
+                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6"/>
+                                <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.22"/>
                                 <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
                             </linearGradient>
                         </defs>
@@ -16991,15 +17014,23 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                         <text x="510" y="263" text-anchor="middle" fill="#7DD3FC" fill-opacity="0.7" font-family="monospace" font-size="10" font-weight="700">090</text>
                         <text x="260" y="516" text-anchor="middle" fill="#7DD3FC" fill-opacity="0.7" font-family="monospace" font-size="10" font-weight="700">180</text>
                         <text x="10" y="263" text-anchor="middle" fill="#7DD3FC" fill-opacity="0.7" font-family="monospace" font-size="10" font-weight="700">270</text>
-                        <!-- 3 aircraft radar blips -->
-                        <circle cx="388" cy="146" r="3.5" fill="#F4CB68"/>
-                        <circle cx="388" cy="146" r="8" fill="#38BDF8" fill-opacity="0.25"/>
-                        <circle cx="136" cy="184" r="3" fill="#7DD3FC"/>
-                        <circle cx="352" cy="378" r="3.2" fill="#F4CB68"/>
+                        <!-- 3 aircraft radar blips (ping brightly as sweep passes!) -->
+                        <g class="tco-blip b1">
+                            <circle cx="388" cy="146" r="4" fill="#FBE122"/>
+                            <circle cx="388" cy="146" r="10" fill="#38BDF8" fill-opacity="0.32"/>
+                        </g>
+                        <g class="tco-blip b2">
+                            <circle cx="352" cy="378" r="3.8" fill="#FBE122"/>
+                            <circle cx="352" cy="378" r="9.5" fill="#38BDF8" fill-opacity="0.28"/>
+                        </g>
+                        <g class="tco-blip b3">
+                            <circle cx="136" cy="184" r="3.6" fill="#7DD3FC"/>
+                            <circle cx="136" cy="184" r="9" fill="#38BDF8" fill-opacity="0.28"/>
+                        </g>
                         <!-- Rotating sweep cone + needle -->
                         <g class="tco-vau-radar-sweep">
                             <path d="M260 260 L500 260 A240 240 0 0 0 430 90 Z" fill="url(#tcoSweepGrad)"/>
-                            <line x1="260" y1="260" x2="500" y2="260" stroke="#7DD3FC" stroke-width="2"/>
+                            <line x1="260" y1="260" x2="500" y2="260" stroke="#BAE6FD" stroke-width="2.6" stroke-linecap="round"/>
                         </g>
                    </svg>`
                 : `<div class="tco-mu-tridents" aria-hidden="true">
@@ -17112,7 +17143,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             _themeCinemaTimer = setTimeout(() => {
                 if (overlay.parentNode) overlay.remove();
                 _themeCinemaTimer = null;
-            }, wantVau ? 1380 : 1060);
+            }, wantVau ? 1150 : 1060);
         }
 
         function toggleWebTheme(ev) {
