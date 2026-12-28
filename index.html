@@ -1080,32 +1080,44 @@
             100% { opacity: 0; transform: scale(1.08); }
         }
         @keyframes tcoTridentGateL {
-            0%, 10% { opacity: 0; transform: translate3d(-275px, 120px, 0) rotate(-14deg) scale(0.8); }
-            30% { opacity: 1; transform: translate3d(-172px, -10px, 0) rotate(2deg) scale(1.05); }
-            38% { opacity: 1; transform: translate3d(-178px, 2px, 0) rotate(0deg) scale(1); }
-            56% { opacity: 1; transform: translate3d(-178px, -5px, 0) rotate(0deg) scale(1.015); }
-            74% { opacity: 0.98; transform: translate3d(-178px, -2px, 0) rotate(0deg) scale(1); }
-            92%, 100% { opacity: 0; transform: translate3d(-232px, -18px, 0) rotate(-4deg) scale(1.05); }
+            0%, 10% { opacity: 0; transform: translate3d(-205px, -250px, 0) rotate(-6deg) scale(1.22); }
+            26% { opacity: 1; transform: translate3d(-176px, 14px, 0) rotate(0deg) scaleX(1.07) scaleY(0.91); }
+            34% { opacity: 1; transform: translate3d(-178px, -7px, 0) rotate(0deg) scaleX(0.98) scaleY(1.04); }
+            42% { opacity: 1; transform: translate3d(-178px, 1px, 0) rotate(0deg) scale(1); }
+            74% { opacity: 0.98; transform: translate3d(-178px, 0, 0) rotate(0deg) scale(1); }
+            92%, 100% { opacity: 0; transform: translate3d(-248px, -20px, 0) rotate(-6deg) scale(1.08); }
         }
         @keyframes tcoTridentGateR {
-            0%, 10% { opacity: 0; transform: translate3d(275px, 120px, 0) rotate(14deg) scale(0.8); }
-            30% { opacity: 1; transform: translate3d(172px, -10px, 0) rotate(-2deg) scale(1.05); }
-            38% { opacity: 1; transform: translate3d(178px, 2px, 0) rotate(0deg) scale(1); }
-            56% { opacity: 1; transform: translate3d(178px, -5px, 0) rotate(0deg) scale(1.015); }
-            74% { opacity: 0.98; transform: translate3d(178px, -2px, 0) rotate(0deg) scale(1); }
-            92%, 100% { opacity: 0; transform: translate3d(232px, -18px, 0) rotate(4deg) scale(1.05); }
+            0%, 10% { opacity: 0; transform: translate3d(205px, -250px, 0) rotate(6deg) scale(1.22); }
+            26% { opacity: 1; transform: translate3d(176px, 14px, 0) rotate(0deg) scaleX(1.07) scaleY(0.91); }
+            34% { opacity: 1; transform: translate3d(178px, -7px, 0) rotate(0deg) scaleX(0.98) scaleY(1.04); }
+            42% { opacity: 1; transform: translate3d(178px, 1px, 0) rotate(0deg) scale(1); }
+            74% { opacity: 0.98; transform: translate3d(178px, 0, 0) rotate(0deg) scale(1); }
+            92%, 100% { opacity: 0; transform: translate3d(248px, -20px, 0) rotate(6deg) scale(1.08); }
+        }
+        @keyframes tcoSlamImpact {
+            0%, 24% { opacity: 0; transform: translate3d(var(--ix, 0px), 124px, 0) scale(0.2); }
+            29% { opacity: 1; transform: translate3d(var(--ix, 0px), 124px, 0) scale(0.95); }
+            52% { opacity: 0; transform: translate3d(var(--ix, 0px), 124px, 0) scale(2.1); }
+            100% { opacity: 0; transform: translate3d(var(--ix, 0px), 124px, 0) scale(2.2); }
+        }
+        @keyframes tcoGateShake {
+            0%, 24%, 38%, 100% { transform: translate3d(0, 0, 0); }
+            27% { transform: translate3d(0, 5px, 0); }
+            31% { transform: translate3d(0, -3px, 0); }
+            35% { transform: translate3d(0, 1.5px, 0); }
         }
         @keyframes tcoBladeIgnite {
-            0%, 28% { transform: translate3d(0, 145px, 0); opacity: 0; }
-            38% { opacity: 1; }
-            64% { transform: translate3d(0, -155px, 0); opacity: 0.95; }
-            76%, 100% { transform: translate3d(0, -170px, 0); opacity: 0; }
+            0%, 25% { transform: translate3d(0, 150px, 0); opacity: 0; }
+            31% { opacity: 1; }
+            56% { transform: translate3d(0, -160px, 0); opacity: 1; }
+            68%, 100% { transform: translate3d(0, -175px, 0); opacity: 0; }
         }
         @keyframes tcoEmberRise {
-            0%, 22% { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.5); }
-            40% { opacity: 0.95; }
-            78% { opacity: 0.7; transform: translate3d(var(--ex, 8px), -68px, 0) scale(1.1); }
-            96%, 100% { opacity: 0; transform: translate3d(var(--ex, 8px), -96px, 0) scale(0.4); }
+            0%, 24% { opacity: 0; transform: translate3d(0, 54px, 0) scale(0.4); }
+            34% { opacity: 1; transform: translate3d(calc(var(--ex, 8px) * 0.4), -8px, 0) scale(1.15); }
+            76% { opacity: 0.72; transform: translate3d(var(--ex, 8px), -82px, 0) scale(1); }
+            96%, 100% { opacity: 0; transform: translate3d(var(--ex, 8px), -114px, 0) scale(0.35); }
         }
         @keyframes tcoGateBeam {
             0%, 24% { opacity: 0; transform: scaleX(0.08); }
@@ -1148,6 +1160,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            animation: tcoGateShake 1040ms ease-out forwards;
+            will-change: transform;
+        }
+        .tco-slam-impact {
+            position: absolute;
+            width: 84px;
+            height: 18px;
+            border-radius: 9999px;
+            border: 2px solid rgba(251, 225, 34, 0.92);
+            box-shadow: 0 0 18px rgba(218, 41, 28, 0.85), inset 0 0 10px rgba(251, 225, 34, 0.7);
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: tcoSlamImpact 1040ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         .tco-trident-svg {
             position: absolute;
@@ -1201,17 +1226,20 @@
         .tco-gate-beam.bottom { bottom: 38px; }
         @media (max-width: 640px) {
             .tco-trident-svg { width: 66px; height: 180px; }
+            .tco-slam-impact { display: none; }
             @keyframes tcoTridentGateL {
-                0%, 10% { opacity: 0; transform: translate3d(-175px, 85px, 0) rotate(-12deg) scale(0.8); }
-                30% { opacity: 1; transform: translate3d(-124px, -7px, 0) rotate(2deg) scale(1.04); }
-                38%, 74% { opacity: 0.98; transform: translate3d(-130px, -2px, 0) rotate(0deg) scale(1); }
-                92%, 100% { opacity: 0; transform: translate3d(-162px, -12px, 0) rotate(-4deg) scale(1.04); }
+                0%, 10% { opacity: 0; transform: translate3d(-148px, -185px, 0) rotate(-6deg) scale(1.2); }
+                26% { opacity: 1; transform: translate3d(-128px, 10px, 0) rotate(0deg) scaleX(1.06) scaleY(0.92); }
+                34% { opacity: 1; transform: translate3d(-130px, -5px, 0) rotate(0deg) scaleX(0.98) scaleY(1.03); }
+                42%, 74% { opacity: 0.98; transform: translate3d(-130px, 0, 0) rotate(0deg) scale(1); }
+                92%, 100% { opacity: 0; transform: translate3d(-172px, -14px, 0) rotate(-5deg) scale(1.06); }
             }
             @keyframes tcoTridentGateR {
-                0%, 10% { opacity: 0; transform: translate3d(175px, 85px, 0) rotate(12deg) scale(0.8); }
-                30% { opacity: 1; transform: translate3d(124px, -7px, 0) rotate(-2deg) scale(1.04); }
-                38%, 74% { opacity: 0.98; transform: translate3d(130px, -2px, 0) rotate(0deg) scale(1); }
-                92%, 100% { opacity: 0; transform: translate3d(162px, -12px, 0) rotate(4deg) scale(1.04); }
+                0%, 10% { opacity: 0; transform: translate3d(148px, -185px, 0) rotate(6deg) scale(1.2); }
+                26% { opacity: 1; transform: translate3d(128px, 10px, 0) rotate(0deg) scaleX(1.06) scaleY(0.92); }
+                34% { opacity: 1; transform: translate3d(130px, -5px, 0) rotate(0deg) scaleX(0.98) scaleY(1.03); }
+                42%, 74% { opacity: 0.98; transform: translate3d(130px, 0, 0) rotate(0deg) scale(1); }
+                92%, 100% { opacity: 0; transform: translate3d(172px, -14px, 0) rotate(5deg) scale(1.06); }
             }
         }
         @keyframes tcoSheenPass {
@@ -16957,6 +16985,9 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                         <!-- #4: Broadcast Crimson-Gold Ribbon Beams -->
                         <div class="tco-gate-beam top"></div>
                         <div class="tco-gate-beam bottom"></div>
+                        <!-- Ground impact shockwaves right under both slammed tridents -->
+                        <div class="tco-slam-impact" style="--ix:-178px;"></div>
+                        <div class="tco-slam-impact" style="--ix:178px;"></div>
                         <!-- Architectural Gate Frame with Diamond Accents -->
                         <svg class="tco-gate-frame" viewBox="0 0 560 300" fill="none">
                             <line x1="26" y1="26" x2="534" y2="26" stroke="#FBE122" stroke-opacity="0.28" stroke-width="1"/>
