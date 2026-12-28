@@ -1421,6 +1421,7 @@
         html.theme-vau header #navbar-logo-divider { background-color: #CBD8E8 !important; }
         html.theme-vau header #nav-btn-roster,
         html.theme-vau header #nav-btn-matchday,
+        html.theme-vau header #nav-btn-converter,
         html.theme-vau header #nav-btn-gpa,
         html.theme-vau header #btn-theme-toggle,
         html.theme-vau header button[onclick="openBackupModal()"] {
@@ -1430,6 +1431,7 @@
         }
         html.theme-vau header #nav-btn-roster:hover,
         html.theme-vau header #nav-btn-matchday:hover,
+        html.theme-vau header #nav-btn-converter:hover,
         html.theme-vau header #nav-btn-gpa:hover,
         html.theme-vau header #btn-theme-toggle:hover,
         html.theme-vau header button[onclick="openBackupModal()"]:hover {
@@ -1439,6 +1441,7 @@
         }
         html.theme-vau header #nav-btn-roster i,
         html.theme-vau header #nav-btn-matchday i,
+        html.theme-vau header #nav-btn-converter i,
         html.theme-vau header #nav-btn-gpa i,
         html.theme-vau header button[onclick="openBackupModal()"] i {
             color: var(--vau-navy) !important;
@@ -1448,6 +1451,7 @@
         }
         html.theme-vau header #nav-btn-roster:hover i,
         html.theme-vau header #nav-btn-matchday:hover i,
+        html.theme-vau header #nav-btn-converter:hover i,
         html.theme-vau header #nav-btn-gpa:hover i,
         html.theme-vau header #btn-theme-toggle:hover i,
         html.theme-vau header button[onclick="openBackupModal()"]:hover i {
@@ -2595,15 +2599,16 @@
         }
         html.theme-vau #mock-result-logo-strip {
             display: inline-flex !important;
-            background: linear-gradient(120deg, #0A2E5C 0%, #154C8F 100%) !important;
-            padding: 10px 20px !important;
-            border-radius: 16px !important;
-            border: 1px solid rgba(212, 162, 67, 0.45) !important;
-            box-shadow: 0 8px 20px -10px rgba(10, 46, 92, 0.4) !important;
+            background: transparent !important;
+            padding: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
         }
         html.theme-vau #mock-result-logo-strip > span {
-            background: rgba(255, 255, 255, 0.28) !important;
+            background: #CBD8E8 !important;
         }
+        html.theme-vau #mock-result-vaa-white { display: none !important; }
+        html.theme-vau #mock-result-vaa-navy { display: block !important; }
         html.theme-vau #mock-result-verdict {
             color: var(--vau-blue) !important;
         }
@@ -3961,7 +3966,8 @@
                         <div id="mock-result-logo-strip" class="flex items-center justify-center gap-3.5 sm:gap-4">
                             <img id="mock-result-logo" src="" alt="Manchester United" class="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-[0_4px_16px_rgba(218,41,28,0.4)]">
                             <span class="w-px h-9 sm:h-10 bg-white/15"></span>
-                            <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.onerror=null;this.src='https://placehold.co/112x112/0D0D0D/FBE122?text=VAA'" class="h-10 w-auto sm:h-12 object-contain drop-shadow-[0_4px_16px_rgba(251,225,34,0.28)]">
+                            <img id="mock-result-vaa-white" src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA Logo" onerror="this.onerror=null;this.src='https://placehold.co/112x112/0D0D0D/FBE122?text=VAA'" class="h-10 w-auto sm:h-12 object-contain drop-shadow-[0_4px_16px_rgba(251,225,34,0.28)]">
+                            <img id="mock-result-vaa-navy" src="./assets/vau-logo-navy.png" alt="VAA Aerospace University" onerror="this.onerror=null;this.src='https://placehold.co/112x48/0F3A6E/FBE122?text=VAA'" class="hidden h-10 w-auto sm:h-12 object-contain">
                         </div>
                     </div>
 
