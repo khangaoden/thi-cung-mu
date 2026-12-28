@@ -1067,16 +1067,37 @@
             88% { opacity: 0; transform: scale(1.05) translate3d(0, -4px, 0); }
             100% { opacity: 0; transform: scale(1.06); }
         }
+        @keyframes tcoCloseLeftVau {
+            0% { transform: skewX(-13deg) translate3d(-112%, 0, 0); }
+            20% { transform: skewX(-13deg) translate3d(1%, 0, 0); }
+            78% { transform: skewX(-13deg) translate3d(1%, 0, 0); }
+            100% { transform: skewX(-13deg) translate3d(-112%, 0, 0); }
+        }
+        @keyframes tcoCloseRightVau {
+            0% { transform: skewX(-13deg) translate3d(112%, 0, 0); }
+            20% { transform: skewX(-13deg) translate3d(-1%, 0, 0); }
+            78% { transform: skewX(-13deg) translate3d(-1%, 0, 0); }
+            100% { transform: skewX(-13deg) translate3d(112%, 0, 0); }
+        }
+        #theme-cinema-overlay.to-vau .tco-blade-left {
+            animation: tcoCloseLeftVau 1350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #theme-cinema-overlay.to-vau .tco-blade-right {
+            animation: tcoCloseRightVau 1350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #theme-cinema-overlay.to-vau .tco-center {
+            animation-duration: 1350ms;
+        }
         @keyframes tcoRadarSpin {
-            0% { transform: rotate(-90deg); opacity: 0; }
-            16% { opacity: 1; }
-            80% { opacity: 0.95; }
-            100% { transform: rotate(270deg); opacity: 0; }
+            0%, 16% { transform: rotate(-90deg); opacity: 0; }
+            22% { transform: rotate(-90deg); opacity: 1; }
+            82% { transform: rotate(270deg); opacity: 0.95; }
+            94%, 100% { transform: rotate(270deg); opacity: 0; }
         }
         @keyframes tcoRadarRingsIn {
-            0%, 18% { opacity: 0; transform: scale(0.82); }
-            38% { opacity: 1; transform: scale(1); }
-            74% { opacity: 0.95; transform: scale(1.02); }
+            0%, 14% { opacity: 0; transform: scale(0.84); }
+            26% { opacity: 1; transform: scale(1); }
+            80% { opacity: 0.96; transform: scale(1.02); }
             100% { opacity: 0; transform: scale(1.08); }
         }
         @keyframes tcoTridentGateL {
@@ -1144,12 +1165,12 @@
             pointer-events: none;
             z-index: 2;
             will-change: transform, opacity;
-            animation: tcoRadarRingsIn 960ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: tcoRadarRingsIn 1350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .tco-vau-radar-sweep {
             transform-origin: 260px 260px;
             will-change: transform, opacity;
-            animation: tcoRadarSpin 960ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: tcoRadarSpin 1350ms linear forwards;
         }
         .tco-mu-tridents {
             position: absolute;
@@ -17091,7 +17112,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             _themeCinemaTimer = setTimeout(() => {
                 if (overlay.parentNode) overlay.remove();
                 _themeCinemaTimer = null;
-            }, 1050);
+            }, wantVau ? 1380 : 1060);
         }
 
         function toggleWebTheme(ev) {
