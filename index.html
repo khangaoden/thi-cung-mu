@@ -2251,6 +2251,100 @@
             82% { opacity: 0.9; }
             100% { transform: skewX(-18deg) translate3d(420%, 0, 0); opacity: 0; }
         }
+        /* =====================================================================
+           CORRECT-ANSWER UPGRADES #2 & #4 (ORBIT BORDER + CURVED TRAIL / JET)
+           ===================================================================== */
+        @keyframes fxOrbitSpin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; }
+            12% { opacity: 1; }
+            78% { opacity: 0.95; }
+            100% { transform: translate(-50%, -50%) rotate(420deg); opacity: 0; }
+        }
+        .fx-orbit-border {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2.5px;
+            pointer-events: none;
+            z-index: 18;
+            overflow: hidden;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+        }
+        .fx-orbit-border::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 240%;
+            aspect-ratio: 1 / 1;
+            will-change: transform, opacity;
+            animation: fxOrbitSpin 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .fx-orbit-border.mu::before {
+            background: conic-gradient(from 0deg, transparent 0deg, transparent 215deg, rgba(218, 41, 28, 0.95) 265deg, #FBE122 318deg, #FFFDF0 345deg, transparent 360deg);
+        }
+        .fx-orbit-border.vau::before {
+            background: conic-gradient(from 0deg, transparent 0deg, transparent 215deg, rgba(14, 165, 233, 0.95) 268deg, #E0F2FE 318deg, #FBE122 346deg, transparent 360deg);
+        }
+        @keyframes fxCurveDraw {
+            0% { stroke-dashoffset: 520; opacity: 0; }
+            12% { opacity: 1; }
+            62% { stroke-dashoffset: 0; opacity: 0.95; }
+            100% { stroke-dashoffset: -120; opacity: 0; }
+        }
+        @keyframes fxMuImpactPop {
+            0%, 44% { opacity: 0; transform: scale(0.2); }
+            56% { opacity: 1; transform: scale(1.25); }
+            84%, 100% { opacity: 0; transform: scale(1.7); }
+        }
+        @keyframes fxVauJetFly {
+            0% { offset-distance: 0%; opacity: 0; transform: scale(0.75); }
+            10% { opacity: 1; transform: scale(1); }
+            72% { offset-distance: 100%; opacity: 1; transform: scale(1.05); }
+            88%, 100% { offset-distance: 100%; opacity: 0; transform: scale(0.8); }
+        }
+        .fx-trail-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 14;
+            overflow: visible;
+        }
+        .fx-curve-path {
+            stroke-dasharray: 520;
+            stroke-dashoffset: 520;
+            animation: fxCurveDraw 780ms cubic-bezier(0.22, 1, 0.36, 1) 60ms forwards;
+        }
+        .fx-mu-spark {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: fxMuImpactPop 780ms ease-out 60ms forwards;
+        }
+        .fx-vau-jet-wrap {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 16;
+            overflow: hidden;
+        }
+        .fx-vau-jet-icon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 22px;
+            height: 22px;
+            color: #FFF7C2;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.95));
+            offset-path: path('M 14 72 Q 210 10 490 22');
+            offset-rotate: auto;
+            will-change: offset-distance, transform, opacity;
+            animation: fxVauJetFly 780ms cubic-bezier(0.22, 1, 0.36, 1) 60ms forwards;
+        }
         /* Replace heavy black cover gradient with airy navy-glass vignette so aviation photos stay bright & vivid */
         html.theme-vau #view-home .aspect-\[16\/9\] > div[style*="linear-gradient"] {
             background: linear-gradient(to top, rgba(10, 46, 92, 0.36) 0%, rgba(10, 46, 92, 0.08) 42%, rgba(10, 46, 92, 0.0) 100%) !important;
@@ -14773,9 +14867,24 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             layer.className = 'goal-fx-layer';
             layer.innerHTML = `
                 <div class="goal-takeover-bg"></div>
+                <div class="fx-orbit-border mu" aria-hidden="true"></div>
                 <div class="goal-neon-sweep-in"></div>
                 <div class="goal-neon-sweep-out"></div>
                 <canvas class="goal-flames-wrap" aria-hidden="true"></canvas>
+                <svg class="fx-trail-svg" viewBox="0 0 480 84" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="muCurveGrad" x1="0" y1="80" x2="480" y2="10" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#DA291C" stop-opacity="0"/>
+                            <stop offset="45%" stop-color="#FBE122" stop-opacity="0.92"/>
+                            <stop offset="100%" stop-color="#FFFDF0" stop-opacity="1"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="fx-curve-path" d="M 14 72 Q 215 -6 452 24" stroke="url(#muCurveGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <g class="fx-mu-spark">
+                        <circle cx="452" cy="24" r="7" fill="#FFF7C2"/>
+                        <circle cx="452" cy="24" r="14" stroke="#FBE122" stroke-width="2" opacity="0.8"/>
+                    </g>
+                </svg>
                 <img class="goal-logo-img" src="${devilLogoUrl}" alt="Manchester United" onerror="this.onerror=null;this.src='${ASSETS_CONFIG.logoUrl}'" />
                 <div class="goal-center-stage" aria-hidden="true">
                     <svg class="goal-trident-left" viewBox="0 0 48 118" fill="currentColor">${tridentSvg}</svg>
@@ -14954,9 +15063,25 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             layer.className = 'vau-fx-layer';
             layer.innerHTML = `
                 <div class="vau-takeover-bg"></div>
+                <div class="fx-orbit-border vau" aria-hidden="true"></div>
                 <div class="vau-neon-sweep-in"></div>
                 <div class="vau-neon-sweep-out"></div>
                 <canvas class="vau-afterburner-canvas" aria-hidden="true"></canvas>
+                <svg class="fx-trail-svg" viewBox="0 0 480 84" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="vauContrailGrad" x1="0" y1="80" x2="480" y2="15" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+                            <stop offset="42%" stop-color="#7DD3FC" stop-opacity="0.72"/>
+                            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="fx-curve-path" d="M 14 72 Q 210 10 474 22" stroke="url(#vauContrailGrad)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="520"/>
+                </svg>
+                <div class="fx-vau-jet-wrap" aria-hidden="true">
+                    <svg class="fx-vau-jet-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/>
+                    </svg>
+                </div>
                 <img class="vau-logo-slam" src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA" onerror="this.onerror=null;this.src='./assets/vau-logo-navy.png'" />
                 <div class="vau-center-stage" aria-hidden="true">
                     ${wingSvg}
