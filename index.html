@@ -20150,23 +20150,31 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 } catch (e) {}
             }
 
-            // Bí mật mở khóa Admin: bấm 5 lần liên tiếp vào Logo MU trên Header (trong 2.2 giây)
-            let logoClicks = 0;
-            let logoClickTimer = null;
-            const navLogo = document.getElementById('navbar-logo');
-            if (navLogo) {
-                navLogo.addEventListener('click', (e) => {
-                    logoClicks++;
-                    clearTimeout(logoClickTimer);
-                    logoClickTimer = setTimeout(() => { logoClicks = 0; }, 2200);
-                    if (logoClicks >= 5) {
+            // Bí mật mở khóa Admin: bấm 5 lần liên tiếp vào ô Win Streak (hoặc bấm Ctrl+Shift+A, hoặc mở ?admin=1)
+            let streakClicks = 0;
+            let streakClickTimer = null;
+            const streakBadge = document.getElementById('navbar-streak-badge');
+            if (streakBadge) {
+                streakBadge.style.cursor = 'pointer';
+                streakBadge.addEventListener('click', (e) => {
+                    streakClicks++;
+                    clearTimeout(streakClickTimer);
+                    streakClickTimer = setTimeout(() => { streakClicks = 0; }, 2200);
+                    if (streakClicks >= 5) {
                         e.preventDefault();
                         e.stopPropagation();
-                        logoClicks = 0;
+                        streakClicks = 0;
                         window.openAdminPinModal();
                     }
                 });
             }
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                    e.preventDefault();
+                    if (getSavedPin()) window.openAdminMonitorPanel();
+                    else window.openAdminPinModal();
+                }
+            });
 
             // Hoặc mở qua ?admin=1
             if (new URLSearchParams(location.search).get('admin') === '1') {
