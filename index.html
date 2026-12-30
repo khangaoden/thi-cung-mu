@@ -3377,6 +3377,144 @@
         html.theme-vau footer .text-mu-muted {
             color: rgba(255,255,255,0.88) !important;
         }
+
+        /* =====================================================================
+           VAU LEVEL B: ROYAL NAVY & BRONZE-GOLD HEADER + HERO (Logo VAA Palette)
+           ===================================================================== */
+        /* 1. Deep Aerospace Navy Floating Header + Gold Energy Rim + White VAA Logo */
+        html.theme-vau header .mu-floating-nav {
+            background: linear-gradient(120deg, #071D3D 0%, #0C2F63 55%, #124082 100%) !important;
+            border: 1px solid rgba(229, 185, 92, 0.38) !important;
+            box-shadow: 0 14px 34px -10px rgba(7, 29, 61, 0.55) !important;
+        }
+        html.theme-vau header .mu-energy-bar {
+            background: linear-gradient(90deg, #B8761A 0%, #E5B95C 35%, #FFF1B8 50%, #E5B95C 65%, #B8761A 100%) !important;
+        }
+        html.theme-vau header #navbar-vaa-logo { display: block !important; }
+        html.theme-vau header #navbar-vaa-logo-navy { display: none !important; }
+        html.theme-vau header #navbar-logo-divider { background-color: rgba(229, 185, 92, 0.4) !important; }
+        html.theme-vau header #nav-btn-converter,
+        html.theme-vau header #nav-btn-gpa,
+        html.theme-vau header #btn-theme-toggle,
+        html.theme-vau header button[onclick="openBackupModal()"] {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(229, 185, 92, 0.34) !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau header #nav-btn-converter i,
+        html.theme-vau header #nav-btn-gpa i,
+        html.theme-vau header #btn-theme-toggle i,
+        html.theme-vau header button[onclick="openBackupModal()"] i {
+            color: #F4CB68 !important;
+        }
+        html.theme-vau header #nav-btn-converter:hover,
+        html.theme-vau header #nav-btn-gpa:hover,
+        html.theme-vau header #btn-theme-toggle:hover,
+        html.theme-vau header button[onclick="openBackupModal()"]:hover {
+            background: linear-gradient(120deg, #C88A22 0%, #E5B95C 100%) !important;
+            border-color: #FFE8A3 !important;
+            color: #071D3D !important;
+        }
+        html.theme-vau header #nav-btn-converter:hover i,
+        html.theme-vau header #nav-btn-gpa:hover i,
+        html.theme-vau header #btn-theme-toggle:hover i,
+        html.theme-vau header button[onclick="openBackupModal()"]:hover i {
+            color: #071D3D !important;
+        }
+        html.theme-vau #navbar-streak-badge {
+            background: rgba(229, 185, 92, 0.16) !important;
+            border-color: rgba(229, 185, 92, 0.45) !important;
+        }
+        html.theme-vau #navbar-streak-badge #nav-streak-count {
+            color: #FBE122 !important;
+        }
+        html.theme-vau #navbar-streak-badge span:last-child {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        /* 2. Deep Royal Aerospace Navy Hero Banner + Bronze-Gold Accents */
+        html.theme-vau #view-home > div:first-child {
+            background: linear-gradient(135deg, #061A38 0%, #0B2E62 52%, #13468E 100%) !important;
+            border-bottom: 2px solid rgba(229, 185, 92, 0.52) !important;
+        }
+        html.theme-vau #view-home > div:first-child > div[style*="linear-gradient"],
+        html.theme-vau #view-home > div:first-child > div.bg-gradient-to-r {
+            background: linear-gradient(120deg, rgba(6, 26, 56, 0.92) 0%, rgba(11, 46, 98, 0.78) 55%, rgba(19, 70, 142, 0.72) 100%) !important;
+        }
+        html.theme-vau #vau-hero-flight-grid path,
+        html.theme-vau #vau-hero-flight-grid circle {
+            stroke: #7DD3FC !important;
+        }
+        html.theme-vau #vau-hero-flight-grid text {
+            fill: rgba(244, 203, 104, 0.42) !important;
+        }
+        html.theme-vau #hero-theme-pill {
+            background: linear-gradient(120deg, #C88A22 0%, #E5B95C 100%) !important;
+            border-color: rgba(255, 241, 184, 0.7) !important;
+            color: #071D3D !important;
+            box-shadow: 0 6px 20px rgba(200, 138, 34, 0.42) !important;
+        }
+        html.theme-vau #hero-theme-pill span.bg-mu-gold {
+            background-color: #071D3D !important;
+        }
+        html.theme-vau #hero-theme-h1-line1 {
+            color: #FFFFFF !important;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
+        }
+        html.theme-vau #hero-theme-h1-line2 {
+            color: #F4CB68 !important;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35) !important;
+        }
+        html.theme-vau #view-home > div:first-child .lg\:col-span-7 > div.mt-3 {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(229, 185, 92, 0.38) !important;
+        }
+        html.theme-vau #view-home > div:first-child .lg\:col-span-7 > div.mt-3 p {
+            color: #F1F5F9 !important;
+        }
+        html.theme-vau #view-home > div:first-child .lg\:col-span-7 > div.mt-3 span.text-mu-gold {
+            color: #FBE122 !important;
+        }
+        html.theme-vau #view-home > div:first-child .lg\:col-span-7 > div.mt-3 span.bg-mu-red {
+            background-color: #E5B95C !important;
+        }
+        /* Pure white search bar popping crisply on Navy Hero */
+        html.theme-vau #vau-hero-search-input {
+            background: #FFFFFF !important;
+            border-color: rgba(229, 185, 92, 0.65) !important;
+            color: #0A2E5C !important;
+            box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45) !important;
+        }
+        /* Right-side Hero Stat Cards & Nearest Exam Card in Frosted Navy-Gold */
+        html.theme-vau #view-home > div:first-child .lg\:col-span-5 .grid > div,
+        html.theme-vau #vau-hero-exam-card {
+            background: rgba(6, 22, 48, 0.62) !important;
+            border-color: rgba(229, 185, 92, 0.36) !important;
+            box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.45) !important;
+        }
+        html.theme-vau #view-home > div:first-child .lg\:col-span-5 .grid > div span:first-child {
+            color: #B6D0F0 !important;
+        }
+        html.theme-vau #hero-stat-courses {
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #hero-stat-questions {
+            color: #F4CB68 !important;
+        }
+        html.theme-vau #hero-stat-progress {
+            color: #34D399 !important;
+        }
+        html.theme-vau #vau-hero-exam-card,
+        html.theme-vau #vau-hero-exam-card * {
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #vau-hero-exam-card .text-mu-gold,
+        html.theme-vau #vau-hero-exam-card i {
+            color: #F4CB68 !important;
+        }
+        html.theme-vau #vau-hero-exam-card .text-mu-muted {
+            color: #B6D0F0 !important;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-mu-black text-white selection:bg-mu-red selection:text-white">
