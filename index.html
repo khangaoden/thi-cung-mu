@@ -3531,6 +3531,96 @@
         html.theme-vau #view-home .group.rounded-2xl.overflow-hidden {
             box-shadow: 0 14px 32px -14px rgba(10, 46, 92, 0.2), 0 2px 6px -1px rgba(10, 46, 92, 0.07) !important;
         }
+
+        /* =====================================================================
+           UPGRADES #1 & #4: INTERACTIVE HERO CANVAS + 1.2s FINISH CUTSCENE
+           ===================================================================== */
+        .hero-ambient-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+            display: block;
+        }
+        #exam-finish-cutscene {
+            position: fixed;
+            inset: 0;
+            z-index: 210;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        @keyframes efcFadeLife {
+            0% { opacity: 0; }
+            14% { opacity: 1; }
+            78% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        @keyframes efcTitleSlam {
+            0% { opacity: 0; letter-spacing: 0.48em; transform: scale(1.18) translate3d(0, 10px, 0); }
+            24% { opacity: 1; letter-spacing: 0.16em; transform: scale(1) translate3d(0, 0, 0); }
+            76% { opacity: 1; letter-spacing: 0.19em; transform: scale(1.02) translate3d(0, 0, 0); }
+            100% { opacity: 0; letter-spacing: 0.28em; transform: scale(1.08) translate3d(0, -6px, 0); }
+        }
+        @keyframes efcSlashBeam {
+            0% { transform: scaleX(0); opacity: 0; }
+            24% { transform: scaleX(1.05); opacity: 1; }
+            74% { transform: scaleX(1); opacity: 0.9; }
+            100% { transform: scaleX(1.3); opacity: 0; }
+        }
+        @keyframes efcRunwayLight {
+            0%, 15% { opacity: 0.12; transform: scale(0.7); }
+            38% { opacity: 1; transform: scale(1.35); }
+            78% { opacity: 0.85; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.8); }
+        }
+        .efc-backdrop {
+            position: absolute;
+            inset: 0;
+            animation: efcFadeLife 1240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: opacity;
+        }
+        .efc-backdrop.mu {
+            background: radial-gradient(circle at 50% 45%, rgba(168, 22, 14, 0.92) 0%, rgba(18, 5, 7, 0.97) 58%, #070709 100%);
+        }
+        .efc-backdrop.vau {
+            background: radial-gradient(circle at 50% 40%, rgba(18, 64, 130, 0.94) 0%, rgba(7, 25, 56, 0.98) 62%, #040F24 100%);
+        }
+        .efc-stage {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            padding: 0 20px;
+            animation: efcFadeLife 1240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .efc-title {
+            font-family: 'Teko', 'Barlow Condensed', sans-serif;
+            font-size: clamp(46px, 9vw, 88px);
+            font-weight: 800;
+            line-height: 0.95;
+            text-transform: uppercase;
+            animation: efcTitleSlam 1240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform, opacity, letter-spacing;
+        }
+        .efc-beam {
+            width: min(560px, 84vw);
+            height: 3px;
+            border-radius: 999px;
+            animation: efcSlashBeam 1240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform, opacity;
+        }
+        .efc-runway-dot {
+            animation: efcRunwayLight 1240ms ease-out forwards;
+            animation-delay: var(--rd, 0ms);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-mu-black text-white selection:bg-mu-red selection:text-white">
@@ -3651,6 +3741,7 @@
             <div class="relative w-full overflow-hidden border-b border-mu-border bg-mu-black">
                 <!-- Ảnh nền trang chủ căn chỉnh trọng tâm rõ nét -->
                 <img id="hero-banner-img" src="" alt="Manchester United Hero Banner" class="absolute inset-0 w-full h-full object-cover object-[center_20%] transition-transform duration-700">
+                <canvas id="hero-ambient-canvas" class="hero-ambient-canvas" aria-hidden="true"></canvas>
                 <div id="hero-launch-beam" class="hero-launch-beam" aria-hidden="true"></div>
                 
                 <!-- Lớp phủ Gradient tối tăng độ tương phản -->
@@ -16505,6 +16596,9 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             });
 
             const score10 = total > 0 ? (correctCount / total) * 10 : 0;
+            if (typeof triggerExamFinishCutscene === 'function') {
+                triggerExamFinishCutscene(correctCount, total, score10);
+            }
             const elapsedSec = Math.max(0, m.totalDurationSec - m.secondsLeft);
             const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
             const ss = String(elapsedSec % 60).padStart(2, '0');
@@ -19686,6 +19780,294 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 }
             }
         })();
+
+        // =========================================================================
+        // #1: INTERACTIVE 60FPS HERO CANVAS (VAU Live ATC Radar | MU 3D Floodlights)
+        // =========================================================================
+        (function initInteractiveHeroCanvas() {
+            const canvas = document.getElementById('hero-ambient-canvas');
+            if (!canvas) return;
+            const heroWrap = canvas.parentElement;
+            const ctx = canvas.getContext('2d');
+            if (!ctx || !heroWrap) return;
+
+            let W = 1280, H = 320, dpr = 1;
+            let mouseX = -999, mouseY = -999, mouseInside = false;
+            let smoothMX = 0.5, smoothMY = 0.5;
+
+            function resize() {
+                const rect = heroWrap.getBoundingClientRect();
+                W = Math.max(320, Math.round(rect.width || 1280));
+                H = Math.max(200, Math.round(rect.height || 320));
+                dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvas.width = Math.round(W * dpr);
+                canvas.height = Math.round(H * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+
+            heroWrap.addEventListener('mousemove', (e) => {
+                const rect = heroWrap.getBoundingClientRect();
+                mouseX = e.clientX - rect.left;
+                mouseY = e.clientY - rect.top;
+                mouseInside = true;
+            }, { passive: true });
+            heroWrap.addEventListener('mouseleave', () => {
+                mouseInside = false;
+            }, { passive: true });
+
+            // VAU Live Aircraft targets
+            const callsigns = [
+                { code: 'VNA214', fl: 'FL340', x: 0.18, y: 0.72, vx: 0.24, vy: -0.07 },
+                { code: 'VJC182', fl: 'FL290', x: 0.62, y: 0.22, vx: 0.21, vy: 0.08 },
+                { code: 'BBA098', fl: 'FL310', x: 0.84, y: 0.68, vx: -0.22, vy: -0.06 },
+                { code: 'HVN605', fl: 'FL270', x: 0.42, y: 0.42, vx: 0.19, vy: -0.04 },
+                { code: 'SGN301', fl: 'FL220', x: 0.74, y: 0.84, vx: -0.18, vy: -0.09 }
+            ].map(p => ({ ...p, px: p.x * W, py: p.y * H, trail: [] }));
+
+            // MU Floating Stadium Embers
+            const embers = Array.from({ length: 30 }, (_, i) => ({
+                x: Math.random() * 1400,
+                y: Math.random() * 360,
+                r: 1.1 + Math.random() * 2.1,
+                vy: -(0.18 + Math.random() * 0.42),
+                vx: (Math.random() - 0.5) * 0.22,
+                depth: 0.4 + Math.random() * 0.8,
+                gold: i % 3 !== 0,
+                alpha: 0.22 + Math.random() * 0.45
+            }));
+
+            let sweepAngle = 0;
+
+            function drawVauRadar(dt) {
+                // Smooth radar sweep centered near right-center
+                const cx = W * 0.74;
+                const cy = H * 0.52;
+                const maxR = Math.min(W * 0.32, H * 0.92);
+                sweepAngle = (sweepAngle + dt * 0.00055) % (Math.PI * 2);
+
+                // Rotating translucent sweep wedge
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, maxR, sweepAngle - 0.52, sweepAngle);
+                ctx.closePath();
+                const sweepGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, maxR);
+                sweepGrad.addColorStop(0, 'rgba(56, 189, 248, 0.20)');
+                sweepGrad.addColorStop(1, 'rgba(56, 189, 248, 0.02)');
+                ctx.fillStyle = sweepGrad;
+                ctx.fill();
+
+                // Leading sweep line
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx + Math.cos(sweepAngle) * maxR, cy + Math.sin(sweepAngle) * maxR);
+                ctx.strokeStyle = 'rgba(125, 211, 252, 0.42)';
+                ctx.lineWidth = 1.4;
+                ctx.stroke();
+                ctx.restore();
+
+                // Update & draw aircraft blips + trails + callsign tags
+                let nearest = null;
+                let nearestDist = Infinity;
+
+                for (const ac of callsigns) {
+                    ac.px += ac.vx * (dt * 0.045);
+                    ac.py += ac.vy * (dt * 0.045);
+                    if (ac.px > W + 40) { ac.px = -30; ac.trail.length = 0; }
+                    if (ac.px < -40) { ac.px = W + 30; ac.trail.length = 0; }
+                    if (ac.py < -25) { ac.py = H + 20; ac.trail.length = 0; }
+                    if (ac.py > H + 25) { ac.py = -20; ac.trail.length = 0; }
+
+                    ac.trail.push({ x: ac.px, y: ac.py });
+                    if (ac.trail.length > 26) ac.trail.shift();
+
+                    // Contrail
+                    if (ac.trail.length > 2) {
+                        ctx.beginPath();
+                        ctx.moveTo(ac.trail[0].x, ac.trail[0].y);
+                        for (let i = 1; i < ac.trail.length; i++) ctx.lineTo(ac.trail[i].x, ac.trail[i].y);
+                        ctx.strokeStyle = 'rgba(125, 211, 252, 0.28)';
+                        ctx.lineWidth = 1.2;
+                        ctx.stroke();
+                    }
+
+                    // Aircraft blip dot + subtle halo
+                    ctx.beginPath();
+                    ctx.arc(ac.px, ac.py, 5.5, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(ac.px, ac.py, 2.3, 0, Math.PI * 2);
+                    ctx.fillStyle = '#F4CB68';
+                    ctx.fill();
+
+                    // Callsign label
+                    ctx.font = '700 9px monospace';
+                    ctx.fillStyle = 'rgba(224, 242, 254, 0.58)';
+                    ctx.fillText(`${ac.code} ${ac.fl}`, ac.px + 8, ac.py - 4);
+
+                    if (mouseInside) {
+                        const d = Math.hypot(ac.px - mouseX, ac.py - mouseY);
+                        if (d < nearestDist) { nearestDist = d; nearest = ac; }
+                    }
+                }
+
+                // Interactive Mouse Reticle + Live Bearing/Distance Telemetry (HDG / NM)
+                if (mouseInside && W >= 640) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(244, 203, 104, 0.55)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.arc(mouseX, mouseY, 15, 0, Math.PI * 2);
+                    ctx.stroke();
+                    // Precision ticks
+                    ctx.beginPath();
+                    ctx.moveTo(mouseX - 21, mouseY); ctx.lineTo(mouseX - 11, mouseY);
+                    ctx.moveTo(mouseX + 11, mouseY); ctx.lineTo(mouseX + 21, mouseY);
+                    ctx.moveTo(mouseX, mouseY - 21); ctx.lineTo(mouseX, mouseY - 11);
+                    ctx.moveTo(mouseX, mouseY + 11); ctx.lineTo(mouseX, mouseY + 21);
+                    ctx.stroke();
+
+                    if (nearest && nearestDist < 280) {
+                        ctx.setLineDash([4, 4]);
+                        ctx.strokeStyle = 'rgba(125, 211, 252, 0.52)';
+                        ctx.beginPath();
+                        ctx.moveTo(mouseX, mouseY);
+                        ctx.lineTo(nearest.px, nearest.py);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+
+                        const rad = Math.atan2(nearest.py - mouseY, nearest.px - mouseX);
+                        const deg = Math.round(((rad * 180 / Math.PI) + 450) % 360);
+                        const nm = (nearestDist / 11.5).toFixed(1);
+                        ctx.font = '700 10px monospace';
+                        ctx.fillStyle = 'rgba(244, 203, 104, 0.9)';
+                        ctx.fillText(`HDG ${String(deg).padStart(3, '0')}° • ${nm} NM`, mouseX + 20, mouseY - 10);
+                    }
+                    ctx.restore();
+                }
+            }
+
+            function drawMuFloodlights(dt, t) {
+                const targetMX = mouseInside ? (mouseX / W) : 0.5;
+                const targetMY = mouseInside ? (mouseY / H) : 0.5;
+                smoothMX += (targetMX - smoothMX) * 0.06;
+                smoothMY += (targetMY - smoothMY) * 0.06;
+                const pxShift = (smoothMX - 0.5) * 44;
+                const pyShift = (smoothMY - 0.5) * 18;
+
+                // 2 Volumetric Old Trafford diagonal floodlight beams with 3D parallax
+                const drawBeam = (originX, angleOffset, colorTop) => {
+                    ctx.save();
+                    ctx.translate(originX + pxShift * 0.65, -20 + pyShift * 0.4);
+                    const sway = Math.sin(t * 0.00055 + angleOffset) * 0.08 + (smoothMX - 0.5) * 0.12;
+                    ctx.rotate(sway);
+                    const grad = ctx.createLinearGradient(0, 0, 0, H * 1.2);
+                    grad.addColorStop(0, colorTop);
+                    grad.addColorStop(1, 'rgba(218, 41, 28, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.moveTo(-24, 0);
+                    ctx.lineTo(24, 0);
+                    ctx.lineTo(145, H * 1.25);
+                    ctx.lineTo(-145, H * 1.25);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                };
+
+                drawBeam(W * 0.18, 0, 'rgba(218, 41, 28, 0.14)');
+                drawBeam(W * 0.82, 2.2, 'rgba(251, 225, 34, 0.11)');
+
+                // Floating crimson-gold stadium embers with parallax depth
+                for (const em of embers) {
+                    em.y += em.vy * (dt * 0.06);
+                    em.x += em.vx * (dt * 0.06);
+                    if (em.y < -10) { em.y = H + 10; em.x = Math.random() * W; }
+                    if (em.x < -10) em.x = W + 10;
+                    if (em.x > W + 10) em.x = -10;
+
+                    const dx = em.x - pxShift * em.depth * 0.55;
+                    const dy = em.y - pyShift * em.depth * 0.45;
+                    ctx.beginPath();
+                    ctx.arc(dx, dy, em.r, 0, Math.PI * 2);
+                    ctx.fillStyle = em.gold
+                        ? `rgba(251, 225, 34, ${em.alpha})`
+                        : `rgba(218, 41, 28, ${em.alpha * 1.15})`;
+                    ctx.fill();
+                }
+            }
+
+            let lastT = performance.now();
+            function loop(now) {
+                const dt = Math.min(48, now - lastT);
+                lastT = now;
+                const homeEl = document.getElementById('view-home');
+                const visible = !document.hidden && homeEl && !homeEl.classList.contains('hidden');
+                if (visible) {
+                    ctx.clearRect(0, 0, W, H);
+                    if (document.documentElement.classList.contains('theme-vau')) {
+                        drawVauRadar(dt);
+                    } else {
+                        drawMuFloodlights(dt, now);
+                    }
+                }
+                requestAnimationFrame(loop);
+            }
+            requestAnimationFrame(loop);
+        })();
+
+        // =========================================================================
+        // #4: CINEMATIC 1.2s FINISH CUTSCENE ON MOCK SUBMIT (FULL TIME / TOUCHDOWN)
+        // =========================================================================
+        window.triggerExamFinishCutscene = function (correctCount, total, score10) {
+            const old = document.getElementById('exam-finish-cutscene');
+            if (old) old.remove();
+
+            const isVau = document.documentElement.classList.contains('theme-vau');
+            const el = document.createElement('div');
+            el.id = 'exam-finish-cutscene';
+            el.setAttribute('aria-hidden', 'true');
+
+            if (isVau) {
+                const lightsHtml = [0, 1, 2, 3, 4, 5].map(i => `
+                    <div class="flex items-center justify-between" style="width:${130 + i * 54}px;">
+                        <span class="efc-runway-dot w-2.5 h-2.5 rounded-full bg-[#FBE122] shadow-[0_0_12px_#FBE122]" style="--rd:${i * 55}ms;"></span>
+                        <span class="efc-runway-dot w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]" style="--rd:${i * 55}ms;"></span>
+                    </div>
+                `).join('');
+                el.innerHTML = `
+                    <div class="efc-backdrop vau"></div>
+                    <div class="efc-stage">
+                        <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA" class="h-12 w-auto object-contain mb-1 drop-shadow-[0_4px_18px_rgba(56,189,248,0.45)]">
+                        <div class="efc-beam" style="background: linear-gradient(90deg, transparent, #38BDF8, #FBE122, #38BDF8, transparent);"></div>
+                        <div class="efc-title text-white drop-shadow-[0_6px_24px_rgba(56,189,248,0.5)]">TOUCHDOWN</div>
+                        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-[#F4CB68]">FLIGHT LOG COMPLETED • ${correctCount}/${total} CÂU</div>
+                        <div class="mt-4 flex flex-col items-center gap-2.5 opacity-90">${lightsHtml}</div>
+                    </div>
+                `;
+            } else {
+                const muLogo = document.getElementById('navbar-logo')?.src || ASSETS_CONFIG.logoUrl;
+                el.innerHTML = `
+                    <div class="efc-backdrop mu"></div>
+                    <div class="efc-stage">
+                        <img src="${muLogo}" alt="MU" class="w-16 h-16 object-contain mb-1 drop-shadow-[0_6px_22px_rgba(251,225,34,0.45)]">
+                        <div class="efc-beam" style="background: linear-gradient(90deg, transparent, #DA291C, #FBE122, #DA291C, transparent);"></div>
+                        <div class="efc-title text-white drop-shadow-[0_6px_26px_rgba(218,41,28,0.75)]">FULL TIME</div>
+                        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-[#FBE122]">OLD TRAFFORD • ${correctCount}/${total} CÂU (${Number(score10 || 0).toFixed(1)} Đ)</div>
+                        <div class="efc-beam mt-1" style="background: linear-gradient(90deg, transparent, #FBE122, #DA291C, #FBE122, transparent);"></div>
+                    </div>
+                `;
+            }
+
+            document.body.appendChild(el);
+            setTimeout(() => {
+                if (el.parentNode) el.remove();
+            }, 1260);
+        };
     </script>
 
     <!-- VISITOR VERIFICATION GATE (Chỉ hiện trên thiết bị mới chưa xác minh) -->
