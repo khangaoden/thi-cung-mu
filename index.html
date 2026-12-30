@@ -3723,6 +3723,12 @@
                 <button onclick="openBackupModal()" title="Cài đặt, Giao diện màu & Sao lưu dữ liệu" class="mu-tactile-btn w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-[#181920] hover:bg-[#22242E] border border-white/10 hover:border-mu-red text-mu-muted hover:text-white transition-all flex items-center justify-center flex-shrink-0">
                     <i class="fa-solid fa-gear text-xs sm:text-base"></i>
                 </button>
+
+                <!-- Nút Quản trị riêng (ẩn mặc định với mọi người — chỉ hiện trên máy đã mở khóa Admin PIN) -->
+                <button id="nav-btn-admin" type="button" onclick="openAdminMonitorPanel()" title="Bảng giám sát truy cập & chặn thiết bị (Chỉ chủ web)" class="hidden mu-tactile-btn px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/70 text-[11px] sm:text-xs font-extrabold text-amber-300 transition-all items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span class="hidden sm:inline">Quản trị</span>
+                </button>
             </div>
             </div>
         </div>
@@ -19718,17 +19724,37 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 }
 
                 const devInfo = getDeviceSummary();
+                let geoLocation = 'Không xác định';
+                let ipAddr = '';
+                try {
+                    const ctrl = new AbortController();
+                    const tOut = setTimeout(() => ctrl.abort(), 2500);
+                    const gRes = await fetch('https://ipwho.is/', { signal: ctrl.signal });
+                    clearTimeout(tOut);
+                    if (gRes.ok) {
+                        const g = await gRes.json();
+                        if (g && g.success !== false) {
+                            const parts = [g.city, g.region, g.country].filter(Boolean);
+                            if (parts.length) geoLocation = parts.join(', ');
+                            if (g.ip) ipAddr = g.ip;
+                        }
+                    }
+                } catch (e) {}
+
                 const now = new Date();
                 const pad = n => String(n).padStart(2, '0');
                 const vnNow = new Date(now.getTime() + 7 * 3600 * 1000);
                 const timestampVN = `${pad(vnNow.getUTCDate())}/${pad(vnNow.getUTCMonth() + 1)}/${vnNow.getUTCFullYear()} ${pad(vnNow.getUTCHours())}:${pad(vnNow.getUTCMinutes())}:${pad(vnNow.getUTCSeconds())}`;
 
                 const record = {
+                    action: 'log',
                     fullName: check.formattedName,
                     deviceId: getOrCreateDeviceId(),
                     os: devInfo.os,
                     browser: devInfo.browser,
                     screen: devInfo.screen,
+                    location: geoLocation,
+                    ip: ipAddr,
                     timestamp: timestampVN,
                     pageUrl: location.href
                 };
@@ -20068,7 +20094,347 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 if (el.parentNode) el.remove();
             }, 1260);
         };
+
+        // =========================================================================
+        // PRIVATE ADMIN MONITOR & REMOTE DEVICE BLOCK (Chỉ mở trên máy chủ web)
+        // =========================================================================
+        (function initPrivateAdminMonitor() {
+            const ADMIN_PIN_KEY = 'mu_vau_admin_pin_v1';
+            const DEVICE_UID_KEY = 'mu_vau_device_uid_v1';
+            let cachedVisitors = [];
+
+            function getSavedPin() {
+                try { return localStorage.getItem(ADMIN_PIN_KEY) || ''; } catch (e) { return ''; }
+            }
+            function syncAdminButtonVisibility() {
+                const btn = document.getElementById('nav-btn-admin');
+                if (!btn) return;
+                if (getSavedPin()) {
+                    btn.classList.remove('hidden');
+                    btn.classList.add('flex');
+                } else {
+                    btn.classList.add('hidden');
+                    btn.classList.remove('flex');
+                }
+            }
+
+            // Kiểm tra trạng thái thiết bị hiện tại có bị Admin chặn / yêu cầu reset từ xa không
+            async function checkCurrentDeviceAccess() {
+                if (!VISITOR_SHEET_WEBHOOK_URL) return;
+                // Không tự khóa máy đang giữ quyền Admin
+                if (getSavedPin()) return;
+                let uid = '';
+                try { uid = localStorage.getItem(DEVICE_UID_KEY) || ''; } catch (e) {}
+                if (!uid) return;
+                try {
+                    const res = await fetch(`${VISITOR_SHEET_WEBHOOK_URL}?action=check&deviceId=${encodeURIComponent(uid)}&_t=${Date.now()}`, { cache: 'no-store' });
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const status = String(data?.status || '').toUpperCase();
+                    if (status === 'BLOCKED') {
+                        const screen = document.getElementById('visitor-blocked-screen');
+                        if (screen) {
+                            const idEl = document.getElementById('blocked-device-id-label');
+                            if (idEl) idEl.textContent = uid;
+                            screen.classList.remove('hidden');
+                            document.body.style.overflow = 'hidden';
+                        }
+                    } else if (status === 'RESET') {
+                        try { localStorage.removeItem(VISITOR_VERIFY_STORAGE_KEY); } catch (e) {}
+                        const gate = document.getElementById('visitor-verify-gate');
+                        if (gate) {
+                            gate.classList.remove('hidden');
+                            document.body.style.overflow = 'hidden';
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // Bí mật mở khóa Admin: bấm 5 lần liên tiếp vào Logo MU trên Header (trong 2.2 giây)
+            let logoClicks = 0;
+            let logoClickTimer = null;
+            const navLogo = document.getElementById('navbar-logo');
+            if (navLogo) {
+                navLogo.addEventListener('click', (e) => {
+                    logoClicks++;
+                    clearTimeout(logoClickTimer);
+                    logoClickTimer = setTimeout(() => { logoClicks = 0; }, 2200);
+                    if (logoClicks >= 5) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        logoClicks = 0;
+                        window.openAdminPinModal();
+                    }
+                });
+            }
+
+            // Hoặc mở qua ?admin=1
+            if (new URLSearchParams(location.search).get('admin') === '1') {
+                setTimeout(() => {
+                    if (getSavedPin()) window.openAdminMonitorPanel();
+                    else window.openAdminPinModal();
+                }, 400);
+            }
+
+            window.openAdminPinModal = function () {
+                const modal = document.getElementById('admin-pin-modal');
+                const err = document.getElementById('admin-pin-error');
+                const inp = document.getElementById('admin-pin-input');
+                if (err) err.classList.add('hidden');
+                if (inp) inp.value = '';
+                if (modal) modal.classList.remove('hidden');
+                setTimeout(() => inp && inp.focus(), 80);
+            };
+            window.closeAdminPinModal = function () {
+                document.getElementById('admin-pin-modal')?.classList.add('hidden');
+            };
+
+            window.submitAdminPin = async function (ev) {
+                if (ev) ev.preventDefault();
+                const inp = document.getElementById('admin-pin-input');
+                const err = document.getElementById('admin-pin-error');
+                const btn = document.getElementById('admin-pin-submit');
+                const pin = (inp?.value || '').trim();
+                if (!pin) return;
+                if (btn) { btn.disabled = true; btn.textContent = 'Đang xác thực...'; }
+                try {
+                    const res = await fetch(`${VISITOR_SHEET_WEBHOOK_URL}?action=list&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: 'no-store' });
+                    const data = await res.json();
+                    if (data && data.ok) {
+                        try { localStorage.setItem(ADMIN_PIN_KEY, pin); } catch (e) {}
+                        syncAdminButtonVisibility();
+                        closeAdminPinModal();
+                        cachedVisitors = Array.isArray(data.rows) ? data.rows : [];
+                        window.openAdminMonitorPanel(true);
+                    } else {
+                        if (err) {
+                            err.textContent = data?.error || 'Sai mã PIN quản trị (hoặc chưa cập nhật Apps Script mới).';
+                            err.classList.remove('hidden');
+                        }
+                    }
+                } catch (e) {
+                    if (err) {
+                        err.textContent = 'Không kết nối được Apps Script. Hãy kiểm tra lại bản triển khai Web App mới nhất.';
+                        err.classList.remove('hidden');
+                    }
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = 'Mở khóa Quản trị'; }
+                }
+            };
+
+            window.logoutAdminMode = function () {
+                try { localStorage.removeItem(ADMIN_PIN_KEY); } catch (e) {}
+                syncAdminButtonVisibility();
+                window.closeAdminMonitorPanel();
+            };
+
+            window.openAdminMonitorPanel = function (skipFetch = false) {
+                if (!getSavedPin()) { window.openAdminPinModal(); return; }
+                const modal = document.getElementById('admin-monitor-modal');
+                if (modal) modal.classList.remove('hidden');
+                if (skipFetch) renderAdminVisitorsTable();
+                else window.refreshAdminVisitors();
+            };
+
+            window.closeAdminMonitorPanel = function () {
+                document.getElementById('admin-monitor-modal')?.classList.add('hidden');
+            };
+
+            window.refreshAdminVisitors = async function () {
+                const pin = getSavedPin();
+                if (!pin) return;
+                const statusEl = document.getElementById('admin-monitor-status');
+                if (statusEl) statusEl.textContent = 'Đang tải dữ liệu từ Google Sheet...';
+                try {
+                    const res = await fetch(`${VISITOR_SHEET_WEBHOOK_URL}?action=list&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`, { cache: 'no-store' });
+                    const data = await res.json();
+                    if (data && data.ok) {
+                        cachedVisitors = Array.isArray(data.rows) ? data.rows : [];
+                        renderAdminVisitorsTable();
+                        if (statusEl) statusEl.textContent = `Cập nhật lúc ${new Date().toLocaleTimeString('vi-VN')} • Tổng ${cachedVisitors.length} lượt truy cập`;
+                    } else {
+                        if (statusEl) statusEl.textContent = data?.error || 'Lỗi xác thực PIN.';
+                    }
+                } catch (e) {
+                    if (statusEl) statusEl.textContent = 'Lỗi kết nối Google Sheet.';
+                }
+            };
+
+            window.renderAdminVisitorsTable = function () {
+                const tbody = document.getElementById('admin-visitors-tbody');
+                const search = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+                const statTotal = document.getElementById('admin-stat-total');
+                const statActive = document.getElementById('admin-stat-active');
+                const statBlocked = document.getElementById('admin-stat-blocked');
+                if (!tbody) return;
+
+                const blockedCount = cachedVisitors.filter(r => String(r.status || '').toUpperCase() === 'BLOCKED').length;
+                if (statTotal) statTotal.textContent = cachedVisitors.length;
+                if (statBlocked) statBlocked.textContent = blockedCount;
+                if (statActive) statActive.textContent = Math.max(0, cachedVisitors.length - blockedCount);
+
+                const filtered = cachedVisitors.filter(r => {
+                    if (!search) return true;
+                    return `${r.fullName} ${r.deviceId} ${r.location} ${r.os} ${r.browser} ${r.ip}`.toLowerCase().includes(search);
+                });
+
+                if (!filtered.length) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-xs text-gray-400">Chưa có dữ liệu thiết bị phù hợp.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = filtered.map(r => {
+                    const st = String(r.status || 'ACTIVE').toUpperCase();
+                    const isBlocked = st === 'BLOCKED';
+                    const isReset = st === 'RESET';
+                    const badge = isBlocked
+                        ? '<span class="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-500/60 text-red-300 text-[10px] font-extrabold">ĐÃ CHẶN</span>'
+                        : (isReset
+                            ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/60 text-amber-300 text-[10px] font-extrabold">ĐÃ RESET</span>'
+                            : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/60 text-emerald-300 text-[10px] font-extrabold">CHO PHÉP</span>');
+                    const devEsc = escapeHtml(r.deviceId || '');
+                    return `
+                        <tr class="border-b border-white/10 hover:bg-white/[0.03] transition-colors">
+                            <td class="px-3 py-2.5 align-top">
+                                <div class="font-bold text-white text-xs sm:text-sm">${escapeHtml(r.fullName || '—')}</div>
+                                <div class="text-[10px] font-mono text-gray-400">${escapeHtml(r.timestamp || '')}</div>
+                            </td>
+                            <td class="px-3 py-2.5 align-top text-xs text-gray-200">
+                                <div><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i>${escapeHtml(r.location || 'Không xác định')}</div>
+                                ${r.ip ? `<div class="text-[10px] font-mono text-gray-400">${escapeHtml(r.ip)}</div>` : ''}
+                            </td>
+                            <td class="px-3 py-2.5 align-top text-xs text-gray-200">
+                                <div>${escapeHtml(r.os || '')} • ${escapeHtml(r.browser || '')}</div>
+                                <div class="text-[10px] font-mono text-sky-300">${devEsc} <span class="text-gray-500">(${escapeHtml(r.screen || '')})</span></div>
+                            </td>
+                            <td class="px-3 py-2.5 align-top">${badge}</td>
+                            <td class="px-3 py-2.5 align-top text-right whitespace-nowrap">
+                                <div class="inline-flex items-center gap-1.5">
+                                    ${isBlocked
+                                        ? `<button type="button" onclick="adminSetDeviceStatus('${devEsc}','ACTIVE')" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/45 border border-emerald-500/60 text-emerald-200 text-[11px] font-bold">Mở chặn</button>`
+                                        : `<button type="button" onclick="adminSetDeviceStatus('${devEsc}','BLOCKED')" class="px-2.5 py-1 rounded-lg bg-red-600/30 hover:bg-red-600/55 border border-red-500/70 text-red-200 text-[11px] font-bold">Chặn ngay</button>`}
+                                    <button type="button" onclick="adminSetDeviceStatus('${devEsc}','RESET')" title="Bắt thiết bị này xác minh lại" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-gray-200 text-[11px] font-bold">Reset</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            };
+
+            window.adminSetDeviceStatus = async function (deviceId, newStatus) {
+                const pin = getSavedPin();
+                if (!pin || !deviceId) return;
+                const statusEl = document.getElementById('admin-monitor-status');
+                if (statusEl) statusEl.textContent = `Đang cập nhật ${deviceId} → ${newStatus}...`;
+                try {
+                    const res = await fetch(`${VISITOR_SHEET_WEBHOOK_URL}?action=setStatus&pin=${encodeURIComponent(pin)}&deviceId=${encodeURIComponent(deviceId)}&status=${encodeURIComponent(newStatus)}&_t=${Date.now()}`, { cache: 'no-store' });
+                    const data = await res.json();
+                    if (data && data.ok) {
+                        await window.refreshAdminVisitors();
+                    } else if (statusEl) {
+                        statusEl.textContent = data?.error || 'Cập nhật thất bại.';
+                    }
+                } catch (e) {
+                    if (statusEl) statusEl.textContent = 'Lỗi kết nối khi cập nhật trạng thái.';
+                }
+            };
+
+            syncAdminButtonVisibility();
+            checkCurrentDeviceAccess();
+            setInterval(checkCurrentDeviceAccess, 45000);
+        })();
     </script>
+
+    <!-- MÀN HÌNH KHÓA KHI THIẾT BỊ BỊ ADMIN CHẶN TỪ XA -->
+    <div id="visitor-blocked-screen" class="hidden fixed inset-0 z-[250] bg-[#07070A]/98 backdrop-blur-xl flex items-center justify-center p-4">
+        <div class="max-w-md w-full rounded-2xl bg-[#13141B] border border-red-500/60 p-6 sm:p-7 text-center space-y-4 shadow-2xl">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-red-500/20 border border-red-500/60 text-red-400 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-ban"></i>
+            </div>
+            <h2 class="font-sport text-3xl font-bold uppercase text-white tracking-wide">Quyền Truy Cập Bị Thu Hồi</h2>
+            <p class="text-sm text-gray-300 leading-relaxed">
+                Thiết bị của bạn đã bị quản trị viên chặn quyền truy cập vào hệ thống ôn thi.
+            </p>
+            <div class="px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs font-mono text-gray-400">
+                Mã thiết bị: <strong id="blocked-device-id-label" class="text-red-300">--</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL NHẬP PIN MỞ KHÓA CHẾ ĐỘ QUẢN TRỊ (Bấm 5 lần vào Logo MU để hiện) -->
+    <div id="admin-pin-modal" class="hidden fixed inset-0 z-[240] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="max-w-sm w-full rounded-2xl bg-[#14151D] border border-amber-400/50 p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 text-amber-300 font-bold text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Mở Khóa Quản Trị</span>
+                </div>
+                <button type="button" onclick="closeAdminPinModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitAdminPin(event)" class="space-y-3">
+                <input id="admin-pin-input" type="password" placeholder="Nhập mã PIN quản trị của bạn..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0B0F] border border-white/15 focus:border-amber-400 focus:outline-none text-white text-sm font-semibold">
+                <p id="admin-pin-error" class="hidden text-xs text-red-300 font-semibold"></p>
+                <button id="admin-pin-submit" type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all">Mở khóa Quản trị</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BẢNG GIÁM SÁT TRUY CẬP & CHẶN THIẾT BỊ (CHỈ HIỆN TRÊN MÁY CHỦ WEB) -->
+    <div id="admin-monitor-modal" class="hidden fixed inset-0 z-[235] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+        <div class="max-w-5xl w-full max-h-[88vh] flex flex-col rounded-2xl bg-[#12131A] border border-amber-400/45 shadow-2xl overflow-hidden">
+            <div class="px-4 sm:px-6 py-4 bg-gradient-to-r from-[#1A1412] via-[#171923] to-[#121826] border-b border-white/10 flex items-center justify-between gap-3 flex-wrap">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-radar"></i></span>
+                    <div>
+                        <h3 class="font-sport text-xl sm:text-2xl font-bold uppercase text-white leading-tight">Trung Tâm Giám Sát Truy Cập</h3>
+                        <p id="admin-monitor-status" class="text-[11px] text-gray-400">Chỉ hiển thị trên thiết bị quản trị đã xác thực PIN</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="refreshAdminVisitors()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-rotate"></i><span>Làm mới</span></button>
+                    <button type="button" onclick="logoutAdminMode()" class="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/35 border border-red-500/50 text-xs font-bold text-red-200">Ẩn Admin</button>
+                    <button type="button" onclick="closeAdminMonitorPanel()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3 text-center">
+                        <div class="text-[10px] font-bold uppercase text-gray-400">Tổng lượt / Thiết bị</div>
+                        <div id="admin-stat-total" class="font-sport text-2xl sm:text-3xl font-bold text-white">0</div>
+                    </div>
+                    <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-center">
+                        <div class="text-[10px] font-bold uppercase text-emerald-300">Đang cho phép</div>
+                        <div id="admin-stat-active" class="font-sport text-2xl sm:text-3xl font-bold text-emerald-300">0</div>
+                    </div>
+                    <div class="rounded-xl bg-red-500/10 border border-red-500/30 p-3 text-center">
+                        <div class="text-[10px] font-bold uppercase text-red-300">Đã chặn</div>
+                        <div id="admin-stat-blocked" class="font-sport text-2xl sm:text-3xl font-bold text-red-300">0</div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                    <input id="admin-search-input" type="text" oninput="renderAdminVisitorsTable()" placeholder="Tìm theo họ tên, vị trí, mã thiết bị, IP, hệ điều hành..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#0A0B0F] border border-white/15 focus:border-amber-400 focus:outline-none text-white text-xs sm:text-sm">
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-white/10 bg-[#0A0B0F]">
+                    <table class="min-w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-white/[0.04] border-b border-white/10 text-[10px] uppercase tracking-wider text-amber-300">
+                                <th class="px-3 py-2.5">Người truy cập</th>
+                                <th class="px-3 py-2.5">Vị trí / IP</th>
+                                <th class="px-3 py-2.5">Thiết bị</th>
+                                <th class="px-3 py-2.5">Trạng thái</th>
+                                <th class="px-3 py-2.5 text-right">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-visitors-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- VISITOR VERIFICATION GATE (Chỉ hiện trên thiết bị mới chưa xác minh) -->
     <div id="visitor-verify-gate" class="hidden" role="dialog" aria-modal="true" aria-labelledby="vv-title">
