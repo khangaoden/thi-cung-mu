@@ -3555,8 +3555,7 @@
             overflow: hidden;
         }
         @keyframes efcFadeLife {
-            0% { opacity: 0; }
-            4% { opacity: 1; }
+            0% { opacity: 1; }
             91% { opacity: 1; }
             100% { opacity: 0; }
         }
@@ -3599,10 +3598,12 @@
             will-change: opacity;
         }
         .efc-backdrop.mu {
-            background: radial-gradient(circle at 50% 45%, rgba(168, 22, 14, 0.94) 0%, rgba(16, 4, 6, 0.99) 56%, #050507 100%);
+            background-color: #050507;
+            background-image: radial-gradient(circle at 50% 45%, #8F130C 0%, #1C0507 52%, #050507 100%);
         }
         .efc-backdrop.vau {
-            background: radial-gradient(circle at 50% 40%, rgba(16, 60, 125, 0.96) 0%, rgba(6, 22, 50, 0.99) 60%, #020A1A 100%);
+            background-color: #020A1A;
+            background-image: radial-gradient(circle at 50% 40%, #0E3A78 0%, #061838 56%, #020A1A 100%);
         }
         .efc-flash-burst {
             position: absolute;
@@ -16838,9 +16839,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             });
 
             const score10 = total > 0 ? (correctCount / total) * 10 : 0;
-            if (typeof triggerExamFinishCutscene === 'function') {
-                triggerExamFinishCutscene(correctCount, total, score10);
-            }
             const elapsedSec = Math.max(0, m.totalDurationSec - m.secondsLeft);
             const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
             const ss = String(elapsedSec % 60).padStart(2, '0');
@@ -16865,9 +16863,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             const score10El = document.getElementById('mock-result-score10');
             if (score10El) score10El.textContent = '0.00';
-            setTimeout(() => {
-                animateNumberValue(score10El, 0, score10, 1550, v => v.toFixed(2));
-            }, 4950);
             // 5.3 Heritage Gold (#FBE122) reserved for 9.0-10.0 milestone or new personal record
             const isHighScore = score10 >= 9.0 || isNewRecord;
             if (isHighScore) {
@@ -16882,26 +16877,21 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
             const percentEl = document.getElementById('mock-result-percent');
-            if (percentEl) animateNumberValue(percentEl, 0, percent, 1800, v => `${Math.round(v)}%`);
+            if (percentEl) percentEl.textContent = '0%';
             const ringEl = document.getElementById('mock-result-ring-circle');
+            const circumference = 339.292;
             if (ringEl) {
-                const circumference = 339.292;
                 ringEl.style.transition = 'none';
                 ringEl.style.strokeDashoffset = circumference;
-                void ringEl.getBoundingClientRect();
-                ringEl.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s ease';
                 const isVauTheme = document.documentElement.classList.contains('theme-vau');
                 const ringColor = isVauTheme
                     ? (isHighScore ? '#C9932B' : (score10 >= 7.0 ? '#0B7A53' : (score10 >= 5.0 ? '#1D63B8' : '#D92D20')))
                     : (isHighScore ? '#FBE122' : (score10 >= 7.0 ? '#10B981' : (score10 >= 5.0 ? '#F59E0B' : '#EF4444')));
                 ringEl.setAttribute('stroke', ringColor);
-                requestAnimationFrame(() => {
-                    ringEl.style.strokeDashoffset = (circumference * (1 - percent / 100)).toFixed(2);
-                });
             }
 
             const fracEl = document.getElementById('mock-result-correct-fraction');
-            if (fracEl) animateNumberValue(fracEl, 0, correctCount, 1800, v => `${Math.round(v)} / ${total}`);
+            if (fracEl) fracEl.textContent = `0 / ${total}`;
             document.getElementById('mock-result-time-taken').textContent = `${mm}:${ss}`;
 
             const tierBadge = document.getElementById('mock-player-tier-badge');
@@ -16965,11 +16955,6 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 playerBanner.style.transition = 'none';
                 playerBanner.style.opacity = '0';
                 playerBanner.style.transform = 'translateY(12px) scale(0.97)';
-                window._mockBannerRevealTimer = setTimeout(() => {
-                    playerBanner.style.transition = 'opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
-                    playerBanner.style.opacity = '1';
-                    playerBanner.style.transform = 'translateY(0) scale(1)';
-                }, 1820);
             }
             tierBadge.className = badgeClass;
             if (playerAvatar) {
@@ -16990,10 +16975,48 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             document.getElementById('count-review-unanswered').textContent = unansweredCount;
 
             document.getElementById('mock-exam-body').classList.add('hidden');
-            document.getElementById('mock-result-container').classList.remove('hidden');
+            const resultContainer = document.getElementById('mock-result-container');
+            resultContainer.classList.remove('hidden');
             setMockReviewFilter('all');
             recordDailyStudyStreak();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
+
+            let resultsRevealed = false;
+            const revealMockResultsNow = () => {
+                if (resultsRevealed) return;
+                resultsRevealed = true;
+                resultContainer.style.transition = 'opacity 0.38s ease';
+                resultContainer.style.visibility = 'visible';
+                resultContainer.style.opacity = '1';
+                resultContainer.style.pointerEvents = '';
+                if (score10El) animateNumberValue(score10El, 0, score10, 1500, v => v.toFixed(2));
+                if (percentEl) animateNumberValue(percentEl, 0, percent, 1500, v => `${Math.round(v)}%`);
+                if (fracEl) animateNumberValue(fracEl, 0, correctCount, 1500, v => `${Math.round(v)} / ${total}`);
+                if (ringEl) {
+                    void ringEl.getBoundingClientRect();
+                    ringEl.style.transition = 'stroke-dashoffset 1.55s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s ease';
+                    requestAnimationFrame(() => {
+                        ringEl.style.strokeDashoffset = (circumference * (1 - percent / 100)).toFixed(2);
+                    });
+                }
+                if (playerBanner) {
+                    window._mockBannerRevealTimer = setTimeout(() => {
+                        playerBanner.style.transition = 'opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+                        playerBanner.style.opacity = '1';
+                        playerBanner.style.transform = 'translateY(0) scale(1)';
+                    }, 420);
+                }
+            };
+
+            if (typeof triggerExamFinishCutscene === 'function') {
+                resultContainer.style.transition = 'none';
+                resultContainer.style.visibility = 'hidden';
+                resultContainer.style.opacity = '0';
+                resultContainer.style.pointerEvents = 'none';
+                triggerExamFinishCutscene(correctCount, total, score10, revealMockResultsNow);
+            } else {
+                revealMockResultsNow();
+            }
         }
 
         function setMockReviewFilter(filterMode) {
@@ -20300,7 +20323,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         // =========================================================================
         // #4: CINEMATIC 5.5s 3-ACT SUSPENSE REVEAL (VAR WALKOUT / GPWS TOUCHDOWN)
         // =========================================================================
-        window.triggerExamFinishCutscene = function (correctCount, total, score10) {
+        window.triggerExamFinishCutscene = function (correctCount, total, score10, onRevealResults) {
             const old = document.getElementById('exam-finish-cutscene');
             if (old) old.remove();
 
@@ -20311,9 +20334,16 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             let timers = [];
             let scanInterval = null;
+            let revealCalled = false;
+            const triggerRevealOnce = () => {
+                if (revealCalled) return;
+                revealCalled = true;
+                if (typeof onRevealResults === 'function') onRevealResults();
+            };
             const closeCutscene = () => {
                 timers.forEach(t => clearTimeout(t));
                 if (scanInterval) clearInterval(scanInterval);
+                triggerRevealOnce();
                 if (el.parentNode) el.remove();
             };
 
@@ -20442,6 +20472,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 }
             }, 3450));
 
+            timers.push(setTimeout(triggerRevealOnce, 5050));
             timers.push(setTimeout(closeCutscene, 5520));
         };
 
