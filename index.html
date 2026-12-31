@@ -3548,7 +3548,7 @@
             position: fixed;
             inset: 0;
             z-index: 210;
-            pointer-events: none;
+            pointer-events: auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -3556,69 +3556,137 @@
         }
         @keyframes efcFadeLife {
             0% { opacity: 0; }
-            14% { opacity: 1; }
-            78% { opacity: 1; }
+            6% { opacity: 1; }
+            87% { opacity: 1; }
             100% { opacity: 0; }
         }
-        @keyframes efcTitleSlam {
-            0% { opacity: 0; letter-spacing: 0.48em; transform: scale(1.18) translate3d(0, 10px, 0); }
-            24% { opacity: 1; letter-spacing: 0.16em; transform: scale(1) translate3d(0, 0, 0); }
-            76% { opacity: 1; letter-spacing: 0.19em; transform: scale(1.02) translate3d(0, 0, 0); }
-            100% { opacity: 0; letter-spacing: 0.28em; transform: scale(1.08) translate3d(0, -6px, 0); }
+        @keyframes efcHeartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(0.98); }
+            42% { transform: scale(1.07); }
+            58% { transform: scale(1); }
+        }
+        @keyframes efcProgressFill {
+            0% { width: 0%; }
+            40% { width: 62%; }
+            66% { width: 88%; }
+            74% { width: 100%; }
+            100% { width: 100%; }
+        }
+        @keyframes efcSuspenseOut {
+            0%, 62% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            70%, 100% { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.94); }
+        }
+        @keyframes efcFinalBurst {
+            0%, 66% { opacity: 0; letter-spacing: 0.48em; transform: scale(1.24) translate3d(0, 12px, 0); }
+            75% { opacity: 1; letter-spacing: 0.14em; transform: scale(1) translate3d(0, 0, 0); }
+            90% { opacity: 1; letter-spacing: 0.18em; transform: scale(1.03) translate3d(0, 0, 0); }
+            100% { opacity: 0; letter-spacing: 0.28em; transform: scale(1.1) translate3d(0, -8px, 0); }
+        }
+        @keyframes efcFlashBang {
+            0%, 65% { opacity: 0; }
+            70% { opacity: 0.55; }
+            82%, 100% { opacity: 0; }
         }
         @keyframes efcSlashBeam {
-            0% { transform: scaleX(0); opacity: 0; }
-            24% { transform: scaleX(1.05); opacity: 1; }
-            74% { transform: scaleX(1); opacity: 0.9; }
+            0%, 64% { transform: scaleX(0); opacity: 0; }
+            74% { transform: scaleX(1.06); opacity: 1; }
+            90% { transform: scaleX(1); opacity: 0.9; }
             100% { transform: scaleX(1.3); opacity: 0; }
         }
         @keyframes efcRunwayLight {
-            0%, 15% { opacity: 0.12; transform: scale(0.7); }
-            38% { opacity: 1; transform: scale(1.35); }
-            78% { opacity: 0.85; transform: scale(1); }
+            0%, 28% { opacity: 0.15; transform: scale(0.75); }
+            55% { opacity: 1; transform: scale(1.45); }
+            85% { opacity: 0.9; transform: scale(1.05); }
             100% { opacity: 0; transform: scale(0.8); }
+        }
+        @keyframes efcSpinSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
         .efc-backdrop {
             position: absolute;
             inset: 0;
-            animation: efcFadeLife 1240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: efcFadeLife 3450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
             will-change: opacity;
         }
         .efc-backdrop.mu {
-            background: radial-gradient(circle at 50% 45%, rgba(168, 22, 14, 0.92) 0%, rgba(18, 5, 7, 0.97) 58%, #070709 100%);
+            background: radial-gradient(circle at 50% 45%, rgba(168, 22, 14, 0.94) 0%, rgba(18, 5, 7, 0.98) 58%, #060608 100%);
         }
         .efc-backdrop.vau {
-            background: radial-gradient(circle at 50% 40%, rgba(18, 64, 130, 0.94) 0%, rgba(7, 25, 56, 0.98) 62%, #040F24 100%);
+            background: radial-gradient(circle at 50% 40%, rgba(18, 64, 130, 0.95) 0%, rgba(7, 25, 56, 0.98) 62%, #030C1E 100%);
+        }
+        .efc-flash {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 8;
+            animation: efcFlashBang 3450ms ease-out forwards;
         }
         .efc-stage {
             position: relative;
             z-index: 5;
+            width: 100%;
+            max-width: 640px;
+            min-height: 290px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             text-align: center;
-            gap: 10px;
             padding: 0 20px;
-            animation: efcFadeLife 1240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: efcFadeLife 3450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .efc-phase-suspense {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            animation: efcSuspenseOut 3450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+        .efc-phase-reveal {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: efcFinalBurst 3450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform, opacity;
+        }
+        .efc-logo-pulse {
+            animation: efcHeartbeat 920ms ease-in-out infinite;
+        }
+        .efc-radar-spinner {
+            animation: efcSpinSlow 1.4s linear infinite;
+        }
+        .efc-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            animation: efcProgressFill 3450ms cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
         }
         .efc-title {
             font-family: 'Teko', 'Barlow Condensed', sans-serif;
-            font-size: clamp(46px, 9vw, 88px);
+            font-size: clamp(50px, 10vw, 94px);
             font-weight: 800;
-            line-height: 0.95;
+            line-height: 0.92;
             text-transform: uppercase;
-            animation: efcTitleSlam 1240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            will-change: transform, opacity, letter-spacing;
         }
         .efc-beam {
             width: min(560px, 84vw);
             height: 3px;
             border-radius: 999px;
-            animation: efcSlashBeam 1240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: efcSlashBeam 3450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
             will-change: transform, opacity;
         }
         .efc-runway-dot {
-            animation: efcRunwayLight 1240ms ease-out forwards;
+            animation: efcRunwayLight 3450ms ease-out forwards;
             animation-delay: var(--rd, 0ms);
         }
 
@@ -16809,7 +16877,10 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             if (newRecordBadge) newRecordBadge.classList.toggle('hidden', !isNewRecord);
 
             const score10El = document.getElementById('mock-result-score10');
-            animateNumberValue(score10El, 0, score10, 1800, v => v.toFixed(2));
+            if (score10El) score10El.textContent = '0.00';
+            setTimeout(() => {
+                animateNumberValue(score10El, 0, score10, 1650, v => v.toFixed(2));
+            }, 2950);
             // 5.3 Heritage Gold (#FBE122) reserved for 9.0-10.0 milestone or new personal record
             const isHighScore = score10 >= 9.0 || isNewRecord;
             if (isHighScore) {
@@ -20240,7 +20311,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
         })();
 
         // =========================================================================
-        // #4: CINEMATIC 1.2s FINISH CUTSCENE ON MOCK SUBMIT (FULL TIME / TOUCHDOWN)
+        // #4: CINEMATIC 3.4s SUSPENSEFUL FINISH CUTSCENE (3-PHASE DRAMA REVEAL)
         // =========================================================================
         window.triggerExamFinishCutscene = function (correctCount, total, score10) {
             const old = document.getElementById('exam-finish-cutscene');
@@ -20251,41 +20322,91 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             el.id = 'exam-finish-cutscene';
             el.setAttribute('aria-hidden', 'true');
 
+            let timers = [];
+            const closeCutscene = () => {
+                timers.forEach(t => clearTimeout(t));
+                if (el.parentNode) el.remove();
+            };
+
             if (isVau) {
                 const lightsHtml = [0, 1, 2, 3, 4, 5].map(i => `
                     <div class="flex items-center justify-between" style="width:${130 + i * 54}px;">
-                        <span class="efc-runway-dot w-2.5 h-2.5 rounded-full bg-[#FBE122] shadow-[0_0_12px_#FBE122]" style="--rd:${i * 55}ms;"></span>
-                        <span class="efc-runway-dot w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]" style="--rd:${i * 55}ms;"></span>
+                        <span class="efc-runway-dot w-2.5 h-2.5 rounded-full bg-[#FBE122] shadow-[0_0_12px_#FBE122]" style="--rd:${i * 110}ms;"></span>
+                        <span class="efc-runway-dot w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]" style="--rd:${i * 110}ms;"></span>
                     </div>
                 `).join('');
                 el.innerHTML = `
                     <div class="efc-backdrop vau"></div>
+                    <div class="efc-flash" style="background: radial-gradient(circle, rgba(125,211,252,0.85), transparent 70%);"></div>
                     <div class="efc-stage">
-                        <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA" class="h-12 w-auto object-contain mb-1 drop-shadow-[0_4px_18px_rgba(56,189,248,0.45)]">
-                        <div class="efc-beam" style="background: linear-gradient(90deg, transparent, #38BDF8, #FBE122, #38BDF8, transparent);"></div>
-                        <div class="efc-title text-white drop-shadow-[0_6px_24px_rgba(56,189,248,0.5)]">TOUCHDOWN</div>
-                        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-[#F4CB68]">FLIGHT LOG COMPLETED • ${correctCount}/${total} CÂU</div>
-                        <div class="mt-4 flex flex-col items-center gap-2.5 opacity-90">${lightsHtml}</div>
+                        <!-- PHA 1 & 2: Đang chấm & Hồi hộp (không lộ điểm sớm) -->
+                        <div class="efc-phase-suspense">
+                            <div class="relative w-24 h-24 flex items-center justify-center">
+                                <svg class="efc-radar-spinner absolute inset-0 w-full h-full" viewBox="0 0 100 100" fill="none">
+                                    <circle cx="50" cy="50" r="44" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="2"/>
+                                    <path d="M50 6 A44 44 0 0 1 94 50" stroke="#FBE122" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                                <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA" class="h-10 w-auto object-contain">
+                            </div>
+                            <div id="efc-status-line" class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.26em] text-[#7DD3FC]">ATC TOWER • ĐANG CHẤM BÀI THI...</div>
+                            <div class="w-64 sm:w-80 h-2 rounded-full bg-white/10 border border-sky-400/30 overflow-hidden">
+                                <div class="efc-bar-fill" style="background: linear-gradient(90deg, #0284C7, #38BDF8, #FBE122);"></div>
+                            </div>
+                            <div class="mt-2 flex flex-col items-center gap-2 opacity-90">${lightsHtml}</div>
+                        </div>
+                        <!-- PHA 3: Bùng nổ công bố -->
+                        <div class="efc-phase-reveal">
+                            <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA" class="h-12 w-auto object-contain mb-1 drop-shadow-[0_4px_18px_rgba(56,189,248,0.5)]">
+                            <div class="efc-beam" style="background: linear-gradient(90deg, transparent, #38BDF8, #FBE122, #38BDF8, transparent);"></div>
+                            <div class="efc-title text-white drop-shadow-[0_6px_26px_rgba(56,189,248,0.55)]">TOUCHDOWN</div>
+                            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.26em] text-[#F4CB68]">KẾT QUẢ ĐÃ SẴN SÀNG • ${correctCount}/${total} CÂU</div>
+                        </div>
                     </div>
+                    <button type="button" id="efc-skip-btn" class="fixed bottom-5 right-5 z-20 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white/80 text-xs font-bold transition-all">Bỏ qua ⏭</button>
                 `;
             } else {
                 const muLogo = document.getElementById('navbar-logo')?.src || ASSETS_CONFIG.logoUrl;
                 el.innerHTML = `
                     <div class="efc-backdrop mu"></div>
+                    <div class="efc-flash" style="background: radial-gradient(circle, rgba(251,225,34,0.8), transparent 70%);"></div>
                     <div class="efc-stage">
-                        <img src="${muLogo}" alt="MU" class="w-16 h-16 object-contain mb-1 drop-shadow-[0_6px_22px_rgba(251,225,34,0.45)]">
-                        <div class="efc-beam" style="background: linear-gradient(90deg, transparent, #DA291C, #FBE122, #DA291C, transparent);"></div>
-                        <div class="efc-title text-white drop-shadow-[0_6px_26px_rgba(218,41,28,0.75)]">FULL TIME</div>
-                        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-[#FBE122]">OLD TRAFFORD • ${correctCount}/${total} CÂU (${Number(score10 || 0).toFixed(1)} Đ)</div>
-                        <div class="efc-beam mt-1" style="background: linear-gradient(90deg, transparent, #FBE122, #DA291C, #FBE122, transparent);"></div>
+                        <!-- PHA 1 & 2: VAR Review hồi hộp (không lộ điểm sớm) -->
+                        <div class="efc-phase-suspense">
+                            <img src="${muLogo}" alt="MU" class="efc-logo-pulse w-20 h-20 object-contain drop-shadow-[0_8px_24px_rgba(251,225,34,0.45)]">
+                            <div id="efc-status-line" class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.26em] text-[#FBE122]">VAR CHECK • ĐANG CHẤM BÀI THI...</div>
+                            <div class="w-64 sm:w-80 h-2 rounded-full bg-white/10 border border-mu-gold/35 overflow-hidden">
+                                <div class="efc-bar-fill" style="background: linear-gradient(90deg, #DA291C, #FBE122, #FFF7C2);"></div>
+                            </div>
+                            <div class="text-[11px] font-mono tracking-[0.22em] text-gray-300 uppercase">OLD TRAFFORD • FINAL WHISTLE</div>
+                        </div>
+                        <!-- PHA 3: Bùng nổ FULL TIME -->
+                        <div class="efc-phase-reveal">
+                            <img src="${muLogo}" alt="MU" class="w-16 h-16 object-contain mb-1 drop-shadow-[0_6px_22px_rgba(251,225,34,0.5)]">
+                            <div class="efc-beam" style="background: linear-gradient(90deg, transparent, #DA291C, #FBE122, #DA291C, transparent);"></div>
+                            <div class="efc-title text-white drop-shadow-[0_6px_28px_rgba(218,41,28,0.8)]">FULL TIME</div>
+                            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.26em] text-[#FBE122]">KẾT QUẢ CHÍNH THỨC • ${correctCount}/${total} CÂU</div>
+                            <div class="efc-beam mt-1" style="background: linear-gradient(90deg, transparent, #FBE122, #DA291C, #FBE122, transparent);"></div>
+                        </div>
                     </div>
+                    <button type="button" id="efc-skip-btn" class="fixed bottom-5 right-5 z-20 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white/80 text-xs font-bold transition-all">Bỏ qua ⏭</button>
                 `;
             }
 
             document.body.appendChild(el);
-            setTimeout(() => {
-                if (el.parentNode) el.remove();
-            }, 1260);
+            const skipBtn = el.querySelector('#efc-skip-btn');
+            if (skipBtn) skipBtn.addEventListener('click', closeCutscene);
+
+            // Đổi dòng trạng thái giữa pha 2 để tăng nhịp hồi hộp
+            timers.push(setTimeout(() => {
+                const stEl = el.querySelector('#efc-status-line');
+                if (stEl) {
+                    stEl.textContent = isVau
+                        ? 'FINAL APPROACH • CHUẨN BỊ CÔNG BỐ KẾT QUẢ...'
+                        : 'CHUẨN BỊ CÔNG BỐ ĐIỂM SỐ CHÍNH THỨC...';
+                }
+            }, 1300));
+
+            timers.push(setTimeout(closeCutscene, 3480));
         };
 
         // =========================================================================
