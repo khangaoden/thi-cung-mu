@@ -16554,7 +16554,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                             </button>
                             <button type="button" onclick="toggleMockFlag(${idx})" class="${flagBtnClass}">
                                 <i class="fa-solid fa-flag"></i>
-                                <span>${isFlagged ? 'Đã đánh dấu' : (isVauExam ? 'Đánh dấu xem lại' : 'Gắn cờ')}</span>
+                                <span>${isFlagged ? 'Đã đặt cờ' : 'Đặt cờ'}</span>
                             </button>
                         </div>
                     </div>
@@ -17554,7 +17554,15 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             if (reportIcon) reportIcon.className = isVau ? 'fa-solid fa-clipboard-check' : 'fa-solid fa-whistle';
             if (reportText) reportText.textContent = isVau ? 'KẾT THÚC BÀI THI — BÁO CÁO KẾT QUẢ' : 'FULL TIME — POST-MATCH REPORT';
-            if (verdictEl) verdictEl.textContent = isVau ? 'VAU • Khoa Quản lý hoạt động bay' : 'Glory Glory Man United!';
+            if (verdictEl) {
+                if (isVau) {
+                    verdictEl.textContent = '';
+                    verdictEl.classList.add('hidden');
+                } else {
+                    verdictEl.textContent = 'Glory Glory Man United!';
+                    verdictEl.classList.remove('hidden');
+                }
+            }
             if (ratingLabel) ratingLabel.textContent = isVau ? 'Đánh giá năng lực' : 'Đánh giá phong độ';
 
             const res = window._lastMockResult;
