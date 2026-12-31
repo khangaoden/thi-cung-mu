@@ -16403,10 +16403,40 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             }, 1000);
         }
 
-        function getEffectiveMockPageSize() {
-            const m = appState.mockTest;
-            if (document.documentElement.classList.contains('theme-vau')) return 1;
-            return m.pageSize || 5;
+        function getMockPagesRanges(questions, defaultPageSize) {
+            const total = questions.length;
+            const isVau = document.documentElement.classList.contains('theme-vau');
+            const pages = [];
+            if (!isVau) {
+                const sz = defaultPageSize || 5;
+                for (let i = 0; i < total; i += sz) {
+                    pages.push({ start: i, end: Math.min(total, i + sz) });
+                }
+                return pages.length ? pages : [{ start: 0, end: 0 }];
+            }
+            // VAU Exam Room: tự động chia 5 hoặc 6 câu/trang tùy độ dài câu hỏi & đáp án
+            let i = 0;
+            while (i < total) {
+                const remain = total - i;
+                if (remain <= 6) {
+                    pages.push({ start: i, end: total });
+                    break;
+                }
+                let charWeight = 0;
+                let hasMedia = false;
+                for (let k = i; k < i + 6; k++) {
+                    const q = questions[k];
+                    if (!q) continue;
+                    charWeight += String(q.question || '').length;
+                    (q.options || []).forEach(o => { charWeight += String(o || '').length; });
+                    if (q.mediaSvg || getQuestionImages(q).length > 0) hasMedia = true;
+                }
+                // Nếu 6 câu ngắn gọn (<= 1450 ký tự và không có ảnh) -> hiện 6 câu; dài hơn -> hiện 5 câu
+                const take = (!hasMedia && charWeight <= 1450) ? 6 : 5;
+                pages.push({ start: i, end: Math.min(total, i + take) });
+                i += take;
+            }
+            return pages.length ? pages : [{ start: 0, end: 0 }];
         }
 
         function syncVauMockStudentInfo() {
@@ -16425,23 +16455,21 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const isVauExam = document.documentElement.classList.contains('theme-vau');
             syncVauMockStudentInfo();
             const total = m.questions.length;
-            const pageSize = getEffectiveMockPageSize();
-            const totalPages = Math.max(1, Math.ceil(total / pageSize));
-            const currentPage = Math.floor(m.currentIndex / pageSize);
-            const startIdx = currentPage * pageSize;
-            const endIdx = Math.min(total, startIdx + pageSize);
+            const pages = getMockPagesRanges(m.questions, m.pageSize || 5);
+            const totalPages = pages.length;
+            let currentPage = pages.findIndex(p => m.currentIndex >= p.start && m.currentIndex < p.end);
+            if (currentPage < 0) currentPage = 0;
+            const startIdx = pages[currentPage].start;
+            const endIdx = pages[currentPage].end;
+            const countOnPage = Math.max(0, endIdx - startIdx);
 
-            document.getElementById('mock-page-badge').textContent = isVauExam
-                ? `CÂU ${String(startIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
-                : `TRANG ${String(currentPage + 1).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
-            document.getElementById('mock-page-range-text').textContent = isVauExam
-                ? `Phòng thi khảo thí VAU • Chọn 1 phương án đúng nhất`
-                : `Hiển thị câu ${startIdx + 1} – ${endIdx} / ${total} câu`;
+            document.getElementById('mock-page-badge').textContent = `TRANG ${String(currentPage + 1).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
+            document.getElementById('mock-page-range-text').textContent = `Hiển thị câu ${startIdx + 1} – ${endIdx} / ${total} câu`;
             const modeLbl = document.getElementById('mock-page-mode-label');
             if (modeLbl) {
                 modeLbl.innerHTML = isVauExam
-                    ? '<i class="fa-solid fa-clipboard-list mr-1"></i> 1 câu / màn hình'
-                    : '<i class="fa-solid fa-layer-group mr-1"></i> 5 câu / trang';
+                    ? `<i class="fa-solid fa-clipboard-list mr-1"></i> ${countOnPage} câu / trang`
+                    : `<i class="fa-solid fa-layer-group mr-1"></i> ${countOnPage} câu / trang`;
             }
 
             const pageContainer = document.getElementById('mock-questions-page-container');
@@ -16546,12 +16574,12 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             const nextBtn = document.getElementById('btn-mock-next');
             const nextLabel = document.getElementById('btn-mock-next-label');
             if (prevBtn) prevBtn.disabled = currentPage === 0;
-            if (prevLabel) prevLabel.textContent = isVauExam ? 'Câu trước' : 'Trang trước';
+            if (prevLabel) prevLabel.textContent = 'Trang trước';
             if (nextBtn && nextLabel) {
                 if (currentPage >= totalPages - 1) {
                     nextLabel.textContent = 'Nộp bài thi';
                 } else {
-                    nextLabel.textContent = isVauExam ? 'Câu sau' : 'Trang tiếp theo';
+                    nextLabel.textContent = isVauExam ? 'Trang sau' : 'Trang tiếp theo';
                 }
             }
         }
@@ -16605,10 +16633,11 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         function prevMockPage() {
             const m = appState.mockTest;
-            const pageSize = getEffectiveMockPageSize();
-            const currentPage = Math.floor(m.currentIndex / pageSize);
+            const pages = getMockPagesRanges(m.questions, m.pageSize || 5);
+            let currentPage = pages.findIndex(p => m.currentIndex >= p.start && m.currentIndex < p.end);
+            if (currentPage < 0) currentPage = 0;
             if (currentPage > 0) {
-                m.currentIndex = (currentPage - 1) * pageSize;
+                m.currentIndex = pages[currentPage - 1].start;
                 renderMockQuestionsPage();
                 renderMockNavigator();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -16617,11 +16646,11 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         function nextMockPage() {
             const m = appState.mockTest;
-            const pageSize = getEffectiveMockPageSize();
-            const totalPages = Math.max(1, Math.ceil(m.questions.length / pageSize));
-            const currentPage = Math.floor(m.currentIndex / pageSize);
-            if (currentPage < totalPages - 1) {
-                m.currentIndex = (currentPage + 1) * pageSize;
+            const pages = getMockPagesRanges(m.questions, m.pageSize || 5);
+            let currentPage = pages.findIndex(p => m.currentIndex >= p.start && m.currentIndex < p.end);
+            if (currentPage < 0) currentPage = 0;
+            if (currentPage < pages.length - 1) {
+                m.currentIndex = pages[currentPage + 1].start;
                 renderMockQuestionsPage();
                 renderMockNavigator();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
