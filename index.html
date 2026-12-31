@@ -3621,6 +3621,103 @@
             animation: efcRunwayLight 1240ms ease-out forwards;
             animation-delay: var(--rd, 0ms);
         }
+
+        /* =====================================================================
+           VAU AUTHENTIC 3-ZONE EXAM ROOM (Header Info + 1Q Radio + Right Nav)
+           ===================================================================== */
+        html:not(.theme-vau) #mock-vau-student-strip,
+        html:not(.theme-vau) #mock-vau-header-clock,
+        html:not(.theme-vau) #btn-mock-header-submit {
+            display: none !important;
+        }
+        html.theme-vau #mock-vau-student-strip {
+            display: inline-flex !important;
+        }
+        html.theme-vau #mock-vau-header-clock {
+            display: inline-flex !important;
+            background: #EFF5FC !important;
+            border: 1.5px solid #B8CFE9 !important;
+            color: #0A2E5C !important;
+        }
+        html.theme-vau #btn-mock-header-submit {
+            display: inline-flex !important;
+            background: linear-gradient(120deg, #0A2E5C 0%, #154C8F 100%) !important;
+            border: 1px solid #E5B95C !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-vau #btn-mock-header-submit:hover {
+            background: linear-gradient(120deg, #B8761A 0%, #D99B2C 100%) !important;
+            color: #071D3D !important;
+        }
+        /* VAU Circular Radio Button Options */
+        html.theme-vau #view-mock .vau-exam-opt {
+            background: #FFFFFF !important;
+            border: 1.5px solid #D3E1F0 !important;
+            color: #0F2342 !important;
+            transition: all 0.16s ease !important;
+        }
+        html.theme-vau #view-mock .vau-exam-opt:hover {
+            background: #F0F7FF !important;
+            border-color: #154C8F !important;
+        }
+        html.theme-vau #view-mock .vau-exam-opt[data-selected="1"] {
+            background: #E8F2FE !important;
+            border: 2px solid #0A2E5C !important;
+            box-shadow: 0 4px 14px -6px rgba(10, 46, 92, 0.25) !important;
+        }
+        .vau-radio-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            border: 2px solid #94A3B8;
+            background: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+        .vau-exam-opt[data-selected="1"] .vau-radio-circle {
+            border-color: #0A2E5C;
+            background: #FFFFFF;
+        }
+        .vau-radio-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: #0A2E5C;
+            transform: scale(0);
+            transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .vau-exam-opt[data-selected="1"] .vau-radio-dot {
+            transform: scale(1);
+        }
+        /* VAU Right Question Navigator Palette (White Idle / Navy Done / Amber Flag) */
+        html.theme-vau #view-mock .mock-nav-cell[data-state="idle"] {
+            background: #FFFFFF !important;
+            border-color: #CBD5E1 !important;
+            color: #334155 !important;
+        }
+        html.theme-vau #view-mock .mock-nav-cell[data-state="idle"]:hover {
+            border-color: #0A2E5C !important;
+            background: #EFF6FF !important;
+        }
+        html.theme-vau #view-mock .mock-nav-cell[data-state="done"] {
+            background: #0A2E5C !important;
+            border-color: #0A2E5C !important;
+            color: #FFFFFF !important;
+            font-weight: 800 !important;
+        }
+        html.theme-vau #view-mock .mock-nav-cell[data-state="flag"] {
+            background: #FEF3C7 !important;
+            border-color: #D97706 !important;
+            color: #92400E !important;
+            font-weight: 800 !important;
+        }
+        html.theme-vau #view-mock .mock-nav-cell[data-current="1"] {
+            box-shadow: 0 0 0 2px #E5B95C, 0 0 0 4px #0A2E5C !important;
+            z-index: 2;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-mu-black text-white selection:bg-mu-red selection:text-white">
@@ -4262,14 +4359,28 @@
                             <h2 id="mock-course-title" class="font-sport text-base sm:text-xl font-bold uppercase text-white truncate">
                                 Tên Môn Học
                             </h2>
+                            <span id="mock-vau-student-strip" class="hidden items-center gap-2 px-2.5 py-1 rounded-lg bg-[#EFF5FC] border border-[#C8DAEE] text-[11px] font-bold text-[#0A2E5C] truncate">
+                                <i class="fa-solid fa-user-graduate text-[#154C8F]"></i>
+                                <span id="mock-vau-student-name">Thí sinh VAA</span>
+                                <span class="opacity-40">|</span>
+                                <span class="font-mono text-[10px] text-[#466080]">Phòng: VAU-ONLINE</span>
+                            </span>
                             <span id="mock-partial-notice" class="hidden px-2 py-0.5 rounded bg-mu-gold/20 border border-mu-gold/50 text-mu-gold text-[10px] font-bold truncate"></span>
                         </div>
                     </div>
 
                     <div class="flex items-center justify-end gap-2 flex-shrink-0">
+                        <div id="mock-vau-header-clock" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-xs sm:text-sm font-extrabold" title="Thời gian làm bài còn lại">
+                            <i class="fa-regular fa-clock text-[#B8761A]"></i>
+                            <span id="mock-vau-header-timer">60:00</span>
+                        </div>
                         <button type="button" id="btn-mock-converter" onclick="toggleAviationConverter()" title="Mở công cụ Đổi đơn vị Hàng không ngay trong phòng thi" class="inline-flex px-2.5 sm:px-3 py-1.5 rounded-xl bg-mu-card hover:bg-mu-hover border border-mu-border hover:border-mu-gold text-white text-xs font-bold items-center gap-1.5 transition-all">
                             <i class="fa-solid fa-compass-drafting text-mu-gold"></i>
                             <span class="hidden sm:inline">Đổi đơn vị</span>
+                        </button>
+                        <button type="button" id="btn-mock-header-submit" onclick="openMockSubmitModal()" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider items-center gap-1.5 transition-all shadow-md">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Nộp bài</span>
                         </button>
                         <button type="button" id="btn-mock-fullscreen" onclick="toggleMockFullscreen()" title="Bật/Tắt Toàn màn hình (bấm Esc để thoát)" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-mu-card hover:bg-mu-hover border border-mu-border hover:border-mu-gold text-white text-xs font-bold items-center gap-1.5 transition-all">
                             <i id="mock-fullscreen-icon" class="fa-solid fa-expand text-mu-gold"></i>
@@ -4302,7 +4413,7 @@
                                 Hiển thị câu 1 – 5
                             </span>
                         </div>
-                        <span class="text-xs text-mu-gold font-semibold hidden sm:inline">
+                        <span id="mock-page-mode-label" class="text-xs text-mu-gold font-semibold hidden sm:inline">
                             <i class="fa-solid fa-layer-group mr-1"></i> 5 câu / trang
                         </span>
                     </div>
@@ -4312,7 +4423,7 @@
                     <div class="flex items-center justify-between gap-3 pt-2">
                         <button id="btn-mock-prev" onclick="prevMockPage()" class="px-5 py-3 rounded-xl bg-mu-card hover:bg-mu-hover border border-mu-border text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
                             <i class="fa-solid fa-chevron-left"></i>
-                            <span>Trang trước</span>
+                            <span id="btn-mock-prev-label">Trang trước</span>
                         </button>
 
                         <button onclick="exitMockExamPrompt()" class="px-4 py-3 rounded-xl bg-mu-black hover:bg-mu-hover border border-mu-border text-mu-muted hover:text-white text-xs font-semibold transition-colors">
@@ -16233,6 +16344,8 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
             const displayEl = document.getElementById('mock-timer-display');
             const miniDisplayEl = document.getElementById('mock-mobile-timer-mini');
+            const vauHdrTimer = document.getElementById('mock-vau-header-timer');
+            if (vauHdrTimer) vauHdrTimer.textContent = formatted;
             const drawerDisplayEl = document.getElementById('mock-drawer-timer-display');
             const boxEl = document.getElementById('mock-timer-box');
             const progEl = document.getElementById('mock-timer-progress');
@@ -16290,17 +16403,46 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             }, 1000);
         }
 
+        function getEffectiveMockPageSize() {
+            const m = appState.mockTest;
+            if (document.documentElement.classList.contains('theme-vau')) return 1;
+            return m.pageSize || 5;
+        }
+
+        function syncVauMockStudentInfo() {
+            const nameEl = document.getElementById('mock-vau-student-name');
+            if (!nameEl) return;
+            try {
+                const v = JSON.parse(localStorage.getItem('mu_vau_visitor_verified_v1') || 'null');
+                nameEl.textContent = (v && v.fullName) ? v.fullName : 'Thí sinh VAA';
+            } catch (e) {
+                nameEl.textContent = 'Thí sinh VAA';
+            }
+        }
+
         function renderMockQuestionsPage(shouldAnimate = true) {
             const m = appState.mockTest;
+            const isVauExam = document.documentElement.classList.contains('theme-vau');
+            syncVauMockStudentInfo();
             const total = m.questions.length;
-            const pageSize = m.pageSize || 5;
+            const pageSize = getEffectiveMockPageSize();
             const totalPages = Math.max(1, Math.ceil(total / pageSize));
             const currentPage = Math.floor(m.currentIndex / pageSize);
             const startIdx = currentPage * pageSize;
             const endIdx = Math.min(total, startIdx + pageSize);
 
-            document.getElementById('mock-page-badge').textContent = `TRANG ${String(currentPage + 1).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
-            document.getElementById('mock-page-range-text').textContent = `Hiển thị câu ${startIdx + 1} – ${endIdx} / ${total} câu`;
+            document.getElementById('mock-page-badge').textContent = isVauExam
+                ? `CÂU ${String(startIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
+                : `TRANG ${String(currentPage + 1).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
+            document.getElementById('mock-page-range-text').textContent = isVauExam
+                ? `Phòng thi khảo thí VAU • Chọn 1 phương án đúng nhất`
+                : `Hiển thị câu ${startIdx + 1} – ${endIdx} / ${total} câu`;
+            const modeLbl = document.getElementById('mock-page-mode-label');
+            if (modeLbl) {
+                modeLbl.innerHTML = isVauExam
+                    ? '<i class="fa-solid fa-clipboard-list mr-1"></i> 1 câu / màn hình'
+                    : '<i class="fa-solid fa-layer-group mr-1"></i> 5 câu / trang';
+            }
 
             const pageContainer = document.getElementById('mock-questions-page-container');
             const prevHeight = pageContainer.offsetHeight;
@@ -16332,6 +16474,14 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
                 const optionsHtml = q.options.map((optText, optIdx) => {
                     const isSelected = chosen === optIdx;
+                    if (isVauExam) {
+                        return `
+                            <button type="button" data-selected="${isSelected ? '1' : '0'}" onclick="selectMockOption(${idx}, ${optIdx})" class="vau-exam-opt w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3.5">
+                                <span class="vau-radio-circle" aria-hidden="true"><span class="vau-radio-dot"></span></span>
+                                <span class="text-sm sm:text-[15.5px] leading-relaxed"><strong class="text-[#0A2E5C] mr-1.5">${letters[optIdx] || optIdx + 1}.</strong>${escapeHtml(optText)}</span>
+                            </button>
+                        `;
+                    }
                     const optClass = isSelected
                         ? 'mock-opt-btn w-full text-left p-3 sm:p-3.5 rounded-xl bg-mu-red/20 border-2 border-mu-red shadow-mu-glow transition-all flex items-center gap-3'
                         : 'mock-opt-btn w-full text-left p-3 sm:p-3.5 rounded-xl bg-mu-black/75 hover:bg-mu-hover border border-mu-border hover:border-gray-500 transition-all flex items-center gap-3 group';
@@ -16372,11 +16522,11 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                         <div class="flex items-center gap-2">
                             <button type="button" onclick="toggleMockVarStar(${idx})" class="${varBtnClass}">
                                 <i class="${isVarStarred ? 'fa-solid' : 'fa-regular'} fa-star text-mu-gold"></i>
-                                <span>${isVarStarred ? 'Đã lưu VAR' : 'Lưu VAR'}</span>
+                                <span>${isVauExam ? (isVarStarred ? 'Đã lưu Black Box' : 'Lưu Black Box') : (isVarStarred ? 'Đã lưu VAR' : 'Lưu VAR')}</span>
                             </button>
                             <button type="button" onclick="toggleMockFlag(${idx})" class="${flagBtnClass}">
                                 <i class="fa-solid fa-flag"></i>
-                                <span>${isFlagged ? 'Đã gắn cờ' : 'Gắn cờ'}</span>
+                                <span>${isFlagged ? 'Đã đánh dấu' : (isVauExam ? 'Đánh dấu xem lại' : 'Gắn cờ')}</span>
                             </button>
                         </div>
                     </div>
@@ -16384,7 +16534,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                         ${formatQuestionContentHtml(q.question)}
                     </div>
                     ${buildQuestionMediaHtml(q, 'mb-4')}
-                    <div class="grid ${useTwoCols ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'} gap-2.5">
+                    <div class="grid ${(!isVauExam && useTwoCols) ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'} gap-2.5">
                         ${optionsHtml}
                     </div>
                 `;
@@ -16392,14 +16542,16 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             }
 
             const prevBtn = document.getElementById('btn-mock-prev');
+            const prevLabel = document.getElementById('btn-mock-prev-label');
             const nextBtn = document.getElementById('btn-mock-next');
             const nextLabel = document.getElementById('btn-mock-next-label');
             if (prevBtn) prevBtn.disabled = currentPage === 0;
+            if (prevLabel) prevLabel.textContent = isVauExam ? 'Câu trước' : 'Trang trước';
             if (nextBtn && nextLabel) {
                 if (currentPage >= totalPages - 1) {
                     nextLabel.textContent = 'Nộp bài thi';
                 } else {
-                    nextLabel.textContent = 'Trang tiếp theo';
+                    nextLabel.textContent = isVauExam ? 'Câu sau' : 'Trang tiếp theo';
                 }
             }
         }
@@ -16453,7 +16605,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         function prevMockPage() {
             const m = appState.mockTest;
-            const pageSize = m.pageSize || 5;
+            const pageSize = getEffectiveMockPageSize();
             const currentPage = Math.floor(m.currentIndex / pageSize);
             if (currentPage > 0) {
                 m.currentIndex = (currentPage - 1) * pageSize;
@@ -16465,7 +16617,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
 
         function nextMockPage() {
             const m = appState.mockTest;
-            const pageSize = m.pageSize || 5;
+            const pageSize = getEffectiveMockPageSize();
             const totalPages = Math.max(1, Math.ceil(m.questions.length / pageSize));
             const currentPage = Math.floor(m.currentIndex / pageSize);
             if (currentPage < totalPages - 1) {
@@ -17417,6 +17569,10 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 }
             }
             if (typeof syncVauAviationLabels === 'function') syncVauAviationLabels();
+            if (appState.mockTest && appState.mockTest.active && !appState.mockTest.submitted) {
+                if (typeof renderMockQuestionsPage === 'function') renderMockQuestionsPage(false);
+                if (typeof renderMockNavigator === 'function') renderMockNavigator();
+            }
             const icon = document.getElementById('theme-toggle-icon');
             if (icon) {
                 icon.className = isVau ? 'fa-solid fa-plane text-base text-amber-300' : 'fa-solid fa-sun text-base';
