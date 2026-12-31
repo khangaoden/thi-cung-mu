@@ -20447,26 +20447,18 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                 if (!stage) return;
                 if (isVau) {
                     stage.innerHTML = `
-                        <div class="efc-reveal-wrap flex flex-col items-center gap-2.5">
-                            <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA" class="h-12 w-auto object-contain mb-1">
+                        <div class="efc-reveal-wrap flex flex-col items-center gap-3.5">
+                            <img src="https://vau.edu.vn/wp-content/uploads/2026/08/cropped-VAA-final1.png" alt="VAA" class="h-14 sm:h-16 w-auto object-contain">
                             <div class="w-72 sm:w-[460px] h-[3px] rounded-full" style="background: linear-gradient(90deg, transparent, #38BDF8, #FBE122, #38BDF8, transparent);"></div>
                             <div class="efc-title text-white drop-shadow-[0_6px_26px_rgba(56,189,248,0.6)]">TOUCHDOWN</div>
-                            <div class="px-4 py-1 rounded-full border text-xs sm:text-sm font-extrabold uppercase tracking-[0.22em]" style="color:${vauColor}; border-color:${vauColor}; background: rgba(255,255,255,0.06);">
-                                ${vauTier}
-                            </div>
-                            <div class="mt-1 font-sport text-4xl sm:text-5xl font-bold text-[#FBE122] tracking-wider">${sNum.toFixed(2)} <span class="text-xl text-white/75">/ 10</span> <span class="text-lg text-sky-200 ml-2">(${correctCount}/${total} CÂU)</span></div>
                         </div>
                     `;
                 } else {
                     stage.innerHTML = `
-                        <div class="efc-reveal-wrap flex flex-col items-center gap-2.5">
-                            <img src="${muLogo}" alt="MU" class="w-16 h-16 object-contain mb-1 drop-shadow-[0_6px_22px_rgba(251,225,34,0.55)]">
+                        <div class="efc-reveal-wrap flex flex-col items-center gap-3.5">
+                            <img src="${muLogo}" alt="MU" class="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_6px_24px_rgba(251,225,34,0.55)]">
                             <div class="w-72 sm:w-[460px] h-[3px] rounded-full" style="background: linear-gradient(90deg, transparent, #DA291C, #FBE122, #DA291C, transparent);"></div>
                             <div class="efc-title text-white drop-shadow-[0_6px_28px_rgba(218,41,28,0.85)]">FULL TIME</div>
-                            <div class="px-4 py-1 rounded-full bg-mu-red/30 border border-mu-gold/70 text-[#FBE122] text-xs sm:text-sm font-extrabold uppercase tracking-[0.22em]">
-                                ${muTier}
-                            </div>
-                            <div class="mt-1 font-sport text-4xl sm:text-5xl font-bold text-[#FBE122] tracking-wider">${sNum.toFixed(2)} <span class="text-xl text-white/75">/ 10</span> <span class="text-lg text-gray-200 ml-2">(${correctCount}/${total} CÂU)</span></div>
                         </div>
                     `;
                 }
