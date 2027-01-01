@@ -1039,12 +1039,47 @@
             border-left: 2px solid rgba(212, 162, 67, 0.75);
         }
         #theme-cinema-overlay.to-mu .tco-blade-left {
-            background: linear-gradient(135deg, #050507 0%, #140305 62%, #47070B 100%);
-            border-right: 2px solid rgba(218, 41, 28, 0.85);
+            left: 0;
+            width: 51vw;
+            background: linear-gradient(135deg, #050507 0%, #160306 60%, #4E070D 100%);
+            border-right: 2.5px solid rgba(251, 225, 34, 0.92);
+            box-shadow: 6px 0 28px rgba(218, 41, 28, 0.55);
+            transform: translate3d(-104%, 0, 0);
+            animation: tcoMuSplitLeft 1220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         #theme-cinema-overlay.to-mu .tco-blade-right {
-            background: linear-gradient(315deg, #050507 0%, #140305 62%, #47070B 100%);
-            border-left: 2px solid rgba(212, 162, 67, 0.8);
+            right: 0;
+            width: 51vw;
+            background: linear-gradient(315deg, #050507 0%, #160306 60%, #4E070D 100%);
+            border-left: 2.5px solid rgba(218, 41, 28, 0.95);
+            box-shadow: -6px 0 28px rgba(251, 225, 34, 0.45);
+            transform: translate3d(104%, 0, 0);
+            animation: tcoMuSplitRight 1220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #theme-cinema-overlay.to-mu .tco-center {
+            animation: tcoMuEmblemReveal 1220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes tcoMuSplitLeft {
+            0% { transform: translate3d(-104%, 0, 0); }
+            15% { transform: translate3d(0%, 0, 0); }
+            27% { transform: translate3d(0%, 0, 0); }
+            31% { transform: translate3d(-1.4%, 0, 0); }
+            74% { transform: translate3d(-1.4%, 0, 0); }
+            100% { transform: translate3d(-106%, 0, 0); }
+        }
+        @keyframes tcoMuSplitRight {
+            0% { transform: translate3d(104%, 0, 0); }
+            15% { transform: translate3d(0%, 0, 0); }
+            27% { transform: translate3d(0%, 0, 0); }
+            31% { transform: translate3d(1.4%, 0, 0); }
+            74% { transform: translate3d(1.4%, 0, 0); }
+            100% { transform: translate3d(106%, 0, 0); }
+        }
+        @keyframes tcoMuEmblemReveal {
+            0%, 33% { opacity: 0; transform: scale(0.76) translate3d(0, 12px, 0); }
+            45% { opacity: 1; transform: scale(1.04) translate3d(0, 0, 0); }
+            55%, 76% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+            90%, 100% { opacity: 0; transform: scale(1.08) translate3d(0, -6px, 0); }
         }
         @keyframes tcoCloseLeft {
             0% { transform: skewX(-13deg) translate3d(-112%, 0, 0); }
@@ -1122,63 +1157,51 @@
         .tco-blip.b1 { animation: tcoBlipPing1 1120ms ease-out forwards; }
         .tco-blip.b2 { animation: tcoBlipPing2 1120ms ease-out forwards; }
         .tco-blip.b3 { animation: tcoBlipPing3 1120ms ease-out forwards; }
-        @keyframes tcoTridentGateL {
-            0%, 10% { opacity: 0; transform: translate3d(-205px, -250px, 0) rotate(-6deg) scale(1.22); }
-            26% { opacity: 1; transform: translate3d(-176px, 14px, 0) rotate(0deg) scaleX(1.07) scaleY(0.91); }
-            34% { opacity: 1; transform: translate3d(-178px, -7px, 0) rotate(0deg) scaleX(0.98) scaleY(1.04); }
-            42% { opacity: 1; transform: translate3d(-178px, 1px, 0) rotate(0deg) scale(1); }
-            74% { opacity: 0.98; transform: translate3d(-178px, 0, 0) rotate(0deg) scale(1); }
-            92%, 100% { opacity: 0; transform: translate3d(-248px, -20px, 0) rotate(-6deg) scale(1.08); }
+        /* MU MODEL 2: TRIDENT STRIKE & SCREEN SPLIT (1220ms 60fps GPU) */
+        @keyframes tcoStrikePlunge {
+            0%, 9% { opacity: 0; transform: translate3d(0, -76vh, 0) scale(1.3); }
+            24% { opacity: 1; transform: translate3d(0, 18px, 0) scaleX(1.1) scaleY(0.88); }
+            29% { opacity: 1; transform: translate3d(0, -10px, 0) scaleX(0.96) scaleY(1.05); }
+            34% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            43% { opacity: 0.92; transform: translate3d(0, -4px, 0) scale(1.06); }
+            54%, 100% { opacity: 0; transform: translate3d(0, -24px, 0) scale(1.24); }
         }
-        @keyframes tcoTridentGateR {
-            0%, 10% { opacity: 0; transform: translate3d(205px, -250px, 0) rotate(6deg) scale(1.22); }
-            26% { opacity: 1; transform: translate3d(176px, 14px, 0) rotate(0deg) scaleX(1.07) scaleY(0.91); }
-            34% { opacity: 1; transform: translate3d(178px, -7px, 0) rotate(0deg) scaleX(0.98) scaleY(1.04); }
-            42% { opacity: 1; transform: translate3d(178px, 1px, 0) rotate(0deg) scale(1); }
-            74% { opacity: 0.98; transform: translate3d(178px, 0, 0) rotate(0deg) scale(1); }
-            92%, 100% { opacity: 0; transform: translate3d(248px, -20px, 0) rotate(6deg) scale(1.08); }
+        @keyframes tcoStrikeShake {
+            0%, 23%, 40%, 100% { transform: translate3d(0, 0, 0); }
+            25% { transform: translate3d(-7px, 7px, 0); }
+            28% { transform: translate3d(7px, -5px, 0); }
+            31% { transform: translate3d(-4px, 4px, 0); }
+            34% { transform: translate3d(3px, -2px, 0); }
+            37% { transform: translate3d(-1.5px, 1px, 0); }
         }
-        @keyframes tcoSlamImpact {
-            0%, 24% { opacity: 0; transform: translate3d(var(--ix, 0px), 124px, 0) scale(0.2); }
-            29% { opacity: 1; transform: translate3d(var(--ix, 0px), 124px, 0) scale(0.95); }
-            52% { opacity: 0; transform: translate3d(var(--ix, 0px), 124px, 0) scale(2.1); }
-            100% { opacity: 0; transform: translate3d(var(--ix, 0px), 124px, 0) scale(2.2); }
+        @keyframes tcoSlashRift {
+            0%, 22% { opacity: 0; transform: scaleY(0.02) scaleX(0.6); }
+            26% { opacity: 1; transform: scaleY(1) scaleX(2.4); }
+            38% { opacity: 0.95; transform: scaleY(1) scaleX(1.1); }
+            72% { opacity: 0.72; transform: scaleY(1) scaleX(0.5); }
+            84%, 100% { opacity: 0; transform: scaleY(1.05) scaleX(0.1); }
         }
-        @keyframes tcoGateShake {
-            0%, 24%, 38%, 100% { transform: translate3d(0, 0, 0); }
-            27% { transform: translate3d(0, 5px, 0); }
-            31% { transform: translate3d(0, -3px, 0); }
-            35% { transform: translate3d(0, 1.5px, 0); }
+        @keyframes tcoStrikeFlash {
+            0%, 23% { opacity: 0; }
+            26% { opacity: 0.68; }
+            40%, 100% { opacity: 0; }
+        }
+        @keyframes tcoStrikeRing {
+            0%, 23% { opacity: 0; transform: scale(0.18); }
+            28% { opacity: 0.95; transform: scale(0.9); }
+            54%, 100% { opacity: 0; transform: scale(2.45); }
+        }
+        @keyframes tcoSparkBurst {
+            0%, 23% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
+            28% { opacity: 1; transform: translate3d(calc(var(--sx, 40px) * 0.45), calc(var(--sy, -40px) * 0.45), 0) scale(1.2); }
+            60% { opacity: 0.7; transform: translate3d(var(--sx, 40px), var(--sy, -40px), 0) scale(0.9); }
+            76%, 100% { opacity: 0; transform: translate3d(calc(var(--sx, 40px) * 1.25), calc(var(--sy, -40px) * 1.25), 0) scale(0.2); }
         }
         @keyframes tcoBladeIgnite {
-            0%, 25% { transform: translate3d(0, 150px, 0); opacity: 0; }
-            31% { opacity: 1; }
-            56% { transform: translate3d(0, -160px, 0); opacity: 1; }
-            68%, 100% { transform: translate3d(0, -175px, 0); opacity: 0; }
-        }
-        @keyframes tcoEmberRise {
-            0%, 24% { opacity: 0; transform: translate3d(0, 54px, 0) scale(0.4); }
-            34% { opacity: 1; transform: translate3d(calc(var(--ex, 8px) * 0.4), -8px, 0) scale(1.15); }
-            76% { opacity: 0.72; transform: translate3d(var(--ex, 8px), -82px, 0) scale(1); }
-            96%, 100% { opacity: 0; transform: translate3d(var(--ex, 8px), -114px, 0) scale(0.35); }
-        }
-        @keyframes tcoGateBeam {
-            0%, 24% { opacity: 0; transform: scaleX(0.08); }
-            38% { opacity: 1; transform: scaleX(1.04); }
-            48%, 74% { opacity: 0.92; transform: scaleX(1); }
-            92%, 100% { opacity: 0; transform: scaleX(1.26); }
-        }
-        @keyframes tcoGateArchIn {
-            0%, 20% { opacity: 0; transform: scale(0.86); }
-            38% { opacity: 0.95; transform: scale(1); }
-            74% { opacity: 0.85; transform: scale(1); }
-            92%, 100% { opacity: 0; transform: scale(1.08); }
-        }
-        @keyframes tcoRibbonGlint {
-            0%, 34% { transform: translate3d(-120%, 0, 0) skewX(-24deg); opacity: 0; }
-            46% { opacity: 0.9; }
-            68% { transform: translate3d(260%, 0, 0) skewX(-24deg); opacity: 0; }
-            100% { opacity: 0; }
+            0%, 14% { transform: translate3d(0, 155px, 0); opacity: 0; }
+            22% { opacity: 1; }
+            42% { transform: translate3d(0, -165px, 0); opacity: 1; }
+            52%, 100% { transform: translate3d(0, -175px, 0); opacity: 0; }
         }
         .tco-vau-radar {
             position: absolute;
@@ -1194,96 +1217,76 @@
             will-change: transform, opacity;
             animation: tcoRadarSpin 1120ms cubic-bezier(0.42, 0, 0.18, 1) forwards;
         }
-        .tco-mu-tridents {
+        .tco-strike-stage {
             position: absolute;
-            width: min(620px, 96vw);
-            height: 380px;
+            inset: 0;
             pointer-events: none;
-            z-index: 2;
+            z-index: 4;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: tcoGateShake 1040ms ease-out forwards;
             will-change: transform;
+            animation: tcoStrikeShake 1220ms ease-out forwards;
         }
-        .tco-slam-impact {
-            position: absolute;
-            width: 84px;
-            height: 18px;
-            border-radius: 9999px;
-            border: 2px solid rgba(251, 225, 34, 0.92);
-            box-shadow: 0 0 18px rgba(218, 41, 28, 0.85), inset 0 0 10px rgba(251, 225, 34, 0.7);
-            pointer-events: none;
-            will-change: transform, opacity;
-            animation: tcoSlamImpact 1040ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .tco-trident-svg {
-            position: absolute;
-            width: 96px;
-            height: 258px;
-            will-change: transform, opacity;
-            filter: drop-shadow(0 10px 22px rgba(218, 41, 28, 0.42));
-        }
-        .tco-trident-svg.left { animation: tcoTridentGateL 1040ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .tco-trident-svg.right { animation: tcoTridentGateR 1040ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .tco-blade-ignite {
-            will-change: transform, opacity;
-            animation: tcoBladeIgnite 1040ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .tco-ember {
-            position: absolute;
-            border-radius: 9999px;
-            pointer-events: none;
-            will-change: transform, opacity;
-            animation: tcoEmberRise 1040ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .tco-gate-frame {
-            position: absolute;
-            width: min(560px, 94vw);
-            height: 300px;
-            pointer-events: none;
-            will-change: transform, opacity;
-            animation: tcoGateArchIn 1040ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .tco-gate-beam {
-            position: absolute;
-            width: min(580px, 92vw);
-            height: 3px;
-            overflow: hidden;
-            border-radius: 999px;
-            background: linear-gradient(90deg, transparent 0%, rgba(218, 41, 28, 0.85) 14%, rgba(251, 225, 34, 0.95) 38%, #FFF7C2 50%, rgba(251, 225, 34, 0.95) 62%, rgba(218, 41, 28, 0.85) 86%, transparent 100%);
-            box-shadow: 0 0 14px rgba(251, 225, 34, 0.45);
-            pointer-events: none;
-            will-change: transform, opacity;
-            animation: tcoGateBeam 1040ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .tco-gate-beam::after {
-            content: '';
+        .tco-strike-flash {
             position: absolute;
             inset: 0;
-            width: 34%;
-            background: linear-gradient(90deg, transparent, #FFFFFF, transparent);
-            animation: tcoRibbonGlint 1040ms ease-out forwards;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 245, 190, 0.92) 0%, rgba(218, 41, 28, 0.55) 36%, transparent 70%);
+            pointer-events: none;
+            will-change: opacity;
+            animation: tcoStrikeFlash 1220ms ease-out forwards;
         }
-        .tco-gate-beam.top { top: 38px; }
-        .tco-gate-beam.bottom { bottom: 38px; }
+        .tco-slash-rift {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 8px;
+            margin-left: -4px;
+            background: linear-gradient(180deg, transparent 0%, #DA291C 14%, #FBE122 36%, #FFFFFF 50%, #FBE122 64%, #DA291C 86%, transparent 100%);
+            box-shadow: 0 0 26px rgba(251, 225, 34, 0.95), 0 0 58px rgba(218, 41, 28, 0.9);
+            transform-origin: center top;
+            will-change: transform, opacity;
+            animation: tcoSlashRift 1220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tco-strike-ring {
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 9999px;
+            border: 3px solid rgba(251, 225, 34, 0.95);
+            box-shadow: 0 0 30px rgba(218, 41, 28, 0.85), inset 0 0 18px rgba(251, 225, 34, 0.65);
+            will-change: transform, opacity;
+            animation: tcoStrikeRing 1220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tco-strike-ring.r2 {
+            width: 130px;
+            height: 130px;
+            border-color: rgba(218, 41, 28, 0.92);
+            animation-delay: 45ms;
+        }
+        .tco-strike-trident {
+            position: relative;
+            z-index: 3;
+            width: 148px;
+            height: 368px;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 0 28px rgba(218, 41, 28, 0.72)) drop-shadow(0 0 12px rgba(251, 225, 34, 0.55));
+            animation: tcoStrikePlunge 1220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tco-blade-ignite {
+            will-change: transform, opacity;
+            animation: tcoBladeIgnite 1220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .tco-spark {
+            position: absolute;
+            border-radius: 9999px;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: tcoSparkBurst 1220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
         @media (max-width: 640px) {
-            .tco-trident-svg { width: 66px; height: 180px; }
-            .tco-slam-impact { display: none; }
-            @keyframes tcoTridentGateL {
-                0%, 10% { opacity: 0; transform: translate3d(-148px, -185px, 0) rotate(-6deg) scale(1.2); }
-                26% { opacity: 1; transform: translate3d(-128px, 10px, 0) rotate(0deg) scaleX(1.06) scaleY(0.92); }
-                34% { opacity: 1; transform: translate3d(-130px, -5px, 0) rotate(0deg) scaleX(0.98) scaleY(1.03); }
-                42%, 74% { opacity: 0.98; transform: translate3d(-130px, 0, 0) rotate(0deg) scale(1); }
-                92%, 100% { opacity: 0; transform: translate3d(-172px, -14px, 0) rotate(-5deg) scale(1.06); }
-            }
-            @keyframes tcoTridentGateR {
-                0%, 10% { opacity: 0; transform: translate3d(148px, -185px, 0) rotate(6deg) scale(1.2); }
-                26% { opacity: 1; transform: translate3d(128px, 10px, 0) rotate(0deg) scaleX(1.06) scaleY(0.92); }
-                34% { opacity: 1; transform: translate3d(130px, -5px, 0) rotate(0deg) scaleX(0.98) scaleY(1.03); }
-                42%, 74% { opacity: 0.98; transform: translate3d(130px, 0, 0) rotate(0deg) scale(1); }
-                92%, 100% { opacity: 0; transform: translate3d(172px, -14px, 0) rotate(5deg) scale(1.06); }
-            }
+            .tco-strike-trident { width: 112px; height: 278px; }
         }
         @keyframes tcoSheenPass {
             0%, 34% { transform: translate3d(-140%, 0, 0) skewX(-22deg); opacity: 0; }
@@ -17819,82 +17822,49 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
                             <line x1="260" y1="260" x2="500" y2="260" stroke="#BAE6FD" stroke-width="2.6" stroke-linecap="round"/>
                         </g>
                    </svg>`
-                : `<div class="tco-mu-tridents" aria-hidden="true">
-                        <!-- #4: Broadcast Crimson-Gold Ribbon Beams -->
-                        <div class="tco-gate-beam top"></div>
-                        <div class="tco-gate-beam bottom"></div>
-                        <!-- Ground impact shockwaves right under both slammed tridents -->
-                        <div class="tco-slam-impact" style="--ix:-178px;"></div>
-                        <div class="tco-slam-impact" style="--ix:178px;"></div>
-                        <!-- Architectural Gate Frame with Diamond Accents -->
-                        <svg class="tco-gate-frame" viewBox="0 0 560 300" fill="none">
-                            <line x1="26" y1="26" x2="534" y2="26" stroke="#FBE122" stroke-opacity="0.28" stroke-width="1"/>
-                            <line x1="26" y1="274" x2="534" y2="274" stroke="#FBE122" stroke-opacity="0.28" stroke-width="1"/>
-                            <path d="M120 26 L138 10 L422 10 L440 26" stroke="#DA291C" stroke-opacity="0.65" stroke-width="1.5"/>
-                            <path d="M120 274 L138 290 L422 290 L440 274" stroke="#DA291C" stroke-opacity="0.65" stroke-width="1.5"/>
-                            <polygon points="280,5 286,10 280,15 274,10" fill="#FBE122"/>
-                            <polygon points="280,285 286,290 280,295 274,290" fill="#FBE122"/>
-                        </svg>
-                        <!-- #2: Rising Old Trafford Embers (12 GPU particles flanking both tridents) -->
-                        <span class="tco-ember" style="left:16%;bottom:24%;width:5px;height:5px;background:#FBE122;box-shadow:0 0 8px #FBE122;--ex:-10px;animation-delay:0ms;"></span>
-                        <span class="tco-ember" style="left:21%;bottom:18%;width:4px;height:4px;background:#FF5A36;box-shadow:0 0 8px #DA291C;--ex:12px;animation-delay:60ms;"></span>
-                        <span class="tco-ember" style="left:26%;bottom:32%;width:3.5px;height:3.5px;background:#FFF3A8;box-shadow:0 0 6px #FBE122;--ex:-6px;animation-delay:110ms;"></span>
-                        <span class="tco-ember" style="left:13%;bottom:38%;width:4px;height:4px;background:#DA291C;box-shadow:0 0 8px #DA291C;--ex:8px;animation-delay:40ms;"></span>
-                        <span class="tco-ember" style="left:24%;bottom:48%;width:3px;height:3px;background:#FBE122;--ex:-12px;animation-delay:90ms;"></span>
-                        <span class="tco-ember" style="left:18%;bottom:54%;width:4.5px;height:4.5px;background:#FF8A3D;box-shadow:0 0 8px #FF5A36;--ex:10px;animation-delay:130ms;"></span>
-                        <span class="tco-ember" style="right:16%;bottom:24%;width:5px;height:5px;background:#FBE122;box-shadow:0 0 8px #FBE122;--ex:10px;animation-delay:20ms;"></span>
-                        <span class="tco-ember" style="right:21%;bottom:18%;width:4px;height:4px;background:#FF5A36;box-shadow:0 0 8px #DA291C;--ex:-12px;animation-delay:75ms;"></span>
-                        <span class="tco-ember" style="right:26%;bottom:32%;width:3.5px;height:3.5px;background:#FFF3A8;box-shadow:0 0 6px #FBE122;--ex:6px;animation-delay:120ms;"></span>
-                        <span class="tco-ember" style="right:13%;bottom:38%;width:4px;height:4px;background:#DA291C;box-shadow:0 0 8px #DA291C;--ex:-8px;animation-delay:50ms;"></span>
-                        <span class="tco-ember" style="right:24%;bottom:48%;width:3px;height:3px;background:#FBE122;--ex:12px;animation-delay:95ms;"></span>
-                        <span class="tco-ember" style="right:18%;bottom:54%;width:4.5px;height:4.5px;background:#FF8A3D;box-shadow:0 0 8px #FF5A36;--ex:-10px;animation-delay:140ms;"></span>
-                        <!-- Left Upright Classic MU Trident + #3 Metallic Blade Ignite Sweep -->
-                        <svg class="tco-trident-svg left" viewBox="0 0 64 160" fill="none">
+                : `<div class="tco-strike-stage" aria-hidden="true">
+                        <div class="tco-strike-flash"></div>
+                        <div class="tco-slash-rift"></div>
+                        <div class="tco-strike-ring"></div>
+                        <div class="tco-strike-ring r2"></div>
+                        <!-- 14 Radial Crimson-Gold Impact Sparks -->
+                        <span class="tco-spark" style="width:6px;height:6px;background:#FFF7C2;box-shadow:0 0 10px #FBE122;--sx:-180px;--sy:-110px;"></span>
+                        <span class="tco-spark" style="width:5px;height:5px;background:#FBE122;box-shadow:0 0 10px #FBE122;--sx:185px;--sy:-105px;"></span>
+                        <span class="tco-spark" style="width:6px;height:6px;background:#FF4B3A;box-shadow:0 0 10px #DA291C;--sx:-210px;--sy:20px;"></span>
+                        <span class="tco-spark" style="width:6px;height:6px;background:#FF4B3A;box-shadow:0 0 10px #DA291C;--sx:215px;--sy:15px;"></span>
+                        <span class="tco-spark" style="width:5px;height:5px;background:#FBE122;box-shadow:0 0 9px #FBE122;--sx:-160px;--sy:125px;"></span>
+                        <span class="tco-spark" style="width:5px;height:5px;background:#FFF3A8;box-shadow:0 0 9px #FBE122;--sx:165px;--sy:130px;"></span>
+                        <span class="tco-spark" style="width:4px;height:4px;background:#DA291C;box-shadow:0 0 8px #DA291C;--sx:-95px;--sy:-170px;"></span>
+                        <span class="tco-spark" style="width:4px;height:4px;background:#FBE122;box-shadow:0 0 8px #FBE122;--sx:95px;--sy:-165px;"></span>
+                        <span class="tco-spark" style="width:4.5px;height:4.5px;background:#FF6B4A;box-shadow:0 0 8px #DA291C;--sx:-120px;--sy:165px;"></span>
+                        <span class="tco-spark" style="width:4.5px;height:4.5px;background:#FBE122;box-shadow:0 0 8px #FBE122;--sx:118px;--sy:168px;"></span>
+                        <span class="tco-spark" style="width:3.5px;height:3.5px;background:#FFFFFF;box-shadow:0 0 8px #FBE122;--sx:-240px;--sy:-45px;"></span>
+                        <span class="tco-spark" style="width:3.5px;height:3.5px;background:#FFFFFF;box-shadow:0 0 8px #FBE122;--sx:245px;--sy:-40px;"></span>
+                        <span class="tco-spark" style="width:4px;height:4px;background:#FBE122;box-shadow:0 0 8px #FBE122;--sx:-230px;--sy:72px;"></span>
+                        <span class="tco-spark" style="width:4px;height:4px;background:#FF4B3A;box-shadow:0 0 8px #DA291C;--sx:232px;--sy:68px;"></span>
+                        <!-- Giant Classic MU Trident Plunging Dead-Center -->
+                        <svg class="tco-strike-trident" viewBox="0 0 64 160" fill="none">
                             <defs>
-                                <linearGradient id="tcoTridMetalL" x1="0" y1="0" x2="64" y2="160" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#FFF5B8"/>
-                                    <stop offset="30%" stop-color="#FBE122"/>
-                                    <stop offset="60%" stop-color="#DA291C"/>
+                                <linearGradient id="tcoStrikeMetal" x1="0" y1="0" x2="64" y2="160" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFF7C8"/>
+                                    <stop offset="28%" stop-color="#FBE122"/>
+                                    <stop offset="62%" stop-color="#DA291C"/>
                                     <stop offset="100%" stop-color="#58080D"/>
                                 </linearGradient>
-                                <linearGradient id="tcoIgniteGradL" x1="0" y1="0" x2="0" y2="56" gradientUnits="userSpaceOnUse">
+                                <linearGradient id="tcoStrikeIgnite" x1="0" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-                                    <stop offset="48%" stop-color="#FFFDF0" stop-opacity="0.95"/>
+                                    <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.96"/>
                                     <stop offset="100%" stop-color="#FBE122" stop-opacity="0"/>
                                 </linearGradient>
-                                <clipPath id="tcoTridClipL">
+                                <clipPath id="tcoStrikeClip">
                                     <path d="M9 40V22L4 17.5L13 4L22 17.5L17.5 22V40H27.5V20L23 15.5L32 2L41 15.5L36.5 20V40H46.5V22L42 17.5L51 4L60 17.5L55 22V52H36.5V152A4.5 4.5 0 0 1 27.5 152V52H9Z"/>
                                 </clipPath>
                             </defs>
-                            <path d="M9 40V22L4 17.5L13 4L22 17.5L17.5 22V40H27.5V20L23 15.5L32 2L41 15.5L36.5 20V40H46.5V22L42 17.5L51 4L60 17.5L55 22V52H36.5V152A4.5 4.5 0 0 1 27.5 152V52H9Z" fill="url(#tcoTridMetalL)" fill-opacity="0.96" stroke="#FFE87C" stroke-opacity="0.82" stroke-width="1.35"/>
-                            <g clip-path="url(#tcoTridClipL)">
-                                <rect class="tco-blade-ignite" x="0" y="0" width="64" height="56" fill="url(#tcoIgniteGradL)"/>
+                            <path d="M9 40V22L4 17.5L13 4L22 17.5L17.5 22V40H27.5V20L23 15.5L32 2L41 15.5L36.5 20V40H46.5V22L42 17.5L51 4L60 17.5L55 22V52H36.5V152A4.5 4.5 0 0 1 27.5 152V52H9Z" fill="url(#tcoStrikeMetal)" fill-opacity="0.98" stroke="#FFF2A6" stroke-opacity="0.9" stroke-width="1.4"/>
+                            <g clip-path="url(#tcoStrikeClip)">
+                                <rect class="tco-blade-ignite" x="0" y="0" width="64" height="60" fill="url(#tcoStrikeIgnite)"/>
                             </g>
-                            <line x1="32" y1="10" x2="32" y2="148" stroke="#FFF7C2" stroke-opacity="0.52" stroke-width="1.1" stroke-linecap="round"/>
-                        </svg>
-                        <!-- Right Upright Classic MU Trident + #3 Metallic Blade Ignite Sweep -->
-                        <svg class="tco-trident-svg right" viewBox="0 0 64 160" fill="none">
-                            <defs>
-                                <linearGradient id="tcoTridMetalR" x1="64" y1="0" x2="0" y2="160" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#FFF5B8"/>
-                                    <stop offset="30%" stop-color="#FBE122"/>
-                                    <stop offset="60%" stop-color="#DA291C"/>
-                                    <stop offset="100%" stop-color="#58080D"/>
-                                </linearGradient>
-                                <linearGradient id="tcoIgniteGradR" x1="0" y1="0" x2="0" y2="56" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-                                    <stop offset="48%" stop-color="#FFFDF0" stop-opacity="0.95"/>
-                                    <stop offset="100%" stop-color="#FBE122" stop-opacity="0"/>
-                                </linearGradient>
-                                <clipPath id="tcoTridClipR">
-                                    <path d="M9 40V22L4 17.5L13 4L22 17.5L17.5 22V40H27.5V20L23 15.5L32 2L41 15.5L36.5 20V40H46.5V22L42 17.5L51 4L60 17.5L55 22V52H36.5V152A4.5 4.5 0 0 1 27.5 152V52H9Z"/>
-                                </clipPath>
-                            </defs>
-                            <path d="M9 40V22L4 17.5L13 4L22 17.5L17.5 22V40H27.5V20L23 15.5L32 2L41 15.5L36.5 20V40H46.5V22L42 17.5L51 4L60 17.5L55 22V52H36.5V152A4.5 4.5 0 0 1 27.5 152V52H9Z" fill="url(#tcoTridMetalR)" fill-opacity="0.96" stroke="#FFE87C" stroke-opacity="0.82" stroke-width="1.35"/>
-                            <g clip-path="url(#tcoTridClipR)">
-                                <rect class="tco-blade-ignite" x="0" y="0" width="64" height="56" fill="url(#tcoIgniteGradR)"/>
-                            </g>
-                            <line x1="32" y1="10" x2="32" y2="148" stroke="#FFF7C2" stroke-opacity="0.52" stroke-width="1.1" stroke-linecap="round"/>
+                            <line x1="32" y1="9" x2="32" y2="148" stroke="#FFF7C2" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
                         </svg>
                    </div>`;
 
@@ -17929,7 +17899,7 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             _themeCinemaTimer = setTimeout(() => {
                 if (overlay.parentNode) overlay.remove();
                 _themeCinemaTimer = null;
-            }, wantVau ? 1150 : 1060);
+            }, wantVau ? 1150 : 1240);
         }
 
         function toggleWebTheme(ev) {
