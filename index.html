@@ -22167,6 +22167,158 @@ Hãy phân tích tìm lỗi sai TRƯỚC trong "errorAudit", sau đó mới kế
             checkCurrentDeviceAccess();
             setInterval(checkCurrentDeviceAccess, 45000);
         })();
+
+        // =========================================================================
+        // SPA BACK-BUTTON NAVIGATION (Bấm mũi tên quay lại không thoát web)
+        // =========================================================================
+        (function initSpaBackNavigation() {
+            if (!window.history || typeof window.history.pushState !== 'function') return;
+
+            let isRestoring = false;
+            let currentState = { spaNav: true, view: 'home', courseId: null, chapterId: null };
+
+            const stateKey = (s) => `${s.view || 'home'}|${s.courseId || ''}|${s.chapterId || ''}`;
+
+            function pushSpaState(next) {
+                if (isRestoring) return;
+                const normalized = {
+                    spaNav: true,
+                    view: next.view || 'home',
+                    courseId: next.courseId || null,
+                    chapterId: next.chapterId || null
+                };
+                if (stateKey(normalized) === stateKey(currentState)) return;
+                currentState = normalized;
+                try {
+                    window.history.pushState(normalized, '', window.location.href);
+                } catch (e) {}
+            }
+
+            // Đặt trạng thái gốc + 1 lớp đệm để bấm Back tại Trang chủ không bị thoát khỏi web
+            try {
+                window.history.replaceState({ spaNav: true, view: 'home', isRootGuard: true, courseId: null, chapterId: null }, '', window.location.href);
+                window.history.pushState(currentState, '', window.location.href);
+            } catch (e) {}
+
+            // Bọc các hàm điều hướng để tự động ghi nhận lịch sử từng bước
+            const wrapNav = (fnName, buildState) => {
+                const orig = window[fnName];
+                if (typeof orig !== 'function') return;
+                window[fnName] = function (...args) {
+                    const res = orig.apply(this, args);
+                    try {
+                        const st = buildState(args);
+                        if (st) pushSpaState(st);
+                    } catch (e) {}
+                    return res;
+                };
+            };
+
+            wrapNav('navigateToHome', () => {
+                if (appState.mockTest.active && !appState.mockTest.submitted) return null;
+                return { view: 'home' };
+            });
+            wrapNav('navigateToCourse', ([courseId]) => {
+                const c = COURSES_DATA.find(x => x.id === courseId);
+                if (!c) return null;
+                return { view: c.isEssay ? 'essay' : 'course', courseId };
+            });
+            wrapNav('navigateToEssay', ([courseId]) => ({ view: 'essay', courseId }));
+            wrapNav('navigateToRoster', () => {
+                if (appState.mockTest.active && !appState.mockTest.submitted) return null;
+                return { view: 'roster' };
+            });
+            wrapNav('navigateToGpa', () => {
+                if (appState.mockTest.active && !appState.mockTest.submitted) return null;
+                return { view: 'gpa' };
+            });
+            wrapNav('navigateToMatchday', () => {
+                if (appState.mockTest.active && !appState.mockTest.submitted) return null;
+                return { view: 'matchday' };
+            });
+            wrapNav('openChapterTacticsBoard', ([courseId, chapterId]) => ({ view: 'tactics', courseId, chapterId }));
+            wrapNav('startChapterQuiz', ([courseId, chapterId]) => ({ view: 'quiz', courseId, chapterId }));
+            wrapNav('openCourseVarRoom', () => ({ view: 'var', courseId: appState.currentCourseId }));
+            wrapNav('launchMockArenaUI', ([course]) => ({ view: 'mock', courseId: course ? course.id : appState.currentCourseId }));
+
+            function closeTopOpenModalIfAny() {
+                const modalIds = [
+                    'mock-submit-modal',
+                    'mock-exit-modal',
+                    'mock-config-modal',
+                    'mock-draft-modal',
+                    'chapter-draft-modal',
+                    'backup-modal',
+                    'exam-date-modal',
+                    'reset-modal',
+                    'admin-monitor-modal'
+                ];
+                for (const id of modalIds) {
+                    const el = document.getElementById(id);
+                    if (el && !el.classList.contains('hidden')) {
+                        el.classList.add('hidden');
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            window.addEventListener('popstate', (ev) => {
+                // 1. Nếu đang mở popup/modal -> đóng popup trước, không rời trang hiện tại
+                if (closeTopOpenModalIfAny()) {
+                    try { window.history.pushState(currentState, '', window.location.href); } catch (e) {}
+                    return;
+                }
+
+                // 2. Nếu đang làm bài thi thử chưa nộp -> giữ lại trang và hiện hộp thoại xác nhận thoát
+                if (appState.mockTest.active && !appState.mockTest.submitted) {
+                    try { window.history.pushState(currentState, '', window.location.href); } catch (e) {}
+                    if (typeof openMockExitModal === 'function') openMockExitModal();
+                    return;
+                }
+
+                const st = ev.state;
+                isRestoring = true;
+                try {
+                    if (!st || !st.spaNav || st.isRootGuard || st.view === 'home') {
+                        currentState = { spaNav: true, view: 'home', courseId: null, chapterId: null };
+                        if (typeof navigateToHome === 'function') navigateToHome();
+                        // Luôn giữ lại 1 lớp đệm ở Home để bấm Back lần nữa vẫn không thoát khỏi web
+                        try { window.history.pushState(currentState, '', window.location.href); } catch (e) {}
+                    } else if (st.view === 'course' && st.courseId) {
+                        currentState = st;
+                        navigateToCourse(st.courseId);
+                    } else if (st.view === 'essay' && st.courseId) {
+                        currentState = st;
+                        navigateToEssay(st.courseId);
+                    } else if (st.view === 'tactics' && st.courseId && st.chapterId) {
+                        currentState = st;
+                        openChapterTacticsBoard(st.courseId, st.chapterId);
+                    } else if (st.view === 'var' && st.courseId) {
+                        currentState = st;
+                        appState.currentCourseId = st.courseId;
+                        openCourseVarRoom();
+                    } else if (st.view === 'gpa') {
+                        currentState = st;
+                        navigateToGpa();
+                    } else if (st.view === 'matchday') {
+                        currentState = st;
+                        navigateToMatchday();
+                    } else if (st.view === 'roster') {
+                        currentState = st;
+                        navigateToRoster();
+                    } else if ((st.view === 'quiz' || st.view === 'mock') && st.courseId) {
+                        currentState = { spaNav: true, view: 'course', courseId: st.courseId, chapterId: null };
+                        navigateToCourse(st.courseId);
+                    } else {
+                        currentState = { spaNav: true, view: 'home', courseId: null, chapterId: null };
+                        navigateToHome();
+                    }
+                } finally {
+                    isRestoring = false;
+                }
+            });
+        })();
     </script>
 
     <!-- MÀN HÌNH KHÓA KHI THIẾT BỊ BỊ ADMIN CHẶN TỪ XA -->
